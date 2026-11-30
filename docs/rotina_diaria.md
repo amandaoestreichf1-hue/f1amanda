@@ -1,0 +1,47 @@
+# Rotina diária do Painel Amanda (tarefa na nuvem)
+
+Roda toda manhã. Atualiza o painel https://claude.ai/artifact/PDAQp7W4TTFAvwJiskahi8 ("Painel Amanda", tipo Dashboard).
+Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a não ser que algo esteja quebrado.
+
+## 0. Preparar
+- Repositório `amandaoestreichf1-hue/f1amanda`, branch `claude/gallant-faraday-os737f`:
+  `git fetch origin claude/gallant-faraday-os737f && git checkout claude/gallant-faraday-os737f && git pull`
+- A chave da API do Instagram já está no ambiente (segredo para graph.facebook.com). Nunca imprima a chave.
+- Leia antes de escrever: `ArtifactData list` em `datasets` do painel (para ter as versões) e o arquivo de memória do projeto, se existir.
+
+## 1. Instagram (posts e seguidores)
+- `python3 data/update_ig.py` (da raiz do repo).
+- Se ele listar posts "Sem pilar", classifique cada um lendo o gancho, num destes pilares:
+  Explica pra mim · Hora da Fofoca · Isso já aconteceu · Do paddock · É muito real · Publi.
+  Edite `data/ig_posts.json` com o pilar escolhido.
+- Suba `data/ig_posts.json` e `data/ig_conta.json` como assets do painel (`Artifact publish`, `url` do painel, `asset: true`, um por chamada)
+  e atualize `datasets/ig_posts` e `datasets/ig_conta` com `ArtifactData update`: `source.url` = novo `/_blob/...`,
+  `updated: {at: <agora ISO>, by: "Claude, rotina diária (API do Instagram)"}`, com `if_version` da leitura.
+
+## 2. Hashtags e top posts do nicho
+- `python3 data/trends/hashtags.py data/trends` (usa curl; se uma hashtag falhar, siga com as outras).
+- Suba `data/trends/hashtags.json` e `data/trends/top_posts_raw.json` como assets e atualize `datasets/trends_hashtags` e `datasets/trends_posts` do mesmo jeito.
+
+## 3. Tópicos em alta (pesquisa na web)
+- Pesquise o que está em alta AGORA em F1, F2, F3, F4 Brasil, F1 Academy, IndyCar e tênis (foco Brasil, mas vale internacional).
+- Leia o calendário do Notion pela visualização (NÃO use SQL, o plano grátis tem limite por hora):
+  `notion-query-data-sources` com `{data:{mode:"view", view_url:"https://www.notion.so/1eb4d60d0e3f807c94bcde01c8b7c6ba?v=1fa4d60d0e3f8008a870000c7bc54c2f", page_size:100}}` e pagine com `start_cursor`.
+- Reescreva `data/trends/topicos.json` com 6 a 10 tópicos que realmente importem esta semana (não force 8).
+  Cada item: `id, titulo, categoria (F1|F2|F3|F4|F1 Academy|IndyCar|Tênis), status (Em alta|Subindo|Morno), data_evento (AAAA-MM-DD), hashtag (de preferência uma das monitoradas), palavras (regex simples para achar posts dela sobre o tema), o_que (2 frases com fatos e números), angulo (ângulo sugerido no tom dela), pilar, notion (lista de títulos de pautas parecidas do Notion), fonte (URL https da notícia), atualizado (hoje)`.
+  Só fatos que a fonte confirma. Sem pilotos ou perfis oficiais como "creators".
+- Suba e atualize `datasets/trends_topicos`.
+
+## 4. Ideias salvas no painel → Notion
+- Leia `ArtifactData list` em `data/users/me/salvos/itens`. Para cada item com `tipo: "Ideia"` que ainda não tenha `no_notion: true`:
+  crie uma página no banco "Calendário completo" (data source `collection://1eb4d60d-0e3f-80c3-aa3a-000be06c1ce2`) com
+  `Name` = titulo, `Status` = "Idealizando", `Tipo de conteúdo` só se encaixar numa série existente.
+  Depois marque o item com `ArtifactData update` `{no_notion: true}` (com `if_version`).
+
+## 5. "Como performou?" no Notion
+- Para posts do Instagram com 3+ dias que casarem com certeza com uma pauta "Postado" do Notion (mesma data e assunto), preencha "Como performou?" se estiver vazio:
+  curtidas+comentários ÷ mediana do mesmo formato em 2026 → Viral! ≥5×, Bem ≥1,3×, Médio 0,7–1,3×, Flop <0,7×. Na dúvida, deixe em branco.
+
+## 6. Fechar
+- Confira `data/users/me/check` e `runs` do painel; se algo falhou por causa dos seus dados, corrija.
+- `git add data && git commit -m "Rotina diária <data>"` e `git push origin claude/gallant-faraday-os737f`.
+- Termine com um resumo curto em português: posts novos, seguidores, tópicos da semana, ideias levadas ao Notion e qualquer falha.
