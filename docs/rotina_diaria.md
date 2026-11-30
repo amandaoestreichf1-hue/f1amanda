@@ -27,7 +27,10 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
 - Leia o calendário do Notion pela visualização (NÃO use SQL, o plano grátis tem limite por hora):
   `notion-query-data-sources` com `{data:{mode:"view", view_url:"https://www.notion.so/1eb4d60d0e3f807c94bcde01c8b7c6ba?v=1fa4d60d0e3f8008a870000c7bc54c2f", page_size:100}}` e pagine com `start_cursor`.
 - Reescreva `data/trends/topicos.json` com 6 a 10 tópicos que realmente importem esta semana (não force 8).
-  Cada item: `id, titulo, categoria (F1|F2|F3|F4|F1 Academy|IndyCar|Tênis), status (Em alta|Subindo|Morno), data_evento (AAAA-MM-DD), hashtag (de preferência uma das monitoradas), palavras (regex simples para achar posts dela sobre o tema), o_que (2 frases com fatos e números), angulo (ângulo sugerido no tom dela), pilar, notion (lista de títulos de pautas parecidas do Notion), fonte (URL https da notícia), atualizado (hoje)`.
+  Cada item: `id, titulo, categoria (F1|F2|F3|F4|F1 Academy|IndyCar|Tênis), status (Em alta|Subindo|Morno), data_evento (AAAA-MM-DD), hashtag (de preferência uma das monitoradas), palavras (regex simples para achar posts dela sobre o tema), o_que (2 frases com fatos e números), reativo_tiktok, reativo_instagram, profundo_tiktok, profundo_instagram, pilar, notion (lista de títulos de pautas parecidas do Notion), fonte (URL https da notícia), atualizado (hoje)`.
+  - `reativo_*`: o que ela pode postar JÁ, 1–2h depois do assunto estourar (reação, trend, fofoca rápida, story). Reativo vem antes de profundo.
+  - `profundo_*`: o que programar para 24–48h, ainda surfando o assunto, com mais explicação.
+  - TikTok e Instagram são redes com público e objetivo diferentes: escreva ângulos diferentes para cada uma (TikTok: vídeo curto, reação, explicação rápida; Instagram: Reels, story, carrossel). Nunca junte as duas numa recomendação só.
   Só fatos que a fonte confirma. Sem pilotos ou perfis oficiais como "creators".
 - Suba e atualize `datasets/trends_topicos`.
 
