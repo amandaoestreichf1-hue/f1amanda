@@ -1,0 +1,159 @@
+[
+ {
+  "id": "abu-dhabi",
+  "titulo": "Final da temporada em Abu Dhabi",
+  "categoria": "F1",
+  "status": "Em alta",
+  "data_evento": "2026-12-06",
+  "hashtag": "#abudhabigp",
+  "palavras": "abu dhabi|yas marina|race week",
+  "o_que": "Último GP do ano no domingo, 6/12. Antonelli já é campeão, mas ainda tem briga pelo 3º lugar (Russell 282, Hamilton 275, Norris 274) e McLaren e Red Bull estão empatadas em 456 pontos nos construtores.",
+  "angulo": "O 3º lugar dos construtores vale milhões: quanto McLaren e Red Bull ganham (ou perdem) no domingo",
+  "pilar": "Explica pra mim",
+  "notion": [
+   "(Quase) tudo que você precisa saber sobre o GP de Abu Dhabi",
+   "Por que o título de construtores vale mais (em dinheiro) que o de pilotos",
+   "Estático race week Abu Dhabi",
+   "Quem Serviu e Quem Dormiu — GP de Abu Dhabi"
+  ],
+  "fonte": "https://sports.yahoo.com/f1/articles/f1-standings-results-2026-qatar-181540785.html",
+  "atualizado": "2026-11-30"
+ },
+ {
+  "id": "antonelli",
+  "titulo": "Antonelli campeão: 10 vitórias e vitória no Catar",
+  "categoria": "F1",
+  "status": "Em alta",
+  "data_evento": "2026-11-29",
+  "hashtag": "#antonelli",
+  "palavras": "antonelli|kimi",
+  "o_que": "Kimi Antonelli venceu no Catar (29/11) a 10ª corrida do ano. O título já tinha sido garantido no México, em 1/11.",
+  "angulo": "De substituto do Hamilton a campeão aos 20: a temporada do Antonelli em 60 segundos",
+  "pilar": "Isso já aconteceu",
+  "notion": [
+   "De novato que substituiu Hamilton a líder do Mundial: a escalada do Antonelli",
+   "Antonelli x o recorde de Hamilton: os 3 anos que separam os dois prodígios"
+  ],
+  "fonte": "https://www.formula1.com/en/latest/article/antonelli-wins-qatar-grand-prix-as-car-damage-denies-mercedes-team-mate-russell-a-shot-at-victory.61oCN0LccWDDdxuxJJo8nT",
+  "atualizado": "2026-11-30"
+ },
+ {
+  "id": "camara",
+  "titulo": "Rafa Câmara troca o título da F2 pela Haas",
+  "categoria": "F2",
+  "status": "Em alta",
+  "data_evento": "2026-12-06",
+  "hashtag": "#f2",
+  "palavras": "câmara|camara|haas|f2",
+  "o_que": "O brasileiro lidera a F2 por 7 pontos, mas vai correr Catar e Abu Dhabi pela Haas na F1 e abrir mão das últimas etapas da F2. Já está contratado pela Haas para 2027.",
+  "angulo": "Ele vai abrir mão de um título? Explico por que a Haas valeu mais que a F2",
+  "pilar": "Hora da Fofoca",
+  "notion": [
+   "Rafa Câmara na Haas (postado em outubro)"
+  ],
+  "fonte": "https://www.skysports.com/f1/news/13615376/rafael-camara-haas-confirm-brazilian-will-race-in-final-two-rounds-of-f1-season-rather-than-chase-f2-championship",
+  "atualizado": "2026-11-30"
+ },
+ {
+  "id": "fonseca-federer",
+  "titulo": "João Fonseca x Federer no Pacaembu (grátis)",
+  "categoria": "Tênis",
+  "status": "Em alta",
+  "data_evento": "2026-12-05",
+  "hashtag": "#joaofonseca",
+  "palavras": "fonseca|federer",
+  "o_que": "Exibição em 5/12, às 20h, no ginásio do Pacaembu, com ingressos gratuitos pela On. É a pré-temporada do Fonseca, que encerrou 2026 antes da hora.",
+  "angulo": "Por que esse jogo não é uma exibição qualquer (e como conseguir ingresso)",
+  "pilar": "Explica pra mim",
+  "notion": [
+   "Federer x João Fonseca em São Paulo: o que vai ser esse jogo (e por que não é uma exibição normal)",
+   "João Fonseca encerra a temporada antes da hora: o que isso muda pro ranking e pra 2027"
+  ],
+  "fonte": "https://www.cnnbrasil.com.br/esportes/tenis/federer-confirma-evento-com-joao-fonseca-no-brasil-te-vejo-na-quadra/",
+  "atualizado": "2026-11-30"
+ },
+ {
+  "id": "fonseca-alcaraz",
+  "titulo": "São Paulo Super Match: Fonseca x Alcaraz",
+  "categoria": "Tênis",
+  "status": "Subindo",
+  "data_evento": "2026-12-12",
+  "hashtag": "#joaofonseca",
+  "palavras": "alcaraz|super match",
+  "o_que": "Fonseca e Alcaraz se enfrentam em 12/12 no Nubank Parque, a terceira vez que os dois se cruzam. Lote extra de ingressos foi aberto.",
+  "angulo": "Fonseca x Alcaraz: o histórico dos três encontros em 3 cards",
+  "pilar": "Hora da Fofoca",
+  "notion": [
+   "João Fonseca: o ano dele em um vídeo"
+  ],
+  "fonte": "https://www.cnnbrasil.com.br/esportes/tenis/joao-fonseca-x-alcaraz-partida-de-exibicao-em-sp-ganha-setor-promocional/",
+  "atualizado": "2026-11-30"
+ },
+ {
+  "id": "indycar-silly",
+  "titulo": "Dança das cadeiras da IndyCar e Kirkwood na mira da F1",
+  "categoria": "IndyCar",
+  "status": "Subindo",
+  "data_evento": "2026-11-23",
+  "hashtag": "#indycar",
+  "palavras": "indycar|kirkwood|dixon|palou",
+  "o_que": "Kirkwood foi vice em 2026 e passou dos 40 pontos de superlicença. Dixon e Rosenqvist vão para a Arrow McLaren, e o calendário 2027 abre em St. Petersburg em 7/3, com Barcelona prevista.",
+  "angulo": "Kirkwood pode ir para a F1? O que a superlicença significa (e o que ela não garante)",
+  "pilar": "Explica pra mim",
+  "notion": [
+   "Kyle Kirkwood é elegível para a superlicença",
+   "(Quase) tudo que você precisa saber sobre a temporada 2027 da IndyCar"
+  ],
+  "fonte": "https://grandepremio.com/en/indy/kirkwood-surpasses-herta-for-f1-super-licence-points-and-puts-cadillac-on-notice/",
+  "atualizado": "2026-11-30"
+ },
+ {
+  "id": "f1academy",
+  "titulo": "F1 Academy: título da Campos com a brasileira Rafaela Ferreira",
+  "categoria": "F1 Academy",
+  "status": "Morno",
+  "data_evento": "2026-11-21",
+  "hashtag": "#f1academy",
+  "palavras": "academy|rafaela",
+  "o_que": "Alisha Palmowski é a campeã de 2026, e a Campos fechou também o título de equipes em Las Vegas, com a brasileira Rafaela Ferreira no time.",
+  "angulo": "A brasileira por trás do título de equipes da F1 Academy",
+  "pilar": "Hora da Fofoca",
+  "notion": [
+   "Montando o Lego da F1 Academy"
+  ],
+  "fonte": "https://www.today.com/news/sports/f1-academy-alisha-palmowski-rafaela-ferreira-reflect-winning-2026-rcna610814",
+  "atualizado": "2026-11-30"
+ },
+ {
+  "id": "bortoleto",
+  "titulo": "Bortoleto e a meta de top 5 da Audi em 2027",
+  "categoria": "F1",
+  "status": "Morno",
+  "data_evento": "2026-11-06",
+  "hashtag": "#bortoleto",
+  "palavras": "bortoleto|audi",
+  "o_que": "Bortoleto, confirmado na Audi para 2027, diz que a meta é a Audi ser a 5ª força e pede paciência: a equipe mira competitividade plena só em 2030.",
+  "angulo": "O que esperar do Bortoleto em 2027 (sem hype e sem drama)",
+  "pilar": "Explica pra mim",
+  "notion": [],
+  "fonte": "https://www.f1mania.net/f1/f1-bortoleto-quer-top-5-para-audi-em-2027-mas-admite-limitacoes/",
+  "atualizado": "2026-11-30"
+ },
+ {
+  "id": "f4brasil",
+  "titulo": "F4 Brasil decide o título em dezembro",
+  "categoria": "F4",
+  "status": "Subindo",
+  "data_evento": "2026-12-15",
+  "hashtag": "#f4brasil",
+  "palavras": "f4",
+  "o_que": "Fausto Arnaudo chegou à final na liderança depois da etapa de Interlagos. A decisão fica para dezembro.",
+  "angulo": "Quem são os moleques que podem ser o próximo Bortoleto (você já entrevistou alguns)",
+  "pilar": "Do paddock",
+  "notion": [
+   "F4 entrevista (postado em agosto)"
+  ],
+  "fonte": "https://www.autoracing.com.br/hahn-fogaca-vencem-f4-brasil-interlagos-2026/",
+  "atualizado": "2026-11-30"
+ }
+]

@@ -109,6 +109,34 @@
 .am-empty{border:1.5px dashed var(--am-line);border-radius:20px;padding:28px;text-align:center;color:var(--am-soft);display:grid;gap:8px;justify-items:center}
 .am-empty b{color:var(--am-ink);font-size:16px}
 .am-note{font-size:12px;color:var(--am-soft);margin:0}
+.am-search{border:1.5px solid var(--am-line);background:var(--am-card);color:var(--am-ink);border-radius:999px;padding:8px 14px;font:14px var(--font-anthropic-sans);min-height:36px;width:260px;max-width:100%}
+.am-topic{background:var(--am-card);border:1px solid var(--am-line);border-radius:20px;padding:18px;display:grid;gap:12px}
+.am-topic header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.am-topic h3{margin:0;font-family:var(--font-anthropic-serif);font-weight:400;font-size:21px;line-height:1.2}
+.am-topic .am-meta{font-size:12px;color:var(--am-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.am-hot{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;color:#171513;white-space:nowrap}
+.am-tcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.am-tcols div{background:var(--am-bg);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--am-soft);display:grid;gap:2px}
+.am-tcols b{font-size:17px;color:var(--am-ink);font-variant-numeric:tabular-nums}
+.am-why{font-size:14px;margin:0;line-height:1.5}.am-why b{font-weight:600}
+.am-angle{background:color-mix(in srgb,var(--pink) 45%,var(--am-card));border-radius:14px;padding:10px 14px;font-size:15px;color:var(--am-ink)}
+.am-angle small{display:block;font-size:12px;color:var(--am-soft)}
+.am-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}
+.am-acts a{font-size:13px;color:var(--am-soft);margin-right:auto}
+.am-btn.line{background:transparent;border:1.5px solid var(--am-line);color:var(--am-ink)}
+.am-btn[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.am-tlist{list-style:none;margin:0;padding:0;display:grid}
+.am-tlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--am-line);font-size:14px}
+.am-tlist li:last-child{border-bottom:0}
+.am-tlist .am-tt{font-weight:600;line-height:1.35}.am-tlist .am-ts{font-size:12px;color:var(--am-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:3px}
+.am-tlist .am-tn{display:flex;gap:14px;align-items:center;text-align:right;font-size:12px;color:var(--am-soft)}
+.am-tlist .am-tn b{display:block;font-size:15px;color:var(--am-ink);font-variant-numeric:tabular-nums}
+.am-best{background:var(--butter);color:#171513;border-radius:14px;padding:10px 14px;font-size:14px}
+.am-chips{display:flex;flex-wrap:wrap;gap:8px}
+.am-chip2{display:flex;gap:8px;align-items:center;background:var(--am-bg);border-radius:999px;padding:6px 12px;font-size:13px}
+.am-chip2 b{font-weight:600}.am-chip2 small{color:var(--am-soft)}
+.am-warn{color:#b3261e;font-size:13px;margin:8px 0 0}
+@media (max-width:860px){.am-tcols{grid-template-columns:minmax(0,1fr)}.am-search{width:100%}}
 @media (max-width:1000px){.am-audit{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.am-audit>.am-fix{grid-column:1/-1}.am-kan{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.am{grid-template-columns:minmax(0,1fr)}.am-side{flex-direction:row;flex-wrap:wrap;padding:10px}.am-brand,.am-navh{display:none}.am-sub2{padding-left:12px}.am-main{padding:18px 16px}.am-kpis,.am-counters{grid-template-columns:repeat(2,minmax(0,1fr))}.am-grid2,.am-grid3,.am-audit{grid-template-columns:minmax(0,1fr)}.am-kan{grid-template-columns:repeat(2,minmax(0,1fr))}.am-day{min-height:64px}.am-ev{-webkit-line-clamp:1}}
 </style>
@@ -246,13 +274,29 @@
     <!-- TRENDS -->
     <section id="trends" data-page-body hidden>
       <div class="am-head"><div><h1 class="am-h1">Trending Topics</h1><p class="am-lede">O que está decolando em F1, IndyCar, F2/F3/F4 e tênis, cruzado com o seu conteúdo.</p></div></div>
-      <div class="am-filters" style="margin-top:14px">
-        <div class="am-pills" role="group" aria-label="Aba"><button class="am-pill" aria-pressed="true">Tópicos</button><button class="am-pill">Top posts</button><button class="am-pill">Creators</button><button class="am-pill">Hashtags</button></div>
-        <div class="am-pills" role="group" aria-label="Rede"><button class="am-pill" aria-pressed="true">Instagram + TikTok</button></div>
+      <div class="am-filters" style="margin-top:14px;justify-content:space-between">
+        <div class="am-pills" role="group" aria-label="Aba"><button class="am-pill" data-ttab="topicos">Tópicos <span data-draw="n_top" data-source="trends_topicos">—</span></button><button class="am-pill" data-ttab="posts">Top posts <span data-draw="n_tposts" data-source="trends_posts">—</span></button><button class="am-pill" data-ttab="creators">Creators <span data-draw="n_cre" data-source="trends_creators">—</span></button><button class="am-pill" data-ttab="salvos">Salvos <span data-draw="n_salvos" data-source="salvos">—</span></button></div>
+        <div class="am-filters"><input id="tbusca" type="search" placeholder="Buscar tópico, palavra ou creator" aria-label="Buscar" class="am-search"><select class="dash-select" id="tcat" aria-label="Categoria"><option value="">Todas as categorias</option><option>F1</option><option>F2</option><option>F4</option><option>F1 Academy</option><option>IndyCar</option><option>Tênis</option></select></div>
       </div>
-      <div class="am-empty" style="margin-top:16px">
-        <b>A próxima fase entra aqui</b>
-        <span>Tópicos em alta com hashtag, crescimento e o ângulo sugerido; top posts do nicho; creators de automobilismo do Brasil e de fora; e hashtags monitoradas. Tudo marcado com "já tem no Notion" quando você tiver pauta parecida.</span>
+      <p class="am-note" style="margin-top:10px" data-draw="t_meta" data-source="trends_topicos">—</p>
+      <div id="tt-topicos" style="margin-top:10px;display:grid;gap:12px" data-draw="topicos" data-source="trends_topicos trends_hashtags posts"></div>
+      <div id="tt-posts" style="margin-top:10px" hidden>
+        <div class="am-best" data-draw="meu_melhor" data-source="posts">—</div>
+        <div class="am-card" style="margin-top:10px"><ul class="am-tlist" data-draw="tposts" data-source="trends_posts"></ul>
+        <p class="am-note">Posts que estão no topo das hashtags do nicho no Instagram nesta semana. O Instagram não informa o autor nem as views desses posts, só curtidas e comentários. TikTok entra quando a coleta pelo Chrome incluir o nicho.</p></div>
+      </div>
+      <div id="tt-creators" style="margin-top:10px" hidden>
+        <div class="am-card"><p class="am-cap" style="margin:0">Creators de automobilismo e tênis (não pilotos nem perfis oficiais) para ficar de olho.</p><ul class="am-tlist" data-draw="creators" data-source="trends_creators"></ul>
+        <p class="am-note">Os números de cada creator (engajamento, views e post mais forte da semana) chegam quando a coleta pelo Chrome visitar esses perfis. Por enquanto a lista mostra quem acompanhar e por quê.</p></div>
+      </div>
+      <div id="tt-salvos" style="margin-top:10px" hidden>
+        <div class="am-card"><ul class="am-tlist" data-draw="salvos" data-source="salvos"></ul><p class="am-note">Só você vê os seus salvos. As ideias salvas vão para o seu Notion como "Idealizando" na próxima atualização.</p></div>
+      </div>
+      <p class="am-warn" id="nao-salvou" hidden>Não deu para salvar. Tente de novo.</p>
+      <div class="am-card" style="margin-top:14px" id="hashtags">
+        <div class="am-head"><h2># Hashtags monitoradas</h2><span class="am-note" data-draw="h_meta" data-source="trends_hashtags">—</span></div>
+        <div class="am-chips" data-draw="hashtags" data-source="trends_hashtags"></div>
+        <p class="am-note">Mediana de curtidas dos posts no topo da hashtag e quantos posts novos por hora ela recebe no Instagram. Para o TikTok, o Instagram não serve de régua: lá as hashtags pesam mais na busca.</p>
       </div>
     </section>
   </main>
@@ -504,6 +548,21 @@ dash.draw('a_similares',el=>{const a=atual();if(!a){el.replaceChildren();return;
   el.replaceChildren(...rs.map(x=>{const l=document.createElement('li');l.style.cursor='pointer';const b=document.createElement('b');b.textContent=`${x.formato} · ${fmtK(x.views)} views · ${fmtD(pd(x.data))}`;l.append(b,` — ${x.gancho}`);l.addEventListener('click',()=>abrirPost(x.id));return l;}));});
 
 /* ---------- planejamento (Notion ao vivo) ---------- */
+dash.loader('notion_all',{description:'Lê a visualização "Conteúdos mensal" do Notion em páginas de 100 (até 900 pautas) e guarda título, status, data, série, redes e link de cada uma.',fn:async({answer,call,args})=>{
+  if(answer&&answer.error)throw new Error(typeof answer.error==='string'?answer.error:(answer.error.message||'Erro no Notion'));
+  let rows=[...((answer&&answer.results)||[])],cur=answer&&answer.next_cursor,more=answer&&answer.has_more,n=0;
+  while(more&&cur&&n<8){const r=await call('notion-query-data-sources',{data:{...args.data,start_cursor:cur}});if(r&&r.error)throw new Error(typeof r.error==='string'?r.error:(r.error.message||'Erro no Notion'));rows.push(...((r&&r.results)||[]));cur=r&&r.next_cursor;more=r&&r.has_more;n++;}
+  return {rows:rows.map(r=>({url:r.url,titulo:r.Name,status:r.Status,data:r['date:Date:start']?String(r['date:Date:start']).slice(0,10):null,tipo:r['Tipo de conteúdo']||null,redes:r.Tags||null,prioridade:r['Prioridade de Gravação']||null})),truncated:!!more};
+}});
+dash.calc('notion_status',{title:'Pautas por status',description:'Quantas pautas há em cada status, quantas têm data já passada e quantas caem nesta semana (segunda a domingo).',inputs:['notion_all'],fn:(pautas)=>{
+  const hj=d3.utcFormat('%Y-%m-%d')(d3.utcDay(new Date(Date.now()-3*3600e3)));const seg=d3.utcMonday.floor(d3.utcDay(new Date(Date.now()-3*3600e3))),dom=d3.utcDay.offset(seg,7);const f=d3.utcFormat('%Y-%m-%d');
+  return d3.groups(pautas,r=>r.status||'Sem status').map(([status,x])=>({status,total:x.length,atrasados:x.filter(r=>r.data&&r.data<hj).length,esta_semana:x.filter(r=>r.data&&r.data>=f(seg)&&r.data<f(dom)).length}));}});
+dash.calc('notion_cal',{title:'Pautas do mês',description:'Pautas com data no mês atual, com uma semana antes e depois.',inputs:['notion_all'],fn:(pautas)=>{
+  const h=d3.utcDay(new Date(Date.now()-3*3600e3)),f=d3.utcFormat('%Y-%m-%d');const ini=f(d3.utcDay.offset(d3.utcMonth.floor(h),-7)),fim=f(d3.utcDay.offset(d3.utcMonth.offset(d3.utcMonth.floor(h),1),7));
+  return pautas.filter(r=>r.data&&r.data>=ini&&r.data<fim).sort((a,b)=>a.data<b.data?-1:1);}});
+dash.calc('notion_pipeline',{title:'Pautas em andamento',description:'Pautas ainda não postadas, das mais adiantadas às ideias, com as datas futuras primeiro.',inputs:['notion_all'],fn:(pautas)=>{
+  const hj=d3.utcFormat('%Y-%m-%d')(d3.utcDay(new Date(Date.now()-3*3600e3)));const ord={Agendado:0,Editado:1,Gravado:2,Roteirizado:3,Idealizando:4};
+  return pautas.filter(r=>r.status!=='Postado').sort((a,b)=>(ord[a.status]??5)-(ord[b.status]??5)||((a.data||'9')<hj)-((b.data||'9')<hj)||String(a.data||'9').localeCompare(String(b.data||'9')));}});
 const stat=(nome)=>{const s=dash.data('notion_status');if(s.status!=='ok')return null;const r=s.data.find(x=>x.status===nome);return r||{total:0,atrasados:0};};
 const somaSt=(f,campo='total')=>{const s=dash.data('notion_status');return s.status==='ok'?d3.sum(s.data.filter(f),r=>+r[campo]||0):null;};
 dash.draw('n_pipe',el=>{const v=somaSt(r=>r.status!=='Postado');el.textContent=v==null?'—':String(v);});
@@ -529,6 +588,84 @@ dash.draw('pipeline',el=>{const s=dash.data('notion_pipeline');if(s.status!=='ok
     const h=document.createElement('h3');const t=document.createElement('span');t.textContent=nome;const n=document.createElement('span');n.className='am-tag';n.style.background=COR_ST[sts[0]];n.textContent=String(rs.length);h.append(t,n);col.append(h);
     rs.slice(0,nome==='Ideias'?12:20).forEach(r=>{const a=document.createElement('a');if(/^https:\/\//.test(r.url||'')){a.href=r.url;a.target='_blank';a.rel='noopener';}a.textContent=r.titulo;const sm=document.createElement('small');sm.textContent=`${pilarDe(r.tipo,r.titulo)}${r.data?' · '+fmtD(pd(String(r.data).slice(0,10))):''}`;a.append(sm);col.append(a);});
     return col;}));});
+/* ---------- trending topics ---------- */
+const ttab=(t)=>{window.amTT=t;['topicos','posts','creators','salvos'].forEach(k=>document.querySelectorAll('#tt-'+k).forEach(e=>{e.hidden=k!==t;}));document.querySelectorAll('.am-pill[data-ttab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ttab===t)));};
+document.querySelectorAll('.am-pill[data-ttab]').forEach(b=>b.addEventListener('click',()=>ttab(b.dataset.ttab)));ttab('topicos');
+const redrawT=()=>['topicos','tposts','creators'].forEach(n=>dash.draw(n));
+document.querySelectorAll('#tbusca').forEach(i=>i.addEventListener('input',()=>{window.amBusca=i.value.trim().toLowerCase();redrawT();}));
+document.querySelectorAll('#tcat').forEach(s=>s.addEventListener('change',()=>{window.amCat=s.value;redrawT();}));
+const bate=(...txt)=>{const q=window.amBusca||'';return !q||txt.join(' ').toLowerCase().includes(q);};
+const lista=(v)=>Array.isArray(v)?v:(()=>{try{const x=JSON.parse(v||'[]');return Array.isArray(x)?x:[];}catch(e){return [];}})();
+const salvoIds=()=>{const s=dash.data('salvos');return new Set(s.status==='ok'?s.data.map(r=>r.id):[]);};
+const salvar=async(id,row,btn)=>{let ok=true;btn.disabled=true;
+  try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const uid=await user.id();const ref=db.doc(`data/users/${uid}/salvos/itens/${id}`);
+    if(salvoIds().has(id))await ref.delete();else await ref.set({...row,salvo_em:new Date().toISOString().slice(0,10)});}catch(e){ok=false;}
+  btn.disabled=false;document.querySelectorAll('#nao-salvou').forEach(p=>{p.hidden=ok;});};
+const botaoSalvar=(id,txt,row,cls)=>{const b=document.createElement('button');b.className='am-btn '+(cls||'line');const on=salvoIds().has(id);b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ Salvo':txt;b.addEventListener('click',()=>salvar(id,row,b));return b;};
+const tag=(t,cor)=>{const s=document.createElement('span');s.className='am-tag';s.style.background=cor;s.textContent=t;return s;};
+const COR_HOT={'Em alta':'var(--pink)','Subindo':'var(--butter)','Morno':'var(--lilac)'};
+dash.draw('n_top',el=>{const s=dash.data('trends_topicos');el.textContent=s.status==='ok'?String(s.data.length):'—';});
+dash.draw('n_tposts',el=>{const s=dash.data('trends_posts');el.textContent=s.status==='ok'?String(s.data.length):'—';});
+dash.draw('n_cre',el=>{const s=dash.data('trends_creators');el.textContent=s.status==='ok'?String(s.data.length):'—';});
+dash.draw('n_salvos',el=>{const s=dash.data('salvos');el.textContent=s.status==='ok'?String(s.data.length):'0';});
+dash.draw('t_meta',el=>{const s=dash.data('trends_topicos');if(s.status!=='ok'){el.textContent='—';return;}const at=d3.max(s.data,r=>r.atualizado);el.textContent=`${s.data.length} tópicos do seu nicho${at?', pesquisados em '+fmtD(pd(at)):''}. Cada um cruzado com o seu Notion e com o que você já postou.`;});
+dash.draw('topicos',el=>{const s=dash.data('trends_topicos'),h=dash.data('trends_hashtags'),p=dash.data('posts');
+  if(s.status!=='ok'){el.textContent=s.status==='error'?'Não carregou.':'—';return;}
+  const hs=new Map((h.status==='ok'?h.data:[]).map(r=>[r.hashtag,r]));
+  const meus=p.status==='ok'?p.data.filter(r=>!r.impulsionado&&r.views):[];const tipico=med(meus.map(r=>r.views));
+  const rs=s.data.filter(t=>(!window.amCat||t.categoria===window.amCat)&&bate(t.titulo,t.o_que,t.hashtag,t.angulo,t.categoria));
+  el.replaceChildren(...rs.map(t=>{const c=document.createElement('article');c.className='am-topic';
+    const hd=document.createElement('header');const l=document.createElement('div');const h3=document.createElement('h3');h3.textContent=t.titulo;
+    const mt=document.createElement('div');mt.className='am-meta';mt.append(tag(t.categoria,'var(--peri)'),`${t.hashtag||''}`,t.data_evento?`· ${pd(t.data_evento)>=hoje?'acontece':'foi'} em ${fmtD(pd(t.data_evento))}`:'');l.append(h3,mt);
+    const hot=document.createElement('span');hot.className='am-hot';hot.style.background=COR_HOT[t.status]||'var(--am-line)';hot.textContent=t.status;hd.append(l,hot);
+    const o=document.createElement('p');o.className='am-why';o.textContent=t.o_que;
+    let rx=null;try{rx=new RegExp(t.palavras||'^$','i');}catch(e){}
+    const hist=rx?meus.filter(r=>rx.test(r.gancho||'')):[];const mh=med(hist.map(r=>r.views));const nt=lista(t.notion);
+    const cols=document.createElement('div');cols.className='am-tcols';
+    const col=(lab,val,sub)=>{const d=document.createElement('div');d.append(lab);const b=document.createElement('b');b.textContent=val;d.append(b,sub);return d;};
+    const hh=hs.get(t.hashtag);
+    cols.append(col('Sinal no Instagram',hh&&hh.mediana_curtidas_top!=null?`${fmtK(hh.mediana_curtidas_top)} curtidas`:'—',hh?`mediana do topo de ${t.hashtag}${hh.posts_por_hora!=null?' · '+String(hh.posts_por_hora).replace('.',',')+' posts/h':''}`:'hashtag ainda sem leitura'),
+      col('Seu histórico',hist.length?`${hist.length} posts`:'nenhum post',hist.length&&mh&&tipico?`mediana ${fmtK(mh)} views (${mh>=tipico?'+':'−'}${Math.abs(Math.round((mh/tipico-1)*100))}% vs seu típico)`:'espaço livre no seu perfil'),
+      col('No seu Notion',nt.length?`${nt.length} ${nt.length===1?'pauta':'pautas'}`:'nada ainda',nt.length?'já no seu plano':'vale criar'));
+    const why=document.createElement('p');why.className='am-why';const wb=document.createElement('b');wb.textContent='Por que combina com você: ';
+    let wt=nt.length?`você já tem “${nt[0]}”${nt.length>1?` e mais ${nt.length-1}`:''} no Notion.`:'você ainda não tem pauta sobre isso no Notion.';
+    if(hist.length&&mh&&tipico)wt+=mh>=tipico?` Seus posts sobre o tema rendem acima do seu típico.`:` Seus posts sobre o tema ficaram abaixo do típico, então vale testar um ângulo novo.`;
+    why.append(wb,wt);
+    const an=document.createElement('div');an.className='am-angle';const sm=document.createElement('small');sm.textContent='Ângulo sugerido · '+(t.pilar||'');an.append(sm,t.angulo);
+    const ac=document.createElement('div');ac.className='am-acts';const a=document.createElement('a');if(/^https:\/\//.test(t.fonte||'')){a.href=t.fonte;a.target='_blank';a.rel='noopener';a.textContent='Ver fonte ↗';}
+    ac.append(a,botaoSalvar('ins_'+t.id,'Salvar como inspiração',{tipo:'Inspiração',titulo:t.titulo,detalhe:t.angulo,link:t.fonte||''}),botaoSalvar('ideia_'+t.id,'+ Salvar como ideia',{tipo:'Ideia',titulo:t.angulo,detalhe:t.titulo,pilar:t.pilar||'',link:t.fonte||''},'dark'));
+    c.append(hd,o,cols,why,an,ac);return c;}));
+  if(!rs.length)el.textContent='Nenhum tópico com esse filtro.';});
+dash.draw('meu_melhor',el=>{const p=dash.data('posts');if(p.status!=='ok'){el.textContent='—';return;}const b=filtra(p.data,{j:30}).filter(r=>r.views).sort((a,c)=>c.views-a.views)[0];
+  el.textContent=b?`Seu melhor post recente: “${b.gancho}” · ${fmtK(b.views)} views no ${b.plataforma}`:'Sem posts nos últimos 30 dias.';});
+dash.draw('tposts',el=>{const s=dash.data('trends_posts'),p=dash.data('posts');if(s.status!=='ok'){el.replaceChildren();return;}
+  const meus=new Set(p.status==='ok'?p.data.map(r=>String(r.link||'').replace(/\/$/,'')):[]);
+  const rs=s.data.filter(r=>!meus.has(String(r.link||'').replace(/\/$/,''))&&bate(r.legenda,r.hashtag)).sort((a,b)=>(b.curtidas||0)-(a.curtidas||0)).slice(0,25);
+  el.replaceChildren(...rs.map(r=>{const li=document.createElement('li');const l=document.createElement('div');const t=document.createElement('div');t.className='am-tt';t.textContent=(r.legenda||'(sem legenda)').split('\n')[0].slice(0,140);
+    const pil=pilarDe(null,r.legenda);const ss=document.createElement('div');ss.className='am-ts';ss.append(r.hashtag,` · ${fmtD(pd(r.data))}`,tag(r.formato,COR_FMT[r.formato]||'var(--am-line)'),tag(pil,COR_PIL[pil]));l.append(t,ss);
+    const n=document.createElement('div');n.className='am-tn';const nn=(v,lab)=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=v;d.append(b,lab);return d;};
+    n.append(nn(fmtK(r.curtidas),'curtidas'),nn(fmtL(r.comentarios),'coment.'));
+    if(/^https:\/\//.test(r.link||'')){const a=document.createElement('a');a.href=r.link;a.target='_blank';a.rel='noopener';a.className='am-btn line';a.style.textDecoration='none';a.textContent='Ver ↗';n.append(a);}
+    n.append(botaoSalvar('ins_post_'+r.id,'Salvar',{tipo:'Inspiração',titulo:(r.legenda||'').slice(0,120),detalhe:r.hashtag,link:r.link||''}));
+    li.append(l,n);return li;}));
+  if(!rs.length){const li=document.createElement('li');li.textContent='Nenhum post com esse filtro.';el.replaceChildren(li);}});
+dash.draw('creators',el=>{const s=dash.data('trends_creators');if(s.status!=='ok'){el.replaceChildren();return;}
+  const rs=s.data.filter(r=>bate(r.handle,r.nome,r.foco,r.pais));
+  el.replaceChildren(...rs.map(r=>{const li=document.createElement('li');const l=document.createElement('div');const t=document.createElement('div');t.className='am-tt';t.textContent=`${r.handle}${r.nome&&r.nome!==r.handle?' · '+r.nome:''}`;
+    const ss=document.createElement('div');ss.className='am-ts';ss.append(tag(r.pais,r.pais==='Brasil'?'var(--olive)':'var(--peri)'),r.plataformas||'',` · ${r.foco}`);
+    const w=document.createElement('div');w.className='am-ts';w.textContent=r.por_que;l.append(t,ss,w);
+    const n=document.createElement('div');n.className='am-tn';if(/^https:\/\//.test(r.link||'')){const a=document.createElement('a');a.href=r.link;a.target='_blank';a.rel='noopener';a.className='am-btn line';a.style.textDecoration='none';a.textContent='Perfil ↗';n.append(a);}
+    n.append(botaoSalvar('cre_'+String(r.handle).replace(/[^A-Za-z0-9_.-]/g,''),'Acompanhar',{tipo:'Creator',titulo:r.handle,detalhe:r.foco,link:r.link||''}));li.append(l,n);return li;}));});
+dash.draw('salvos',el=>{const s=dash.data('salvos');const rs=s.status==='ok'?s.data:[];
+  el.replaceChildren(...rs.map(r=>{const li=document.createElement('li');const l=document.createElement('div');const t=document.createElement('div');t.className='am-tt';t.textContent=r.titulo;
+    const ss=document.createElement('div');ss.className='am-ts';ss.append(tag(r.tipo,r.tipo==='Ideia'?'var(--pink)':r.tipo==='Creator'?'var(--peri)':'var(--butter)'),r.detalhe||'',r.salvo_em?` · salvo em ${fmtD(pd(r.salvo_em))}`:'');l.append(t,ss);
+    const n=document.createElement('div');n.className='am-tn';n.append(botaoSalvar(r.id,'Salvar',r));li.append(l,n);return li;}));
+  if(!rs.length){const li=document.createElement('li');li.textContent='Nada salvo ainda. Use “Salvar como ideia” ou “Salvar como inspiração” nos tópicos e posts.';el.replaceChildren(li);}});
+dash.draw('hashtags',el=>{const s=dash.data('trends_hashtags');if(s.status!=='ok'){el.replaceChildren();return;}
+  el.replaceChildren(...[...s.data].sort((a,b)=>(b.mediana_curtidas_top||0)-(a.mediana_curtidas_top||0)).map(r=>{const c=document.createElement('span');c.className='am-chip2';const b=document.createElement('b');b.textContent=r.hashtag;
+    const sm=document.createElement('small');sm.textContent=`${fmtK(r.mediana_curtidas_top)} curtidas no topo${r.posts_por_hora!=null?' · '+String(r.posts_por_hora).replace('.',',')+'/h':''}`;c.append(b,sm,tag('IG','var(--pink)'));return c;}));});
+dash.draw('h_meta',el=>{const s=dash.data('trends_hashtags');el.textContent=s.status==='ok'?`${s.data.length} ativas`:'—';});
+
 dash.draw('pipe_nota',el=>{const s=dash.data('notion_pipeline');el.textContent=s.status==='ok'?`Mostrando as próximas pautas por data${s.truncated?' (o Notion tem mais do que cabe aqui)':''}. A coluna Ideias mostra as 12 mais próximas.`:'—';});
 }
 </script>
