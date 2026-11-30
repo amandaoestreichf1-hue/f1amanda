@@ -1,0 +1,329 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.am{--am-bg:light-dark(#f7f1e6,#1c1815);--am-ink:light-dark(#151312,#f4eee5);--am-soft:light-dark(#6b625a,#b9aea2);--am-card:light-dark(#fffdf8,#26211d);--am-line:light-dark(#e6dccd,#3a332d);--am-dark:#151312;--pink:#f4b6d2;--butter:#f5d77e;--peri:#b9c8ef;--olive:#bccb8c;--lilac:#d7c6f0;--peach:#f7bf96;--rose:#ef9a9a;--deep:#c2367a;background:var(--am-bg);color:var(--am-ink);font-family:var(--font-anthropic-sans);border-radius:28px;padding:clamp(16px,3vw,32px);display:grid;gap:22px}
+.am *{box-sizing:border-box;min-width:0}
+.am-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.am-hi{font-size:clamp(30px,4.4vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+.am-hi i{font-family:var(--font-anthropic-serif);font-weight:400}
+.am-lede{margin:8px 0 0;font-size:17px;max-width:62ch;color:var(--am-ink)}
+.am-pills{display:flex;flex-wrap:wrap;gap:8px}
+.am-pill{border:1.5px solid var(--am-ink);background:transparent;color:var(--am-ink);border-radius:999px;padding:9px 16px;font:500 14px var(--font-anthropic-sans);cursor:pointer;min-height:40px}
+.am-pill[aria-pressed=true]{background:var(--am-dark);color:#fff;border-color:var(--am-dark)}
+.am-pill:disabled{opacity:.45;cursor:not-allowed}
+.am-pill:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.am-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.am-k{border-radius:24px;padding:18px 20px;color:#151312;display:grid;gap:6px;align-content:start;min-height:138px}
+.am-k h3{margin:0;font-size:15px;font-weight:500}
+.am-big{font-size:clamp(30px,3.6vw,40px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.am-chip{justify-self:start;background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500;white-space:nowrap}
+.am-k small{font-size:13px;opacity:.8}
+.am-wait{background:repeating-linear-gradient(135deg,var(--am-card) 0 10px,color-mix(in srgb,var(--am-card) 80%,var(--lilac)) 10px 20px);border:1.5px dashed var(--am-line);color:var(--am-ink)}
+.am-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.am-card{background:var(--am-card);border:1px solid var(--am-line);border-radius:26px;padding:20px;display:grid;gap:12px;align-content:start}
+.am-card h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.am-sub{margin:-6px 0 0;font-size:14px;color:var(--am-soft)}
+.am-fig{position:relative;min-height:240px}
+.am-fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.am svg text{font-size:12px;fill:var(--am-soft);font-family:var(--font-anthropic-sans)}
+.am-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:12px;padding:8px 10px;font-size:13px;max-width:240px;z-index:3}
+.am-bars{display:grid;gap:8px}
+.am-bar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.am-bar b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.am-track{height:22px;border-radius:999px;background:color-mix(in srgb,var(--am-line) 60%,transparent)}
+.am-fill{height:100%;border-radius:999px}
+.am-weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.am-week{border-radius:18px;padding:12px;display:grid;gap:4px;font-size:13px;background:var(--am-bg)}
+.am-week strong{font-size:26px;font-weight:600}
+.am-ring{height:8px;border-radius:999px;background:var(--am-line);overflow:hidden}
+.am-ring span{display:block;height:100%;background:var(--deep)}
+.am-scroll{overflow-x:auto}
+.am table{width:100%;border-collapse:collapse;font-size:14px}
+.am th{text-align:left;font-weight:500;color:var(--am-soft);padding:6px 8px;border-bottom:1px solid var(--am-line);white-space:nowrap}
+.am td{padding:10px 8px;border-bottom:1px solid var(--am-line);vertical-align:middle}
+.am tbody tr{cursor:pointer}
+.am tbody tr:hover,.am tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--pink) 30%,transparent)}
+.am td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.am-tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;color:#151312;white-space:nowrap}
+.am-hook{max-width:42ch}
+.am-audit{border-radius:26px;padding:20px;background:var(--pink);color:#151312;display:grid;gap:14px}
+.am-audit h2{margin:0;font-size:22px}
+.am-audit .am-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.am-audit .am-cell{background:#fffdf8;border-radius:16px;padding:10px 12px;font-size:13px}
+.am-audit .am-cell b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.am-checks{display:grid;gap:6px;font-size:14px;margin:0;padding:0;list-style:none}
+.am-checks li{background:#fffdf8;border-radius:14px;padding:8px 12px}
+.am-audit a{color:#151312;font-weight:500}
+.am-note{font-size:13px;color:var(--am-soft);margin:0}
+@media (max-width:600px){.am-weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.am-bar{grid-template-columns:minmax(80px,110px) minmax(0,1fr) auto}.am-hide-s{display:none}}
+</style>
+
+<div class="am" id="painel">
+  <header class="am-top">
+    <div>
+      <h1 class="am-hi">Oi, <i>Amanda</i></h1>
+      <p class="am-lede" id="resumo" data-draw="resumo" data-source="kpis">—</p>
+    </div>
+    <div class="am-pills" role="group" aria-label="Período">
+      <button class="am-pill" data-janela="7" aria-pressed="false">7 dias</button>
+      <button class="am-pill" data-janela="30" aria-pressed="true">30 dias</button>
+      <button class="am-pill" data-janela="90" aria-pressed="false">90 dias</button>
+      <button class="am-pill" data-janela="365" aria-pressed="false">2026 inteiro</button>
+    </div>
+  </header>
+
+  <div class="am-pills" role="group" aria-label="Plataforma">
+    <button class="am-pill" aria-pressed="true">Instagram</button>
+    <button class="am-pill" disabled title="Chega quando o Chrome estiver conectado">TikTok · em breve</button>
+  </div>
+
+  <section class="am-kpis" id="numeros">
+    <div class="am-k" style="background:var(--pink)"><h3>Interações</h3><div class="am-big" data-draw="k_int" data-source="kpis" data-field="interacoes" data-row="0">—</div><span class="am-chip" data-draw="k_int_d">—</span><small>curtidas + comentários</small></div>
+    <div class="am-k" style="background:var(--butter)"><h3>Média por post</h3><div class="am-big" data-draw="k_med" data-source="kpis" data-field="media" data-row="0">—</div><span class="am-chip" data-draw="k_med_d">—</span><small>interações por post</small></div>
+    <div class="am-k" style="background:var(--peri)"><h3>Posts</h3><div class="am-big" data-draw="k_posts" data-source="kpis" data-field="posts" data-row="0">—</div><span class="am-chip" data-draw="k_posts_d">—</span><small>publicados no período</small></div>
+    <div class="am-k" style="background:var(--olive)"><h3>Seguidores</h3><div class="am-big" data-draw="k_seg" data-source="ig_conta" data-field="seguidores" data-row="0">—</div><span class="am-chip">histórico começa hoje</span><small>saldo líquido aparece a partir da próxima atualização</small></div>
+    <div class="am-k am-wait"><h3>Alcance · Views · Salvos · Compart.</h3><div class="am-big">em breve</div><small>chegam pelo Chrome, junto com o TikTok</small></div>
+  </section>
+
+  <div class="am-row">
+    <section class="am-card" id="por-dia">
+      <h2>Interações por dia postado</h2>
+      <p class="am-sub">Cada barra é um post do período, na cor do formato.</p>
+      <div class="am-fig" data-draw="timeline" data-source="ig_posts"></div>
+      <div class="am-pills" style="gap:14px;font-size:13px"><span><span class="am-tag" style="background:var(--pink)">Reels</span></span><span><span class="am-tag" style="background:var(--butter)">Carrossel</span></span><span><span class="am-tag" style="background:var(--peri)">Foto</span></span></div>
+    </section>
+    <section class="am-card" id="formatos">
+      <h2>Qual formato rende mais</h2>
+      <p class="am-sub">Mediana de interações por post no período.</p>
+      <div class="am-bars" data-draw="formatos" data-source="por_formato"></div>
+      <p class="am-note">Mediana, para um viral não distorcer a comparação. Sem alcance ainda, isso mede engajamento de quem já te vê, não descoberta.</p>
+    </section>
+  </div>
+
+  <div class="am-row">
+    <section class="am-card" id="melhor-dia">
+      <h2>Melhor dia para postar</h2>
+      <p class="am-sub">Mediana de interações por dia da semana, em 2026.</p>
+      <div class="am-bars" data-draw="dias" data-source="por_dia"></div>
+    </section>
+    <section class="am-card" id="melhor-horario">
+      <h2>Melhor horário</h2>
+      <p class="am-sub">Mediana de interações por faixa de horário (Brasília), em 2026.</p>
+      <div class="am-bars" data-draw="horas" data-source="por_hora"></div>
+    </section>
+  </div>
+
+  <div class="am-row">
+    <section class="am-card" id="pilares">
+      <h2>Pilares que funcionam</h2>
+      <p class="am-sub">Mediana de interações por pilar no período (e quantos posts).</p>
+      <div class="am-bars" data-draw="pilares" data-source="por_pilar"></div>
+    </section>
+    <section class="am-card" id="consistencia">
+      <h2>Consistência nas últimas 4 semanas</h2>
+      <p class="am-sub">Posts por semana contra a meta de 4.</p>
+      <div class="am-weeks" data-draw="semanas" data-source="semanas"></div>
+    </section>
+  </div>
+
+  <section class="am-card" id="top">
+    <h2>Top conteúdos</h2>
+    <p class="am-sub">Os 10 posts com mais interações no período. Toque em um para ver a auditoria.</p>
+    <div class="am-scroll">
+      <table data-source="ig_posts" data-row-key="id">
+        <thead><tr><th>#</th><th data-field="gancho">Post</th><th data-field="pilar">Pilar</th><th class="am-hide-s" data-field="formato">Formato</th><th class="am-hide-s" data-field="data">Data</th><th data-field="interacoes" style="text-align:right">Interações</th></tr></thead>
+        <tbody data-draw="top"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="am-audit" id="auditoria" data-draw="auditoria" data-source="ig_posts"></section>
+
+  <section class="am-card am-wait" id="em-breve">
+    <h2>Chegando nas próximas fases</h2>
+    <p class="am-sub" style="margin:0">Ranking por salvamentos, 5 pautas com base no que funcionou, recomendações de social media, comparação Instagram × TikTok e a página de Trends com tópicos, hashtags e creators do automobilismo.</p>
+  </section>
+</div>
+
+<script>
+{
+const COR_FMT={Reels:'var(--pink)',Carrossel:'var(--butter)',Foto:'var(--peri)'};
+const COR_PIL={'Explica pra mim':'var(--pink)','Hora da Fofoca':'var(--peach)','Isso já aconteceu':'var(--lilac)','Do paddock':'var(--olive)','É muito real':'var(--butter)','Publi':'var(--rose)'};
+const META_SEMANA=4;
+const DIAS=['seg','ter','qua','qui','sex','sáb','dom'];
+const pd=d3.utcParse('%Y-%m-%d');
+const fmtN=d3.format(',.0f');
+const fmtL=(n)=>fmtN(n).replace(/,/g,'.');
+const fmtD=d3.utcFormat('%d/%m');
+const hoje=d3.utcDay(new Date(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())));
+const janela=()=>Number(dash.params().janela||30);
+const noPeriodo=(rows,j,off=0)=>{const fim=d3.utcDay.offset(hoje,1-off*j),ini=d3.utcDay.offset(fim,-j);return rows.filter(r=>{const d=pd(r.data);return d>=ini&&d<fim;});};
+const med=(a)=>a.length?d3.median(a):0;
+window.amFmt={fmtL,COR_FMT,COR_PIL};
+
+dash.calc('kpis',{title:'Números do período',description:'Posts, interações e média por post na janela escolhida, e na janela anterior de mesmo tamanho.',inputs:['ig_posts'],fn:(posts)=>{
+  const j=Number(dash.params().janela||30);
+  const a=noPeriodo(posts,j,0),b=noPeriodo(posts,j,1);
+  const s=(x)=>d3.sum(x,r=>+r.interacoes);
+  return [{posts:a.length,interacoes:s(a),media:a.length?Math.round(s(a)/a.length):0,posts_ant:b.length,interacoes_ant:s(b),media_ant:b.length?Math.round(s(b)/b.length):0}];
+}});
+dash.calc('por_formato',{title:'Mediana por formato',description:'Mediana de interações por post de cada formato, na janela escolhida.',inputs:['ig_posts'],fn:(posts)=>{
+  const a=noPeriodo(posts,Number(dash.params().janela||30));
+  return d3.groups(a,r=>r.formato).map(([formato,g])=>({formato,mediana:med(g.map(r=>+r.interacoes)),posts:g.length})).sort((x,y)=>y.mediana-x.mediana);
+}});
+dash.calc('por_pilar',{title:'Mediana por pilar',description:'Mediana de interações por post de cada pilar, na janela escolhida.',inputs:['ig_posts'],fn:(posts)=>{
+  const a=noPeriodo(posts,Number(dash.params().janela||30));
+  return d3.groups(a,r=>r.pilar).map(([pilar,g])=>({pilar,mediana:med(g.map(r=>+r.interacoes)),posts:g.length})).sort((x,y)=>y.mediana-x.mediana);
+}});
+dash.calc('por_dia',{title:'Mediana por dia da semana',description:'Mediana de interações por post para cada dia da semana em que foi publicado, em 2026.',inputs:['ig_posts'],fn:(posts)=>
+  ['seg','ter','qua','qui','sex','sáb','dom'].map(dia=>{const g=posts.filter(r=>r.dia_semana===dia);return {dia,mediana:g.length?d3.median(g,r=>+r.interacoes):0,posts:g.length};})
+});
+dash.calc('por_hora',{title:'Mediana por faixa de horário',description:'Mediana de interações por post em cada faixa de horário de Brasília, em 2026.',inputs:['ig_posts'],fn:(posts)=>{
+  const fx=[['Madrugada (0–6h)',0,6],['Manhã (6–12h)',6,12],['Tarde (12–18h)',12,18],['Noite (18–24h)',18,24]];
+  return fx.map(([faixa,a,b])=>{const g=posts.filter(r=>+r.hora>=a&&+r.hora<b);return {faixa,mediana:g.length?d3.median(g,r=>+r.interacoes):0,posts:g.length};});
+}});
+dash.calc('semanas',{title:'Posts nas últimas 4 semanas',description:'Quantos posts saíram em cada uma das últimas 4 semanas (de 7 dias, terminando hoje).',inputs:['ig_posts'],fn:(posts)=>
+  [3,2,1,0].map(k=>{const fim=d3.utcDay.offset(d3.utcDay(new Date()),1-7*k),ini=d3.utcDay.offset(fim,-7);const n=posts.filter(r=>{const d=d3.utcParse('%Y-%m-%d')(r.data);return d>=ini&&d<fim;}).length;return {semana:k===0?'Esta semana':`${k} sem. atrás`,posts:n};})
+});
+
+document.querySelectorAll('.am-pill[data-janela]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.am-pill[data-janela]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  dash.setParams({janela:Number(b.dataset.janela)});
+}));
+dash.onData(()=>{const j=String(janela());document.querySelectorAll('.am-pill[data-janela]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.janela===j)));});
+
+const delta=(el,a,b,label)=>{
+  if(!b){el.textContent='sem período anterior';el.style.color='';return;}
+  const p=Math.round((a-b)/b*100);
+  el.textContent=`${p>=0?'↑':'↓'} ${Math.abs(p)}% vs ${label}`;
+  el.style.color=p>=0?'#1f7a3d':'#b3261e';
+};
+const kp=()=>{const k=dash.data('kpis');return k.status==='ok'&&k.data&&k.data[0]?k.data[0]:null;};
+const nomeJan=()=>({7:'7 dias anteriores',30:'30 dias anteriores',90:'90 dias anteriores',365:'ano anterior'})[janela()]||'período anterior';
+
+dash.draw('k_int',el=>{const k=kp();el.textContent=k?fmtL(k.interacoes):'—';});
+dash.draw('k_med',el=>{const k=kp();el.textContent=k?fmtL(k.media):'—';});
+dash.draw('k_posts',el=>{const k=kp();el.textContent=k?String(k.posts):'—';});
+dash.draw('k_int_d',el=>{const k=kp();if(!k){el.textContent='—';return;}delta(el,k.interacoes,k.interacoes_ant,nomeJan());});
+dash.draw('k_med_d',el=>{const k=kp();if(!k){el.textContent='—';return;}delta(el,k.media,k.media_ant,nomeJan());});
+dash.draw('k_posts_d',el=>{const k=kp();if(!k){el.textContent='—';return;}const d=k.posts-k.posts_ant;el.textContent=`${d>=0?'+':'−'}${Math.abs(d)} vs ${nomeJan()}`;el.style.color=d>=0?'#1f7a3d':'#b3261e';});
+dash.draw('k_seg',el=>{const c=dash.data('ig_conta');el.textContent=c.status==='ok'&&c.data[0]?fmtL(+c.data[0].seguidores):'—';});
+
+dash.draw('resumo',el=>{
+  const k=kp(),f=dash.data('por_formato'),p=dash.data('por_pilar');
+  if(!k){el.textContent='—';return;}
+  if(!k.posts){el.textContent='Nenhum post do Instagram nesse período ainda.';return;}
+  const dp=k.posts-k.posts_ant;
+  let t=`${k.posts} posts, ${fmtL(k.interacoes)} interações. Você postou ${dp===0?'o mesmo que':Math.abs(dp)+(dp>0?' a mais que':' a menos que')} no período anterior.`;
+  if(f.status==='ok'&&f.data.length>1)t+=` ${f.data[0].formato} lidera em mediana por post.`;
+  if(p.status==='ok'&&p.data.length)t+=` Pilar mais forte: ${p.data[0].pilar}.`;
+  el.textContent=t;
+});
+
+const barras=(el,id,rotulo,cor,extra)=>{
+  const s=dash.data(id);
+  if(s.status!=='ok'){el.textContent=s.status==='error'?'Não carregou.':'—';return;}
+  const rows=s.data,mx=d3.max(rows,r=>r.mediana)||1,top=d3.max(rows,r=>r.mediana);
+  el.replaceChildren(...rows.map((r,i)=>{
+    const row=document.createElement('div');row.className='am-bar';
+    const lab=document.createElement('span');lab.textContent=r[rotulo];
+    const tr=document.createElement('div');tr.className='am-track';
+    const fi=document.createElement('div');fi.className='am-fill';fi.style.width=`${Math.max(2,r.mediana/mx*100)}%`;fi.style.background=cor(r);
+    if(r.mediana===top)fi.style.boxShadow='inset 0 0 0 2px #151312';
+    tr.append(fi);
+    const v=document.createElement('b');v.textContent=fmtL(r.mediana)+(extra?extra(r):'');
+    v.setAttribute('data-source',id);v.setAttribute('data-field','mediana');v.setAttribute('data-row',String(i));
+    row.append(lab,tr,v);return row;}));
+  if(!rows.length)el.textContent='Sem posts nesse período.';
+};
+dash.draw('formatos',el=>barras(el,'por_formato','formato',r=>COR_FMT[r.formato]||'var(--lilac)',r=>` · ${r.posts}`));
+dash.draw('pilares',el=>barras(el,'por_pilar','pilar',r=>COR_PIL[r.pilar]||'var(--lilac)',r=>` · ${r.posts}`));
+dash.draw('dias',el=>barras(el,'por_dia','dia',()=>'var(--peri)'));
+dash.draw('horas',el=>barras(el,'por_hora','faixa',()=>'var(--lilac)',r=>` · ${r.posts}`));
+
+dash.draw('semanas',el=>{
+  const s=dash.data('semanas');
+  if(s.status!=='ok'){el.textContent='—';return;}
+  el.replaceChildren(...s.data.map((w,i)=>{
+    const c=document.createElement('div');c.className='am-week';
+    const n=document.createElement('strong');n.textContent=String(w.posts);n.setAttribute('data-source','semanas');n.setAttribute('data-field','posts');n.setAttribute('data-row',String(i));
+    const pc=Math.min(100,Math.round(w.posts/META_SEMANA*100));
+    const l=document.createElement('span');l.textContent=`${w.semana} · ${pc}% da meta`;
+    const r=document.createElement('div');r.className='am-ring';const f=document.createElement('span');f.style.width=pc+'%';r.append(f);
+    c.append(n,l,r);return c;}));
+});
+
+dash.draw('timeline',{mount(el){const svg=d3.select(el).append('svg').attr('role','img').attr('aria-label','Interações de cada post do período, por data');const tip=d3.select(el).append('div').attr('class','am-tip').style('display','none');return {svg,tip};},
+update(el,{svg,tip}){
+  const s=dash.data('ig_posts');svg.selectAll('*').remove();
+  if(s.status!=='ok')return;
+  const j=janela(),rows=noPeriodo(s.data,j).map(r=>({...r,d:pd(r.data),v:+r.interacoes}));
+  const W=el.clientWidth,H=el.clientHeight,m={t:10,r:8,b:26,l:44};
+  if(!rows.length){svg.append('text').attr('x',W/2).attr('y',H/2).attr('text-anchor','middle').text('Sem posts nesse período');return;}
+  const fim=d3.utcDay.offset(hoje,1),ini=d3.utcDay.offset(fim,-j);
+  const x=d3.scaleUtc([ini,fim],[m.l,W-m.r]),y=d3.scaleLinear([0,d3.max(rows,r=>r.v)],[H-m.b,m.t]).nice();
+  const bw=Math.max(3,Math.min(18,(W-m.l-m.r)/j*0.7));
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(W<520?4:7).tickFormat(fmtD).tickSizeOuter(0)).call(g=>g.select('.domain').attr('stroke','var(--am-line)')).call(g=>g.selectAll('line').remove());
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(v=>v>=1000?(v/1000)+' mil':v).tickSize(-(W-m.l-m.r))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('line').attr('stroke','var(--am-line)'));
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x',r=>x(r.d)-bw/2).attr('width',bw).attr('rx',Math.min(6,bw/2))
+    .attr('y',r=>y(r.v)).attr('height',r=>Math.max(1,y(0)-y(r.v))).style('fill',r=>COR_FMT[r.formato]).style('stroke','#151312').style('stroke-width',.6).style('cursor','pointer')
+    .on('pointerenter',(e,r)=>{tip.style('display','block').text(`${fmtD(r.d)} · ${r.formato} · ${fmtL(r.v)} interações — ${r.gancho}`);})
+    .on('pointermove',(e)=>{const [px,py]=d3.pointer(e,el);tip.style('left',Math.min(px+12,W-250)+'px').style('top',Math.max(0,py-50)+'px');})
+    .on('pointerleave',()=>tip.style('display','none'))
+    .on('click',(e,r)=>{window.amSel=r.id;dash.draw('top');dash.draw('auditoria');});
+}});
+
+dash.draw('top',el=>{
+  const s=dash.data('ig_posts');
+  if(s.status!=='ok'){el.replaceChildren();return;}
+  const rows=noPeriodo(s.data,janela()).sort((a,b)=>b.interacoes-a.interacoes).slice(0,10);
+  if(!window.amSel||!s.data.some(r=>r.id===window.amSel))window.amSel=rows[0]&&rows[0].id;
+  el.replaceChildren(...rows.map((r,i)=>{
+    const tr=document.createElement('tr');tr.dataset.key=r.id;tr.setAttribute('aria-selected',String(r.id===window.amSel));tr.tabIndex=0;
+    const c=(t,cls)=>{const td=document.createElement('td');if(cls)td.className=cls;td.textContent=t;return td;};
+    const tg=(t,cor)=>{const td=document.createElement('td');const s=document.createElement('span');s.className='am-tag';s.style.background=cor;s.textContent=t;td.append(s);return td;};
+    const g=c(r.gancho,'am-hook');
+    const f=tg(r.formato,COR_FMT[r.formato]);f.className='am-hide-s';
+    const d=c(fmtD(pd(r.data)),'am-hide-s');
+    tr.append(c(String(i+1)),g,tg(r.pilar,COR_PIL[r.pilar]),f,d,c(fmtL(+r.interacoes),'n'));
+    const pick=()=>{window.amSel=r.id;dash.draw('top');dash.draw('auditoria');};
+    tr.addEventListener('click',pick);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+    return tr;}));
+});
+
+dash.draw('auditoria',el=>{
+  const s=dash.data('ig_posts');
+  if(s.status!=='ok'){el.textContent='';return;}
+  const all=s.data,p=all.find(r=>r.id===window.amSel);
+  if(!p){el.textContent='Toque em um post para ver a auditoria.';return;}
+  const mesmo=all.filter(r=>r.formato===p.formato&&r.id!==p.id);
+  const tip=(k)=>med(mesmo.map(r=>+r[k]));
+  const v=+p.interacoes,t=tip('interacoes');
+  const menos=mesmo.filter(r=>+r.interacoes<v).length;
+  const razao=t?v/t:0;
+  const veredito=razao>=5?'Viral':razao>=1.3?'Acima do seu típico':razao>=0.7?'Dentro do típico':'Abaixo do seu típico';
+  const h=document.createElement('h2');h.textContent=`Auditoria · ${veredito}`;
+  const g=document.createElement('p');g.style.margin='0';g.style.fontSize='17px';g.textContent=`“${p.gancho}”`;
+  const grid=document.createElement('div');grid.className='am-grid';
+  const cell=(lab,val,sub)=>{const d=document.createElement('div');d.className='am-cell';const b=document.createElement('b');b.textContent=val;const sp=document.createElement('span');sp.textContent=lab+(sub?` · típico ${sub}`:'');d.append(b,sp);return d;};
+  grid.append(cell('Interações',fmtL(v),fmtL(t)),cell('Curtidas',fmtL(+p.curtidas),fmtL(tip('curtidas'))),cell('Comentários',fmtL(+p.comentarios),fmtL(tip('comentarios'))),cell(`vs típico de ${p.formato}`,`${razao>=1?'+':'−'}${Math.abs(Math.round((razao-1)*100))}%`));
+  const rk=document.createElement('p');rk.style.margin='0';
+  rk.textContent=`${menos} dos seus outros ${mesmo.length} ${p.formato.toLowerCase()==='reels'?'Reels':p.formato.toLowerCase()+'s'} de 2026 tiveram menos interações que este.`;
+  const leg=(p.gancho||'');
+  const ck=document.createElement('ul');ck.className='am-checks';
+  const li=(t)=>{const l=document.createElement('li');l.textContent=t;ck.append(l);};
+  li(leg.length>90?`Abertura longa (${leg.length} caracteres): tente uma primeira frase de até 60.`:`Abertura curta e clara (${leg.length} caracteres).`);
+  li(/\?/.test(leg)?'Abre com pergunta: bom para comentários.':'Sem pergunta na abertura: uma pergunta pode puxar mais comentários.');
+  const irmaos=all.filter(r=>r.pilar===p.pilar&&r.id!==p.id).sort((a,b)=>b.interacoes-a.interacoes).slice(0,3);
+  const sim=document.createElement('div');
+  const st=document.createElement('p');st.style.margin='0';st.style.fontWeight='500';st.textContent=`Melhores aberturas de “${p.pilar}”`;
+  const ul=document.createElement('ul');ul.className='am-checks';
+  irmaos.forEach(r=>{const l=document.createElement('li');l.textContent=`${fmtL(+r.interacoes)} · “${r.gancho}”`;ul.append(l);});
+  sim.append(st,ul);
+  const nota=document.createElement('p');nota.className='am-note';nota.style.color='#3a332d';
+  nota.textContent='Alcance, salvos, compartilhamentos, CTA e hashtags entram na auditoria quando o Chrome trouxer esses dados e a legenda completa.';
+  const a=document.createElement('a');if(/^https:\/\//.test(p.link)){a.href=p.link;a.target='_blank';a.rel='noopener';a.textContent='Abrir no Instagram ↗';}
+  el.replaceChildren(h,g,grid,rk,ck,sim,a,nota);
+});
+}
+</script>
