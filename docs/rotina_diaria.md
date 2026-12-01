@@ -10,6 +10,10 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
 - Leia antes de escrever: `ArtifactData list` em `datasets` do painel (para ter as versões) e o arquivo de memória do projeto, se existir.
 
 ## 1. Instagram (posts e seguidores)
+- ANTES de rodar, baixe do painel as versões atuais (o painel é a fonte da verdade; o repo pode estar atrasado):
+  leia `datasets/ig_posts` e `datasets/ig_conta` com `ArtifactData get`, pegue o id do asset em `source.url` (`/_blob/<id>`),
+  baixe com `Artifact read` (`url` do painel, `path` = id) e copie o arquivo baixado por cima de `data/ig_posts.json` e `data/ig_conta.json`.
+  Isso preserva os pilares já classificados e o histórico de seguidores.
 - `python3 data/update_ig.py` (da raiz do repo).
 - Se ele listar posts "Sem pilar", classifique cada um lendo o gancho, num destes pilares:
   Explica pra mim · Hora da Fofoca · Isso já aconteceu · Do paddock · É muito real · Publi.
@@ -23,6 +27,9 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
 - Suba `data/trends/hashtags.json` e `data/trends/top_posts_raw.json` como assets e atualize `datasets/trends_hashtags` e `datasets/trends_posts` do mesmo jeito.
 
 ## 3. Tópicos em alta (pesquisa na web)
+- Baixe antes o `topicos.json` atual do painel (mesmo jeito do passo 1, dataset `trends_topicos`).
+- Use a ferramenta WebSearch (várias buscas no mesmo turno); não dependa de abrir sites, a rede desta sessão bloqueia muitos.
+- Todo dia: tire tópicos cujo evento já passou há mais de 3 dias e que não estão mais em alta, atualize status e números, e acrescente o que surgiu nas últimas 24h. Só mantenha um tópico igual se ele ainda for o assunto do momento.
 - Pesquise o que está em alta AGORA em F1, F2, F3, F4 Brasil, F1 Academy, IndyCar e tênis (foco Brasil, mas vale internacional).
 - Leia o calendário do Notion pela visualização (NÃO use SQL, o plano grátis tem limite por hora):
   `notion-query-data-sources` com `{data:{mode:"view", view_url:"https://www.notion.so/1eb4d60d0e3f807c94bcde01c8b7c6ba?v=1fa4d60d0e3f8008a870000c7bc54c2f", page_size:100}}` e pagine com `start_cursor`.
@@ -46,5 +53,5 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
 
 ## 6. Fechar
 - Confira `data/users/me/check` e `runs` do painel; se algo falhou por causa dos seus dados, corrija.
-- `git add data && git commit -m "Rotina diária <data>"` e `git push origin claude/gallant-faraday-os737f`.
+- Tente `git add data && git commit -m "Rotina diária <data>" && git push origin claude/gallant-faraday-os737f`. Se o push for recusado, NÃO é falha da rotina: o painel é a fonte da verdade. Só mencione numa linha no resumo.
 - Termine com um resumo curto em português: posts novos, seguidores, tópicos da semana, ideias levadas ao Notion e qualquer falha.
