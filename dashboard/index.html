@@ -150,6 +150,9 @@
 .am-ptag{border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
 .am-ptag.tt{background:#171513}.am-ptag.ig{background:var(--deep)}
 .am-re{font-size:12px;color:var(--am-soft);display:block;margin-top:3px}
+.am-motivos{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.am-motivos span{border-radius:999px;padding:2px 8px;font-size:11px;color:var(--am-ink)}
+.am-subh{margin:6px 0 0;font-size:13px;font-weight:600}
+.am-plat .am-list li .am-btn{margin-top:6px}
 .am-dias{display:grid;gap:14px}
 .am-dr{display:grid;gap:6px}
 .am-dr .am-dbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:110px}
@@ -198,14 +201,14 @@
         <h2>Recomendações da sua social media</h2>
         <p class="am-cap" style="margin:0">Cada rede tem público e objetivo próprios, então a análise é sempre separada. Base: últimos 90 dias.</p>
         <div class="am-split">
-          <div class="am-plat tt"><div class="am-plath"><span class="am-ptag tt">TikTok</span></div><ul class="am-list" data-draw="recs_tt" data-source="posts"></ul></div>
-          <div class="am-plat ig"><div class="am-plath"><span class="am-ptag ig">Instagram</span></div><ul class="am-list" data-draw="recs_ig" data-source="posts"></ul></div>
+          <div class="am-plat tt"><div class="am-plath"><span class="am-ptag tt">TikTok</span></div><ul class="am-list" data-draw="recs_tt" data-source="posts trends_topicos"></ul></div>
+          <div class="am-plat ig"><div class="am-plath"><span class="am-ptag ig">Instagram</span></div><ul class="am-list" data-draw="recs_ig" data-source="posts trends_topicos"></ul></div>
         </div>
         <h2>5 pautas para gravar agora</h2>
-        <p class="am-cap" style="margin:0">Ideias do seu Notion nos pilares que mais renderam em cada rede. “Dá pra reaproveitar” aparece quando o pilar também vai bem na outra.</p>
+        <p class="am-cap" style="margin:0">Suas pautas do Notion ranqueadas por rede: casam com um tópico em alta, o pilar rende naquela rede, a data está chegando, já estão em andamento, ou você marcou como formato comprovado. As etiquetas mostram o porquê.</p>
         <div class="am-split">
-          <div class="am-plat tt"><div class="am-plath"><span class="am-ptag tt">TikTok</span></div><ul class="am-list" data-draw="pautas_tt" data-source="notion_pipeline posts"></ul></div>
-          <div class="am-plat ig"><div class="am-plath"><span class="am-ptag ig">Instagram</span></div><ul class="am-list" data-draw="pautas_ig" data-source="notion_pipeline posts"></ul></div>
+          <div class="am-plat tt"><div class="am-plath"><span class="am-ptag tt">TikTok</span></div><ul class="am-list" data-draw="pautas_tt" data-source="notion_pipeline posts trends_topicos"></ul><p class="am-subh">Pautas que faltam no Notion</p><ul class="am-list" data-draw="faltam_tt" data-source="trends_topicos notion_all posts"></ul></div>
+          <div class="am-plat ig"><div class="am-plath"><span class="am-ptag ig">Instagram</span></div><ul class="am-list" data-draw="pautas_ig" data-source="notion_pipeline posts trends_topicos"></ul><p class="am-subh">Pautas que faltam no Notion</p><ul class="am-list" data-draw="faltam_ig" data-source="trends_topicos notion_all posts"></ul></div>
         </div>
       </div>
       <div class="am-kpis" style="margin-top:14px">
@@ -483,6 +486,9 @@ dash.draw('destaques',el=>{const s=dash.data('posts');if(s.status!=='ok'){el.rep
   if(!rs.length){const l=document.createElement('li');l.textContent='Sem posts nesse período.';el.replaceChildren(l);}});
 const recsRede=(el,pl)=>{const s=dash.data('posts');if(s.status!=='ok'){el.replaceChildren();return;}
   const rs=filtra(s.data,{j:90,pl});const out=[];const li=(b,t)=>{const l=document.createElement('li');const x=document.createElement('b');x.textContent=b;l.append(x,' ',t);out.push(l);};
+  {const tps=topicosVivos().filter(t=>t.fase!=='Passando do ponto');const fp=forcaPilar(s.data,pl);
+    const top=tps.map(t=>{const f=fp.get(t.pilar);const dl=t.prazo?Math.round((pd(t.prazo)-hoje)/864e5):9;return {t,f,sc:(+t.relevancia||0)+(f?(f-1)*30:0)+(dl<=1?15:0)};}).sort((a,b)=>b.sc-a.sc)[0];
+    if(top){const ang=top.t[pl==='TikTok'?'reativo_tiktok':'reativo_instagram'];li(`Agora: ${top.t.titulo}${top.t.prazo?' ('+prazoTxt(top.t)+')':''}.`,`${ang||''}${top.f&&top.f>=1.1?` O pilar ${top.t.pilar} rende ${pctTxt(top.f)} no seu ${pl}.`:''}`);}}
   const by=(k)=>d3.groups(rs.filter(r=>r.views),r=>r[k]).filter(([,x])=>x.length>=3).map(([k2,x])=>({k:k2,m:d3.median(x,r=>r.views),n:x.length})).sort((a,b)=>b.m-a.m);
   const pi=by('pilar');if(pi.length>1)li(`Aposte em “${pi[0].k}”.`,`Mediana de ${fmtK(pi[0].m)} views por post aqui, contra ${fmtK(pi[pi.length-1].m)} em “${pi[pi.length-1].k}”.`);
   if(pl==='Instagram'){const fo=by('formato');if(fo.length>1)li(`Formato que mais entrega: ${fo[0].k}.`,`Mediana de ${fmtK(fo[0].m)} views em ${fo[0].n} posts.`);}
@@ -496,19 +502,50 @@ const recsRede=(el,pl)=>{const s=dash.data('posts');if(s.status!=='ok'){el.repla
 dash.draw('recs_tt',el=>recsRede(el,'TikTok'));
 dash.draw('recs_ig',el=>recsRede(el,'Instagram'));
 const rankPil=(posts,pl)=>d3.groups(filtra(posts,{j:90,pl}).filter(r=>r.views),r=>r.pilar).filter(([k,x])=>k!=='Publi'&&x.length>=2).map(([k,x])=>({k,m:d3.median(x,r=>r.views)})).sort((a,b)=>b.m-a.m).map(x=>x.k);
+/* pontuação integrada: tendência + pilar por rede + timing + andamento + prioridade */
+const forcaPilar=(posts,pl)=>{const rs=filtra(posts,{j:90,pl}).filter(r=>r.views);const tp=med(rs.map(r=>r.views));const m=new Map();
+  d3.groups(rs,r=>r.pilar).forEach(([k,x])=>{if(x.length>=2&&tp)m.set(k,d3.median(x,r=>r.views)/tp);});return m;};
+const rxTopico=(t)=>{try{return new RegExp(t.palavras||'^$','i');}catch(e){return null;}};
+const topicosVivos=()=>{const s=dash.data('trends_topicos');return s.status==='ok'?s.data.filter(t=>t.fase!=='Passando do ponto'||!t.prazo||pd(t.prazo)>=hoje):[];};
+const casaTopico=(titulo,tps)=>{let best=null;tps.forEach(t=>{const rx=rxTopico(t);const naLista=lista(t.notion).some(n=>String(n).toLowerCase()===String(titulo).toLowerCase());if(naLista||(rx&&rx.test(titulo))){if(!best||(+t.relevancia||0)>(+best.relevancia||0))best=t;}});return best;};
+const prazoTxt=(t)=>{if(!t.prazo)return '';const dl=Math.round((pd(t.prazo)-hoje)/864e5);return dl<=0?'último dia':dl===1?'até amanhã':`até ${fmtD(pd(t.prazo))}`;};
+const pctTxt=(r)=>`${r>=1?'+':'−'}${Math.abs(Math.round((r-1)*100))}%`;
+const pontuar=(r,pl,fp,tps)=>{const motivos=[];let sc=0;
+  const tp=casaTopico(r.titulo,tps);if(tp){const peso=(+tp.relevancia||50)*(tp.fase==='Passando do ponto'?.25:.7);sc+=peso;motivos.push(['🔥',`casa com “${tp.titulo}” · ${prazoTxt(tp)}`,'var(--pink)']);}
+  const f=fp.get(r.pilar);if(f!=null){sc+=Math.max(-20,Math.min(40,(f-1)*40));if(f>=1.1)motivos.push(['📈',`pilar rende ${pctTxt(f)} no ${pl}`,'var(--olive)']);}
+  if(r.data){const dl=Math.round((pd(r.data)-hoje)/864e5);if(dl>=-2&&dl<=7){sc+=15;motivos.push(['🗓',dl<0?'data na semana':dl===0?'marcada pra hoje':`marcada pra ${fmtD(pd(r.data))}`,'var(--peri)']);}else if(dl>7&&dl<=21)sc+=5;else if(dl<-7)sc-=10;}
+  if(['Roteirizado','Gravado','Editado'].includes(r.status)){sc+=12;motivos.push(['🎬',r.status==='Roteirizado'?'já roteirizada':r.status==='Gravado'?'já gravada':'já editada','var(--butter)']);}
+  if(String(r.prioridade||'').startsWith('🟣')){sc+=10;motivos.push(['🟣','formato comprovado','var(--lilac)']);}else if(String(r.prioridade||'').startsWith('🟢'))sc+=4;
+  return {sc,motivos,tp};};
+const itemPauta=(r,pl,outra)=>{const l=document.createElement('li');const a=document.createElement('a');if(/^https:\/\//.test(r.url||'')){a.href=r.url;a.target='_blank';a.rel='noopener';}a.style.color='inherit';a.style.fontWeight='600';a.textContent=r.titulo;
+  const t=document.createElement('span');t.className='am-tag';t.style.background=COR_PIL[r.pilar];t.style.marginLeft='6px';t.textContent=r.pilar;
+  const mv=document.createElement('div');mv.className='am-motivos';r.motivos.forEach(([ic,tx,cor])=>{const s=document.createElement('span');s.style.background=`color-mix(in srgb,${cor} 55%,var(--am-card))`;s.textContent=`${ic} ${tx}`;mv.append(s);});
+  const re=document.createElement('span');re.className='am-re';re.textContent=`${r.status}${outra?` · dá pra reaproveitar no ${pl==='TikTok'?'Instagram':'TikTok'}`:''}`;
+  l.append(a,t,mv,re);return l;};
 const pautasRede=(el,pl)=>{const p=dash.data('notion_pipeline'),s=dash.data('posts');
   if(p.status!=='ok'||s.status!=='ok'){el.replaceChildren();const l=document.createElement('li');l.textContent=p.status==='error'?'Não consegui ler o Notion.':'Carregando o Notion…';el.append(l);return;}
-  const rk=rankPil(s.data,pl).slice(0,3),outra=rankPil(s.data,pl==='TikTok'?'Instagram':'TikTok').slice(0,3);const hojeS=d3.utcFormat('%Y-%m-%d')(hoje);
+  const fp=forcaPilar(s.data,pl),fo=forcaPilar(s.data,pl==='TikTok'?'Instagram':'TikTok'),tps=topicosVivos();
   const redeOk=(r)=>{const t=String(r.redes||'');return !t||t.includes(pl);};
-  const ideias=p.data.filter(r=>r.status!=='Agendado'&&redeOk(r)).map(r=>({...r,pilar:pilarDe(r.tipo,r.titulo)})).filter(r=>rk.includes(r.pilar))
-    .sort((a,b)=>rk.indexOf(a.pilar)-rk.indexOf(b.pilar)||((a.data||'9')<hojeS)-((b.data||'9')<hojeS)||String(a.data).localeCompare(String(b.data))).slice(0,5);
-  el.replaceChildren(...ideias.map(r=>{const l=document.createElement('li');const a=document.createElement('a');if(/^https:\/\//.test(r.url||'')){a.href=r.url;a.target='_blank';a.rel='noopener';}a.style.color='inherit';a.style.fontWeight='600';a.textContent=r.titulo;
-    const t=document.createElement('span');t.className='am-tag';t.style.background=COR_PIL[r.pilar];t.style.marginLeft='6px';t.textContent=r.pilar;
-    const re=document.createElement('span');re.className='am-re';re.textContent=`${r.status}${r.data?' · '+fmtD(pd(r.data)):''}${outra.includes(r.pilar)?` · dá pra reaproveitar no ${pl==='TikTok'?'Instagram':'TikTok'}`:` · formato para o ${pl}`}`;
-    l.append(a,t,re);return l;}));
-  if(!ideias.length){const l=document.createElement('li');l.textContent=`Nenhuma ideia no Notion nos pilares mais fortes do ${pl}.`;el.replaceChildren(l);}};
+  const ideias=p.data.filter(r=>r.status!=='Agendado'&&redeOk(r)).map(r=>{const x={...r,pilar:pilarDe(r.tipo,r.titulo)};return {...x,...pontuar(x,pl,fp,tps)};})
+    .filter(r=>r.pilar!=='Publi').sort((a,b)=>b.sc-a.sc).slice(0,5);
+  el.replaceChildren(...ideias.map(r=>itemPauta(r,pl,(fo.get(r.pilar)||0)>=1.1)));
+  if(!ideias.length){const l=document.createElement('li');l.textContent=`Nenhuma pauta no Notion para o ${pl}.`;el.replaceChildren(l);}};
 dash.draw('pautas_tt',el=>pautasRede(el,'TikTok'));
 dash.draw('pautas_ig',el=>pautasRede(el,'Instagram'));
+const faltamRede=(el,pl)=>{const s=dash.data('posts'),n=dash.data('notion_all');
+  if(s.status!=='ok'||n.status!=='ok'||dash.data('trends_topicos').status!=='ok'){el.replaceChildren();return;}
+  const fp=forcaPilar(s.data,pl);const vivas=n.data.filter(r=>r.status!=='Postado');
+  const tps=topicosVivos().filter(t=>(+t.relevancia||0)>=50&&t.fase!=='Passando do ponto').filter(t=>{const rx=rxTopico(t);return !vivas.some(r=>rx&&rx.test(r.titulo||''))&&!lista(t.notion).some(x=>vivas.some(r=>String(r.titulo).toLowerCase()===String(x).toLowerCase()));});
+  const k=pl==='TikTok'?'tt':'ig';
+  const rs=tps.map(t=>{const f=fp.get(t.pilar);return {t,f,sc:(+t.relevancia||0)+(f?Math.max(-20,Math.min(40,(f-1)*40)):0)};}).sort((a,b)=>b.sc-a.sc).slice(0,3);
+  el.replaceChildren(...rs.map(({t,f})=>{const l=document.createElement('li');const b=document.createElement('b');b.textContent=`Vale criar: ${t.titulo}`;
+    const ang=t[pl==='TikTok'?'reativo_tiktok':'reativo_instagram']||'';const p1=document.createElement('span');p1.className='am-re';
+    p1.textContent=`${t.fase||t.status}${t.prazo?' · '+prazoTxt(t):''}${f?` · o pilar ${t.pilar} rende ${pctTxt(f)} no seu ${pl}`:` · pilar ${t.pilar}`}. Você ainda não tem pauta sobre isso.`;
+    const p2=document.createElement('span');p2.className='am-re';p2.style.color='var(--am-ink)';p2.textContent=`⚡ ${ang}`;
+    l.append(b,p1,p2,botaoSalvar(`ideia_${t.id}_${k}_now`,'+ Ideia',{tipo:'Ideia',titulo:ang,detalhe:`${pl} · postar já · ${t.titulo}`,plataforma:pl,pilar:t.pilar||'',link:t.fonte||''},'dark'));return l;}));
+  if(!rs.length){const l=document.createElement('li');l.textContent='Todos os tópicos relevantes de hoje já têm pauta no seu Notion. 👏';el.replaceChildren(l);}};
+dash.draw('faltam_tt',el=>faltamRede(el,'TikTok'));
+dash.draw('faltam_ig',el=>faltamRede(el,'Instagram'));
 dash.calc('dia_rede',{title:'Melhor dia por rede',description:'Mediana de views por post em cada dia da semana, separado por Instagram e TikTok, em 2026.',inputs:['posts'],fn:(posts)=>{
   const out=[];['TikTok','Instagram'].forEach(pl=>['seg','ter','qua','qui','sex','sáb','dom'].forEach(dia=>{const x=filtra(posts,{pl}).filter(r=>r.views&&r.dia_semana===dia);out.push({plataforma:pl,dia_semana:dia,mediana:x.length?d3.median(x,r=>r.views):null,posts:x.length});}));return out;}});
 dash.draw('dias_rede',el=>{const s=dash.data('dia_rede');if(s.status!=='ok'){el.textContent='—';return;}
