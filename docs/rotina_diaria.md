@@ -33,8 +33,14 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
 - Pesquise o que está em alta AGORA em F1, F2, F3, F4 Brasil, F1 Academy, IndyCar e tênis (foco Brasil, mas vale internacional).
 - Leia o calendário do Notion pela visualização (NÃO use SQL, o plano grátis tem limite por hora):
   `notion-query-data-sources` com `{data:{mode:"view", view_url:"https://www.notion.so/1eb4d60d0e3f807c94bcde01c8b7c6ba?v=1fa4d60d0e3f8008a870000c7bc54c2f", page_size:100}}` e pagine com `start_cursor`.
-- Reescreva `data/trends/topicos.json` com 6 a 10 tópicos que realmente importem esta semana (não force 8).
-  Cada item: `id, titulo, categoria (F1|F2|F3|F4|F1 Academy|IndyCar|Tênis), status (Em alta|Subindo|Morno), data_evento (AAAA-MM-DD), hashtag (de preferência uma das monitoradas), palavras (regex simples para achar posts dela sobre o tema), o_que (2 frases com fatos e números), reativo_tiktok, reativo_instagram, profundo_tiktok, profundo_instagram, pilar, notion (lista de títulos de pautas parecidas do Notion), fonte (URL https da notícia), atualizado (hoje)`.
+- Reescreva `data/trends/topicos.json` com 6 a 10 tópicos do nicho que realmente importem AGORA (não force um número) + 1 a 3 tendências gerais do dia.
+- Ciclo de vida (obrigatório):
+  - Tópico que não está mais em alta SAI da lista. Não mantenha nada só porque estava ontem.
+  - Os que ficam guardam o `em_alta_desde` original (data em que entraram pela 1ª vez) e recebem `fase`: Começando · Subindo · No pico · Rolando faz um tempo (3+ dias ainda forte) · Passando do ponto (vai esfriar em até 1 dia; no dia seguinte sai).
+  - `prazo` (AAAA-MM-DD): último dia em que ainda vale postar sobre o tema.
+  - `relevancia` (0–100): quão importante é postar sobre isso AGORA para ela — pese tamanho da conversa, encaixe com o público dela (mulheres 20+, F1 para iniciantes, Brasil), urgência e se ela tem pauta pronta no Notion. NÃO é tempo no ar. A lista é ordenada por relevância.
+- Tendências gerais (`tipo: "geral"`, `categoria: "Tendência geral"`): assuntos enormes do dia fora do esporte (ex.: Spotify Wrapped, um meme, um lançamento, uma trend de áudio). Só entram se houver uma ponte boa para F1/automobilismo/tênis. Preencha `ponte` (1–2 frases: como trazer para o nicho dela) e os 4 ângulos. Os tópicos do nicho usam `tipo: "nicho"`.
+  Cada item: `id, tipo (nicho|geral), relevancia, fase, em_alta_desde, prazo, ponte (só geral), titulo, categoria (F1|F2|F3|F4|F1 Academy|IndyCar|Tênis), status (Em alta|Subindo|Morno), data_evento (AAAA-MM-DD), hashtag (de preferência uma das monitoradas), palavras (regex simples para achar posts dela sobre o tema), o_que (2 frases com fatos e números), reativo_tiktok, reativo_instagram, profundo_tiktok, profundo_instagram, pilar, notion (lista de títulos de pautas parecidas do Notion), fonte (URL https da notícia), atualizado (hoje)`.
   - `reativo_*`: o que ela pode postar JÁ, 1–2h depois do assunto estourar (reação, trend, fofoca rápida, story). Reativo vem antes de profundo.
   - `profundo_*`: o que programar para 24–48h, ainda surfando o assunto, com mais explicação.
   - TikTok e Instagram são redes com público e objetivo diferentes: escreva ângulos diferentes para cada uma (TikTok: vídeo curto, reação, explicação rápida; Instagram: Reels, story, carrossel). Nunca junte as duas numa recomendação só.
