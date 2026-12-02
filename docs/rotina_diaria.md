@@ -48,10 +48,15 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
 - Suba e atualize `datasets/trends_topicos`.
 
 ## 4. Ideias salvas no painel → Notion
-- Leia `ArtifactData list` em `data/users/me/salvos/itens`. Para cada item com `tipo: "Ideia"` que ainda não tenha `no_notion: true`:
-  crie uma página no banco "Calendário completo" (data source `collection://1eb4d60d-0e3f-80c3-aa3a-000be06c1ce2`) com
-  `Name` = titulo, `Status` = "Idealizando", `Tipo de conteúdo` só se encaixar numa série existente.
-  Depois marque o item com `ArtifactData update` `{no_notion: true}` (com `if_version`).
+- Leia `ArtifactData list` em `data/users/me/salvos/itens`. Para cada item com `tipo: "Ideia"` sem `no_notion: true`, crie uma página no banco
+  "Calendário completo" (data source `collection://1eb4d60d-0e3f-80c3-aa3a-000be06c1ce2`):
+  - `Name` = título curto e claro da pauta (pode enxugar o `titulo` salvo);
+  - `Status` = "Idealizando"; `How urgent?` = "Urgente" se o `detalhe` diz "postar já", senão "Datada";
+  - `Tags` = só a rede do campo `plataforma` (["TikTok"] ou ["Instagram"]); sem plataforma, as duas;
+  - `Date` (obrigatório, senão a pauta some da visualização de calendário): "postar já" = hoje; "aprofundado" = daqui a 1 dia; sem indicação = o próximo dia com menos pautas na semana;
+  - `Tipo de conteúdo` só se encaixar numa série existente (ex.: Hora da Fofoca);
+  - conteúdo: "## Briefing" com o ângulo, o fato principal e "Salvo no Painel Amanda em <data>", e "## Fonte" com o `link`.
+  Depois marque o item com `ArtifactData update` `{no_notion: true}` (com `if_version`). Nunca crie duas páginas para o mesmo item.
 
 ## 5. "Como performou?" no Notion
 - Para posts do Instagram com 3+ dias que casarem com certeza com uma pauta "Postado" do Notion (mesma data e assunto), preencha "Como performou?" se estiver vazio:
