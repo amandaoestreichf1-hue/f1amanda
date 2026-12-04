@@ -152,6 +152,7 @@
 .am-re{font-size:12px;color:var(--am-soft);display:block;margin-top:3px}
 .am-motivos{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.am-motivos span{border-radius:999px;padding:2px 8px;font-size:11px;color:var(--am-ink)}
 .am-subh{margin:6px 0 0;font-size:13px;font-weight:600}
+.am-conf{border-color:#e7b45a;background:color-mix(in srgb,var(--butter) 22%,var(--am-card))}
 .am-plat .am-list li .am-btn{margin-top:6px}
 .am-dias{display:grid;gap:14px}
 .am-dr{display:grid;gap:6px}
@@ -290,6 +291,7 @@
     <section id="planejamento" data-page-body hidden>
       <div class="am-head"><div><h1 class="am-h1">Planejamento de conteúdo</h1><p class="am-lede">Direto do seu F1 content calendar no Notion.</p></div>
         <div class="am-pills" role="group" aria-label="Visão"><button class="am-pill" data-tab="calendario">Calendário</button><button class="am-pill" data-tab="pipeline">Pipeline</button></div></div>
+      <div class="am-card am-conf" id="conferir" style="margin-top:14px"><h2>⚠️ Para conferir no Notion</h2><p class="am-cap">Posts que já saíram no seu feed, mas a pauta no Notion ainda não está como Postado. A rotina diária cruza isso toda manhã.</p><ul class="am-list" data-draw="conferir" data-source="conciliacao"></ul></div>
       <div class="am-counters" style="margin-top:14px" data-source="notion_status">
         <div><b data-draw="c_fila">—</b>na fila (não postados)</div>
         <div><b data-draw="c_roteiro">—</b>roteirizados ou gravados</div>
@@ -526,7 +528,8 @@ const pautasRede=(el,pl)=>{const p=dash.data('notion_pipeline'),s=dash.data('pos
   if(p.status!=='ok'||s.status!=='ok'){el.replaceChildren();const l=document.createElement('li');l.textContent=p.status==='error'?'Não consegui ler o Notion.':'Carregando o Notion…';el.append(l);return;}
   const fp=forcaPilar(s.data,pl),fo=forcaPilar(s.data,pl==='TikTok'?'Instagram':'TikTok'),tps=topicosVivos();
   const redeOk=(r)=>{const t=String(r.redes||'');return !t||t.includes(pl);};
-  const ideias=p.data.filter(r=>r.status!=='Agendado'&&redeOk(r)).map(r=>{const x={...r,pilar:pilarDe(r.tipo,r.titulo)};return {...x,...pontuar(x,pl,fp,tps)};})
+  const feito=jaNoFeed();
+  const ideias=p.data.filter(r=>r.status!=='Agendado'&&redeOk(r)&&!feito.has(idNotion(r.url))).map(r=>{const x={...r,pilar:pilarDe(r.tipo,r.titulo)};return {...x,...pontuar(x,pl,fp,tps)};})
     .filter(r=>r.pilar!=='Publi').sort((a,b)=>b.sc-a.sc).slice(0,5);
   el.replaceChildren(...ideias.map(r=>itemPauta(r,pl,(fo.get(r.pilar)||0)>=1.1)));
   if(!ideias.length){const l=document.createElement('li');l.textContent=`Nenhuma pauta no Notion para o ${pl}.`;el.replaceChildren(l);}};
@@ -778,6 +781,19 @@ dash.draw('hashtags',el=>{const s=dash.data('trends_hashtags');if(s.status!=='ok
     const sm=document.createElement('small');sm.textContent=`${fmtK(r.mediana_curtidas_top)} curtidas no topo${r.posts_por_hora!=null?' · '+String(r.posts_por_hora).replace('.',',')+'/h':''}`;c.append(b,sm,tag('IG','var(--pink)'));return c;}));});
 dash.draw('h_meta',el=>{const s=dash.data('trends_hashtags');el.textContent=s.status==='ok'?`${s.data.length} ativas`:'—';});
 
+const idNotion=(u)=>{const m=String(u||'').replace(/-/g,'').match(/[0-9a-f]{32}/);return m?m[0]:'';};
+const jaNoFeed=()=>{const c=dash.data('conciliacao');return new Set(c.status==='ok'?c.data.map(r=>idNotion(r.notion_url)):[]);};
+dash.draw('conferir',el=>{const c=dash.data('conciliacao');const rs=c.status==='ok'?c.data:[];
+  el.replaceChildren(...rs.map(r=>{const l=document.createElement('li');const b=document.createElement('b');b.textContent=`${r.notion_titulo}`;
+    const st=document.createElement('span');st.className='am-tag';st.style.background=COR_ST[r.notion_status]||'var(--am-line)';st.style.marginLeft='6px';st.textContent=`Notion: ${r.notion_status}`;
+    const p=document.createElement('span');p.className='am-re';p.textContent=`${r.plataforma} · ${fmtD(pd(r.post_data))}: “${r.post_gancho}” · confiança ${r.confianca}`;
+    const m=document.createElement('span');m.className='am-re';m.textContent=r.motivo||'';
+    const ac=document.createElement('div');ac.className='am-acts';ac.style.justifyContent='flex-start';
+    const lk=(href,txt)=>{const a=document.createElement('a');if(/^https:\/\//.test(href||'')){a.href=href;a.target='_blank';a.rel='noopener';}a.textContent=txt;a.style.marginRight='12px';a.style.color='var(--am-ink)';a.style.fontWeight='600';return a;};
+    ac.append(lk(r.post_link,'Ver o post ↗'),lk(r.notion_url,'Abrir no Notion ↗'));
+    l.append(b,st,p,m,ac);return l;}));
+  document.querySelectorAll('#conferir').forEach(x=>{x.hidden=!rs.length;});
+  if(!rs.length){const l=document.createElement('li');l.textContent='Tudo batendo entre o feed e o Notion.';el.replaceChildren(l);}});
 dash.draw('pipe_nota',el=>{const s=dash.data('notion_pipeline');el.textContent=s.status==='ok'?`Mostrando as próximas pautas por data${s.truncated?' (o Notion tem mais do que cabe aqui)':''}. A coluna Ideias mostra as 12 mais próximas.`:'—';});
 }
 </script>

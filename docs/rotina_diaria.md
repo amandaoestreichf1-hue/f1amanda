@@ -39,7 +39,9 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
   - Os que ficam guardam o `em_alta_desde` original (data em que entraram pela 1ª vez) e recebem `fase`: Começando · Subindo · No pico · Rolando faz um tempo (3+ dias ainda forte) · Passando do ponto (vai esfriar em até 1 dia; no dia seguinte sai).
   - `prazo` (AAAA-MM-DD): último dia em que ainda vale postar sobre o tema.
   - `relevancia` (0–100): quão importante é postar sobre isso AGORA para ela — pese tamanho da conversa, encaixe com o público dela (mulheres 20+, F1 para iniciantes, Brasil), urgência e se ela tem pauta pronta no Notion. NÃO é tempo no ar. A lista é ordenada por relevância.
-- Tendências gerais (`tipo: "geral"`, `categoria: "Tendência geral"`): assuntos enormes do dia fora do esporte (ex.: Spotify Wrapped, um meme, um lançamento, uma trend de áudio). Só entram se houver uma ponte boa para F1/automobilismo/tênis. Preencha `ponte` (1–2 frases: como trazer para o nicho dela) e os 4 ângulos. Os tópicos do nicho usam `tipo: "nicho"`.
+- Tendências gerais (`tipo: "geral"`, `categoria: "Tendência geral"`): TODA manhã, varra o que está bombando no Brasil e no mundo fora do esporte
+  (lançamentos, memes, trends de áudio, cultura pop, música, séries, datas como Black Friday/Natal, notícias virais) e traga as 3 a 5 maiores do dia.
+  Para cada uma, pense num jeito de levar para F1/automobilismo/tênis no tom dela e preencha `ponte` (1–2 frases) e os 4 ângulos. Se a ponte ficar forçada, ainda liste com relevância baixa e diga isso na `ponte`. Os tópicos do nicho usam `tipo: "nicho"`.
   Cada item: `id, tipo (nicho|geral), relevancia, fase, em_alta_desde, prazo, ponte (só geral), titulo, categoria (F1|F2|F3|F4|F1 Academy|IndyCar|Tênis), status (Em alta|Subindo|Morno), data_evento (AAAA-MM-DD), hashtag (de preferência uma das monitoradas), palavras (regex simples para achar posts dela sobre o tema), o_que (2 frases com fatos e números), reativo_tiktok, reativo_instagram, profundo_tiktok, profundo_instagram, pilar, notion (lista de títulos de pautas parecidas do Notion), fonte (URL https da notícia), atualizado (hoje)`.
   - `reativo_*`: o que ela pode postar JÁ, 1–2h depois do assunto estourar (reação, trend, fofoca rápida, story). Reativo vem antes de profundo.
   - `profundo_*`: o que programar para 24–48h, ainda surfando o assunto, com mais explicação.
@@ -57,6 +59,14 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
   - `Tipo de conteúdo` só se encaixar numa série existente (ex.: Hora da Fofoca);
   - conteúdo: "## Briefing" com o ângulo, o fato principal e "Salvo no Painel Amanda em <data>", e "## Fonte" com o `link`.
   Depois marque o item com `ArtifactData update` `{no_notion: true}` (com `if_version`). Nunca crie duas páginas para o mesmo item.
+
+## 4b. Feed × Notion (conciliação)
+- Pegue os posts do Instagram dos últimos 14 dias (de `data/ig_posts.json`) e as pautas do Notion (leitura por "view") que NÃO estão como Postado.
+- Para cada post, procure a pauta que ele cumpre (mesmo assunto/ângulo, data perto). Se achar uma pauta ainda não marcada como Postado, registre em
+  `data/conciliacao.json`: `{id, plataforma, post_data, post_link, post_gancho, notion_url, notion_titulo, notion_status, confianca (alta|média), motivo}`.
+  Só "alta" quando título e legenda falam claramente da mesma coisa; na dúvida, "média". Não mude o status no Notion: só sinalize.
+- Remova do arquivo o que ela já resolveu (pauta virou Postado). Suba como asset e atualize `datasets/conciliacao`.
+- TikTok: quando houver dados novos do TikTok no painel (`datasets/tt_posts`), faça o mesmo para eles.
 
 ## 5. "Como performou?" no Notion
 - Para posts do Instagram com 3+ dias que casarem com certeza com uma pauta "Postado" do Notion (mesma data e assunto), preencha "Como performou?" se estiver vazio:
