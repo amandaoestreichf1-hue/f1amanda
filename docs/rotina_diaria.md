@@ -62,6 +62,18 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
   Só fatos que a fonte confirma. Sem pilotos ou perfis oficiais como "creators".
 - Suba e atualize `datasets/trends_topicos`.
 
+## 3b. Agenda de eventos (cobertura é prioridade)
+- Baixe o `eventos.json` atual do painel (dataset `eventos`, como no passo 1) para `data/eventos/eventos.json`.
+- Mantenha uma agenda dos próximos ~4 meses: F1 (GPs, testes, lançamentos de carros, gala da FIA), F2/F3, F4 Brasil, Stock Car, F1 Academy, IndyCar,
+  endurance (Daytona, Le Mans), tênis (Grand Slams, ATP/WTA no Brasil, exibições, jogos do João Fonseca) e eventos que ela vai presencialmente
+  (veja no Notion a visualização "Corridas e eventos" e pautas com "vou/fui/presencial"). Confirme datas com WebSearch e coloque a `fonte`.
+- Cada evento: `{id, nome, categoria, inicio, fim, local, tipo, presencial (true|false|null se não sabe), peso (3 = Grand Slam, abertura/final de temporada, evento em que ela vai; 2 = etapa importante; 1 = menor), aquecimento_dias (30/14/7 conforme o peso), palavras (regex), pilar, fonte, atualizado}`
+  e ângulos por fase e rede: `aquecimento_tiktok/_instagram` (o mês antes, para ir aquecendo), `semana_tiktok/_instagram` (a semana do evento),
+  `cobertura_tiktok/_instagram` (durante; se presencial, bastidores/POV/stories ao vivo), `repercussao_tiktok/_instagram` (até 3 dias depois).
+- Tire eventos que acabaram há mais de 3 dias. Corrija datas que mudaram. Acrescente os que entram na janela.
+- Suba como asset e atualize `datasets/eventos`.
+- No resumo, liste os eventos da semana e diga, para cada um em "Semana do evento" ou "Aquecendo", se já há pauta no Notion; se não houver, sugira o ângulo da fase para cada rede.
+
 ## 4. Ideias salvas no painel → Notion
 - Leia `ArtifactData list` em `data/users/me/salvos/itens`. Para cada item com `tipo: "Ideia"` sem `no_notion: true`, crie uma página no banco
   "Calendário completo" (data source `collection://1eb4d60d-0e3f-80c3-aa3a-000be06c1ce2`):
