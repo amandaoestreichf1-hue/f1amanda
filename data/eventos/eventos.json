@@ -21,7 +21,9 @@
   "cobertura_instagram": "Stories ao vivo + Reels com o melhor momento",
   "repercussao_tiktok": "O que o jogo mostrou sobre o Fonseca para 2027",
   "repercussao_instagram": "Carrossel: 5 momentos do Fonseca × Federer",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": null,
+  "palavras_hist": "federer|fonseca"
  },
  {
   "id": "gp-abu-dhabi",
@@ -45,7 +47,13 @@
   "cobertura_instagram": "Stories durante a corrida + Reels pós-corrida",
   "repercussao_tiktok": "Quem Serviu e Quem Dormiu — Abu Dhabi",
   "repercussao_instagram": "Carrossel: o fim da temporada em fotos",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "GP de Abu Dhabi 2025",
+   "inicio": "2025-12-05",
+   "fim": "2025-12-07"
+  },
+  "palavras_hist": "abu dhabi|yas marina|you are a formula|campeão mundial|novo número 1"
  },
  {
   "id": "f2-final",
@@ -69,7 +77,13 @@
   "cobertura_instagram": "Reels curto com o campeão",
   "repercussao_tiktok": "O que o título da F2 abre para 2027",
   "repercussao_instagram": "Carrossel: campeões da F2 que foram para a F1",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "Final da F2 2025",
+   "inicio": "2025-12-05",
+   "fim": "2025-12-07"
+  },
+  "palavras_hist": "f2|fórmula 2|formula 2"
  },
  {
   "id": "teste-pos-temporada",
@@ -93,7 +107,13 @@
   "cobertura_instagram": "Story com tempos do dia",
   "repercussao_tiktok": "Como foi o Drugovich no teste",
   "repercussao_instagram": "Carrossel: os novatos do teste",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "Teste pós-temporada 2025",
+   "inicio": "2025-12-09",
+   "fim": "2025-12-09"
+  },
+  "palavras_hist": "teste|pós-temporada|pos-temporada|young driver"
  },
  {
   "id": "stock-superfinal",
@@ -117,7 +137,13 @@
   "cobertura_instagram": "Stories ao vivo + Reels do momento do título",
   "repercussao_tiktok": "O campeão da Stock em 60s",
   "repercussao_instagram": "Dump/carrossel da Super Final",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "Super Final da Stock 2025",
+   "inicio": "2025-12-12",
+   "fim": "2025-12-14"
+  },
+  "palavras_hist": "stock car|@stock_car|super final|fraga"
  },
  {
   "id": "f4-final",
@@ -141,7 +167,13 @@
   "cobertura_instagram": "Stories da pista",
   "repercussao_tiktok": "O caminho do campeão da F4 até a F1",
   "repercussao_instagram": "Carrossel: F4 → F1",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "Final da F4 Brasil 2025",
+   "inicio": "2025-12-12",
+   "fim": "2025-12-14"
+  },
+  "palavras_hist": "f4|f4brasileira|racingtmg|pilota reserva"
  },
  {
   "id": "fonseca-alcaraz",
@@ -165,7 +197,9 @@
   "cobertura_instagram": "Stories ao vivo + Reels com o melhor ponto",
   "repercussao_tiktok": "O que eu vi de perto no Fonseca × Alcaraz",
   "repercussao_instagram": "Dump do Super Match",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": null,
+  "palavras_hist": "alcaraz|super match"
  },
  {
   "id": "australian-open",
@@ -189,7 +223,13 @@
   "cobertura_instagram": "Stories dos jogos + Reels dos melhores pontos",
   "repercussao_tiktok": "Quem serviu e quem dormiu no Australian Open",
   "repercussao_instagram": "Carrossel do campeão",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "Australian Open 2026",
+   "inicio": "2026-01-18",
+   "fim": "2026-02-01"
+  },
+  "palavras_hist": "australian open|melbourne|aberto da austrália|fonseca|#ao"
  },
  {
   "id": "daytona-24h",
@@ -213,7 +253,13 @@
   "cobertura_instagram": "Stories durante a prova",
   "repercussao_tiktok": "Como foi o Verstappen em Daytona",
   "repercussao_instagram": "Carrossel do resultado",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "24 Horas de Daytona 2026",
+   "inicio": "2026-01-24",
+   "fim": "2026-01-25"
+  },
+  "palavras_hist": "daytona|24 horas|imsa"
  },
  {
   "id": "rio-open",
@@ -237,7 +283,13 @@
   "cobertura_instagram": "Stories + Reels dos melhores pontos",
   "repercussao_tiktok": "O Rio Open em 60s",
   "repercussao_instagram": "Dump do Rio Open",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "Rio Open 2026",
+   "inicio": "2026-02-14",
+   "fim": "2026-02-22"
+  },
+  "palavras_hist": "rio open|jockey|saibro|fonseca"
  },
  {
   "id": "f1-testes-2027",
@@ -261,7 +313,13 @@
   "cobertura_instagram": "Story diário com os tempos",
   "repercussao_tiktok": "Quem chega forte em 2027",
   "repercussao_instagram": "Carrossel: power ranking pós-testes",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "Testes da F1 2026 no Bahrein",
+   "inicio": "2026-02-11",
+   "fim": "2026-02-20"
+  },
+  "palavras_hist": "pr[ée]-?tempo|testes|bahrein|bahrain|barcelona"
  },
  {
   "id": "indycar-st-pete",
@@ -285,7 +343,13 @@
   "cobertura_instagram": "Stories durante a prova",
   "repercussao_tiktok": "Quem Serviu e Quem Dormiu — St. Pete",
   "repercussao_instagram": "Carrossel do resultado",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "Abertura da IndyCar 2026",
+   "inicio": "2026-03-01",
+   "fim": "2026-03-01"
+  },
+  "palavras_hist": "indycar|st\\. ?pete|petersburg"
  },
  {
   "id": "f1-bahrein-2027",
@@ -309,6 +373,12 @@
   "cobertura_instagram": "Stories + Reels pós-corrida",
   "repercussao_tiktok": "Quem Serviu e Quem Dormiu — Bahrein",
   "repercussao_instagram": "Carrossel da abertura",
-  "atualizado": "2026-12-04"
+  "atualizado": "2026-12-04",
+  "edicao_anterior": {
+   "nome": "Abertura da F1 2026 (Austrália)",
+   "inicio": "2026-03-06",
+   "fim": "2026-03-08"
+  },
+  "palavras_hist": "austrália|australia|melbourne|primeira corrida|abertura da temporada|gp de abertura"
  }
 ]

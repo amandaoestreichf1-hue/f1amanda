@@ -70,6 +70,9 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
 - Cada evento: `{id, nome, categoria, inicio, fim, local, tipo, presencial (true|false|null se não sabe), peso (3 = Grand Slam, abertura/final de temporada, evento em que ela vai; 2 = etapa importante; 1 = menor), aquecimento_dias (30/14/7 conforme o peso), palavras (regex), pilar, fonte, atualizado}`
   e ângulos por fase e rede: `aquecimento_tiktok/_instagram` (o mês antes, para ir aquecendo), `semana_tiktok/_instagram` (a semana do evento),
   `cobertura_tiktok/_instagram` (durante; se presencial, bastidores/POV/stories ao vivo), `repercussao_tiktok/_instagram` (até 3 dias depois).
+- Para eventos recorrentes, preencha `edicao_anterior: {nome, inicio, fim}` (datas confirmadas na web) e `palavras_hist`: regex com as palavras que ELA
+  usaria nas legendas dessa cobertura (nome do evento, apelidos, @ do evento, nomes dos protagonistas). O painel usa isso para mostrar "Da última vez":
+  o que ela postou na edição anterior e o que rendeu, por rede. Prefira palavras específicas: nada de termos genéricos que puxem outros assuntos.
 - Tire eventos que acabaram há mais de 3 dias. Corrija datas que mudaram. Acrescente os que entram na janela.
 - Suba como asset e atualize `datasets/eventos`.
 - No resumo, liste os eventos da semana e diga, para cada um em "Semana do evento" ou "Aquecendo", se já há pauta no Notion; se não houver, sugira o ângulo da fase para cada rede.

@@ -156,7 +156,9 @@
 .am-ev2{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 4px;border-bottom:1px solid var(--am-line)}
 .am-ev2:last-child{border-bottom:0}.am-ev2.am-later{opacity:.55}
 .am-evd b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.am-evd small{font-size:12px;color:var(--am-soft)}
-.am-evang{display:grid;gap:6px;margin-top:8px}.am-evang>div{font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.am-evang{display:grid;gap:6px;margin-top:8px}
+.am-hist{margin-top:10px;background:var(--am-bg);border-radius:12px;padding:10px 12px;display:grid;gap:5px;font-size:13px}
+.am-hist .am-hl2{color:var(--am-soft);padding-left:4px}.am-hist .am-hl2 a{color:var(--am-ink)}.am-evang>div{font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .am-evang .am-btn{padding:4px 10px;min-height:28px;font-size:12px}
 .am-sync{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:color-mix(in srgb,var(--butter) 70%,var(--am-card));color:#171513;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:500}
 .am-sync>span{flex:1 1 260px}
@@ -313,7 +315,7 @@
       <div class="am-head"><div><h1 class="am-h1">Planejamento de conteúdo</h1><p class="am-lede">Direto do seu F1 content calendar no Notion.</p></div>
         <div class="am-pills" role="group" aria-label="Visão"><button class="am-pill" data-tab="calendario">Calendário</button><button class="am-pill" data-tab="pipeline">Pipeline</button></div></div>
       <div class="am-card am-conf" id="conferir" style="margin-top:14px"><h2>⚠️ Para conferir no Notion</h2><p class="am-cap">Posts que já saíram no seu feed, mas a pauta no Notion ainda não está como Postado. A rotina diária cruza isso toda manhã.</p><ul class="am-list" data-draw="conferir" data-source="conciliacao"></ul></div>
-      <div class="am-card" id="agenda" style="margin-top:14px"><h2>Agenda de eventos</h2><p class="am-cap">Corridas, torneios e eventos dos próximos meses, presenciais ou não. Cada um passa por fases: aquecendo (até 1 mês antes nos grandes), semana do evento, acontecendo e repercussão (3 dias depois). As recomendações e as pautas levam isso em conta.</p><div class="am-agenda" data-draw="agenda" data-source="eventos notion_all"></div></div>
+      <div class="am-card" id="agenda" style="margin-top:14px"><h2>Agenda de eventos</h2><p class="am-cap">Corridas, torneios e eventos dos próximos meses, presenciais ou não. Cada um passa por fases: aquecendo (até 1 mês antes nos grandes), semana do evento, acontecendo e repercussão (3 dias depois). As recomendações e as pautas levam isso em conta.</p><div class="am-agenda" data-draw="agenda" data-source="eventos notion_all posts ig_hist"></div></div>
       <div class="am-counters" style="margin-top:14px" data-source="notion_status">
         <div><b data-draw="c_fila">—</b>na fila (não postados)</div>
         <div><b data-draw="c_roteiro">—</b>roteirizados ou gravados</div>
@@ -843,6 +845,30 @@ document.querySelectorAll('#sync-como').forEach(b=>b.addEventListener('click',()
 document.querySelectorAll('#sync-fechar').forEach(b=>b.addEventListener('click',()=>{window.amSyncFechado=true;document.querySelectorAll('#aviso-sync').forEach(x=>{x.hidden=true;});}));
 document.querySelectorAll('#sync-copiar').forEach(b=>b.addEventListener('click',async()=>{const t=(document.querySelector('#sync-pedido')||{}).textContent||'';const ok=document.querySelector('#sync-ok');
   try{await navigator.clipboard.writeText(t);if(ok)ok.className='';ok&&ok.setAttribute('aria-label','copiado');b.setAttribute('aria-pressed','true');}catch(e){b.setAttribute('aria-pressed','false');}}));
+const historicoEvento=(e)=>{const a=e.edicao_anterior;if(!a||!a.inicio)return null;
+  const ps=dash.data('posts'),hs=dash.data('ig_hist');const f=d3.utcFormat('%Y-%m-%d');
+  const aq=+e.aquecimento_dias||14,ini=pd(a.inicio),fim=pd(a.fim||a.inicio);const jIni=f(d3.utcDay.offset(ini,-aq)),jFim=f(d3.utcDay.offset(fim,3));
+  let rx=null;try{rx=new RegExp(e.palavras_hist||e.palavras||'^$','i');}catch(_){}
+  const faseDe=(d)=>{const x=pd(d);return x<d3.utcDay.offset(ini,-7)?'Aquecimento':x<ini?'Semana':x<=d3.utcDay.offset(fim,0)?'Cobertura':'Repercussão';};
+  const noEvento=(d)=>d>=f(ini)&&d<=f(d3.utcDay.offset(fim,1));
+  const out=[];
+  if(ps.status==='ok'){const vivos=ps.data.filter(r=>!r.impulsionado);
+    ['TikTok','Instagram'].forEach(pl=>{const base=vivos.filter(r=>r.plataforma===pl);const tv=med(base.map(r=>r.views)),ti=med(base.map(r=>(r.curtidas||0)+(r.comentarios||0)));
+      base.filter(r=>r.data>=jIni&&r.data<=jFim&&((rx&&rx.test(r.gancho||'')))).forEach(r=>{const usaV=r.views!=null&&tv;const x=usaV?r.views/tv:(ti?((r.curtidas||0)+(r.comentarios||0))/ti:null);
+        if(x!=null)out.push({pl,data:r.data,gancho:r.gancho,link:r.link,x,fase:faseDe(r.data),med:usaV?'views':'curtidas'});});});}
+  if(hs.status==='ok'){const ti=med(hs.data.map(r=>+r.interacoes));
+    hs.data.filter(r=>r.data>=jIni&&r.data<=jFim&&((rx&&rx.test((r.legenda||'')+' '+(r.gancho||''))))).forEach(r=>{if(ti)out.push({pl:'Instagram',data:r.data,gancho:r.gancho,link:r.link,x:(+r.interacoes)/ti,fase:faseDe(r.data),med:'curtidas'});});}
+  return {a,posts:out,semTT:a.fim<'2026-01-05'};};
+const blocoHistorico=(e)=>{const hst=historicoEvento(e);if(!hst)return null;const box=document.createElement('div');box.className='am-hist';
+  const t=document.createElement('b');t.textContent=`📚 Da última vez · ${hst.a.nome}`;box.append(t);
+  ['TikTok','Instagram'].forEach(pl=>{const k=pl==='TikTok'?'tt':'ig';const rs=hst.posts.filter(p=>p.pl===pl).sort((a,b)=>b.x-a.x);
+    const d=document.createElement('div');const tg=document.createElement('span');tg.className='am-ptag '+k;tg.textContent=pl;d.append(tg,' ');
+    if(!rs.length){d.append(pl==='TikTok'&&hst.semTT?'sem dados do TikTok antes de 2026.':'você não postou sobre a edição anterior: espaço livre.');box.append(d);return;}
+    const porFase=d3.rollups(rs,v=>d3.median(v,p=>p.x),p=>p.fase).sort((a,b)=>b[1]-a[1]);
+    d.append(`${rs.length} ${rs.length===1?'post':'posts'}; a fase que mais rendeu foi ${porFase[0][0].toLowerCase()} (${porFase[0][1].toFixed(1).replace('.',',')}× o seu típico).`);box.append(d);
+    rs.slice(0,2).forEach(p=>{const l=document.createElement('div');l.className='am-hl2';const a=document.createElement('a');if(/^https:\/\//.test(p.link||'')){a.href=p.link;a.target='_blank';a.rel='noopener';}
+      a.textContent=`“${p.gancho}”`;l.append(`${p.x>=1?'🔥':'·'} ${p.x.toFixed(1).replace('.',',')}× em ${p.med} · ${p.fase} · ${fmtD(pd(p.data))} `,a);box.append(l);});});
+  return box;};
 const COR_FASE_EV={'Acontecendo':'var(--pink)','Semana do evento':'var(--peach)','Repercussão':'var(--lilac)','Aquecendo':'var(--butter)','Mais adiante':'var(--am-line)'};
 dash.draw('agenda',el=>{const s=dash.data('eventos'),n=dash.data('notion_all');if(s.status!=='ok'){el.textContent=s.status==='error'?'Não carregou.':'—';return;}
   const rs=s.data.map(e=>({e,f:faseEvento(e)})).filter(x=>x.f&&x.f.d<=120).sort((a,b)=>a.e.inicio<b.e.inicio?-1:1);
@@ -859,6 +885,7 @@ dash.draw('agenda',el=>{const s=dash.data('eventos'),n=dash.data('notion_all');i
       const ang=document.createElement('div');ang.className='am-evang';
       [['TikTok','tt'],['Instagram','ig']].forEach(([pl,k])=>{const txt=e[f.k+(pl==='TikTok'?'_tiktok':'_instagram')];if(!txt)return;const d=document.createElement('div');const p=document.createElement('span');p.className='am-ptag '+k;p.textContent=pl;const s2=document.createElement('span');s2.textContent=' '+txt;d.append(p,s2,botaoSalvar(`ideia_ev_${e.id}_${f.k}_${k}`,'+ Ideia',{tipo:'Ideia',titulo:txt,detalhe:`${pl} · ${f.nome} · ${e.nome}`,plataforma:pl,pilar:e.pilar||'',link:e.fonte||''},'dark'));ang.append(d);});
       body.append(cob,ang);}
+    const hb=blocoHistorico(e);if(hb)body.append(hb);
     row.append(dt,body);return row;}));
   if(!rs.length)el.textContent='Nenhum evento nos próximos meses.';});
 dash.draw('pipe_nota',el=>{const s=dash.data('notion_pipeline');el.textContent=s.status==='ok'?`Mostrando as próximas pautas por data${s.truncated?' (o Notion tem mais do que cabe aqui)':''}. A coluna Ideias mostra as 12 mais próximas.`:'—';});
