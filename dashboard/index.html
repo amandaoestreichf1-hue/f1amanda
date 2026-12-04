@@ -152,6 +152,11 @@
 .am-re{font-size:12px;color:var(--am-soft);display:block;margin-top:3px}
 .am-motivos{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.am-motivos span{border-radius:999px;padding:2px 8px;font-size:11px;color:var(--am-ink)}
 .am-subh{margin:6px 0 0;font-size:13px;font-weight:600}
+.am-sync{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:color-mix(in srgb,var(--butter) 70%,var(--am-card));color:#171513;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:500}
+.am-sync>span{flex:1 1 260px}
+.am-sbtn{border:1.5px solid #171513;background:transparent;color:#171513;border-radius:999px;padding:4px 10px;font:600 12px var(--font-anthropic-sans);cursor:pointer;min-height:30px}
+.am-sbtn[aria-pressed=true]{background:#171513;color:#fff}
+.am-syncbox{flex-basis:100%;display:grid;gap:6px}.am-syncbox p{margin:0;font-weight:400}
 .am-conf{border-color:#e7b45a;background:color-mix(in srgb,var(--butter) 22%,var(--am-card))}
 .am-plat .am-list li .am-btn{margin-top:6px}
 .am-dias{display:grid;gap:14px}
@@ -186,6 +191,16 @@
   </nav>
 
   <main class="am-main">
+    <div class="am-sync" id="aviso-sync" hidden>
+      <span data-draw="sync_txt" data-source="sincronia">—</span>
+      <button class="am-sbtn" id="sync-como" aria-expanded="false">Como sincronizar</button>
+      <button class="am-sbtn" id="sync-fechar" aria-label="Esconder aviso">✕</button>
+      <div class="am-syncbox" id="sync-box" hidden>
+        <p>No seu notebook, abra o Claude desktop, comece uma conversa do Claude Code na pasta F1Amanda (rodando no computador) e cole:</p>
+        <pre class="am-prompt" id="sync-pedido">Sincroniza o Painel Amanda pelo meu Chrome: siga docs/sincronizar_computador.md do repositório amandaoestreichf1-hue/f1amanda (branch claude/gallant-faraday-os737f). Painel: https://claude.ai/artifact/PDAQp7W4TTFAvwJiskahi8</pre>
+        <button class="am-sbtn" id="sync-copiar">Copiar pedido</button> <small id="sync-ok"></small>
+      </div>
+    </div>
     <!-- VISÃO GERAL -->
     <section id="visao" data-page-body>
       <div class="am-head">
@@ -794,6 +809,26 @@ dash.draw('conferir',el=>{const c=dash.data('conciliacao');const rs=c.status==='
     l.append(b,st,p,m,ac);return l;}));
   document.querySelectorAll('#conferir').forEach(x=>{x.hidden=!rs.length;});
   if(!rs.length){const l=document.createElement('li');l.textContent='Tudo batendo entre o feed e o Notion.';el.replaceChildren(l);}});
+dash.calc('sincronia',{title:'O que precisa do seu computador',description:'Dados que só a coleta pelo Chrome traz (views, salvamentos e compartilhamentos do Instagram; salvamentos do TikTok) e há quantos dias foram atualizados. Entra na lista com 7 dias ou mais, ou com 5 ou mais posts recentes sem esses números.',inputs:['ig_insights','posts'],fn:(insights,posts)=>{
+  const h=d3.utcDay(new Date(Date.now()-3*3600e3)),f=d3.utcFormat('%Y-%m-%d'),p=d3.utcParse('%Y-%m-%d');
+  const ult=d3.max(insights,r=>r.coletado_em);const dias=ult?Math.round((h-p(String(ult).slice(0,10)))/864e5):null;
+  const desde=f(d3.utcDay.offset(h,-30));
+  const igSem=posts.filter(r=>r.plataforma==='Instagram'&&r.data>=desde&&r.views==null).length;
+  const ttSem=posts.filter(r=>r.plataforma==='TikTok'&&r.data>=desde&&r.salvamentos==null).length;
+  const ultTT=d3.max(posts.filter(r=>r.plataforma==='TikTok'),r=>r.data);const diasTT=ultTT?Math.round((h-p(ultTT))/864e5):null;
+  const out=[];
+  if((dias!=null&&dias>=7)||igSem>=5)out.push({fonte:'Instagram: views, salvos e compartilhamentos',dias,pendentes:igSem});
+  if(ttSem>=5)out.push({fonte:'TikTok: salvamentos',dias,pendentes:ttSem});
+  if(diasTT!=null&&diasTT>=7)out.push({fonte:'TikTok: vídeos novos',dias:diasTT,pendentes:null});
+  return out;}});
+dash.draw('sync_txt',el=>{const s=dash.data('sincronia');const rs=s.status==='ok'?s.data:[];
+  document.querySelectorAll('#aviso-sync').forEach(x=>{x.hidden=!rs.length||window.amSyncFechado===true;});
+  if(!rs.length){el.textContent='';return;}
+  el.textContent='⚠️ Desatualizado: '+rs.map(r=>`${r.fonte}${r.dias!=null?` (há ${r.dias} dias)`:''}${r.pendentes?` · ${r.pendentes} posts sem esses números`:''}`).join(' · ')+'. Sincronize no seu computador.';});
+document.querySelectorAll('#sync-como').forEach(b=>b.addEventListener('click',()=>{const x=document.querySelector('#sync-box');if(!x)return;x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));}));
+document.querySelectorAll('#sync-fechar').forEach(b=>b.addEventListener('click',()=>{window.amSyncFechado=true;document.querySelectorAll('#aviso-sync').forEach(x=>{x.hidden=true;});}));
+document.querySelectorAll('#sync-copiar').forEach(b=>b.addEventListener('click',async()=>{const t=(document.querySelector('#sync-pedido')||{}).textContent||'';const ok=document.querySelector('#sync-ok');
+  try{await navigator.clipboard.writeText(t);if(ok)ok.className='';ok&&ok.setAttribute('aria-label','copiado');b.setAttribute('aria-pressed','true');}catch(e){b.setAttribute('aria-pressed','false');}}));
 dash.draw('pipe_nota',el=>{const s=dash.data('notion_pipeline');el.textContent=s.status==='ok'?`Mostrando as próximas pautas por data${s.truncated?' (o Notion tem mais do que cabe aqui)':''}. A coluna Ideias mostra as 12 mais próximas.`:'—';});
 }
 </script>
