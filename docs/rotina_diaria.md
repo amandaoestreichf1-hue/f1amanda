@@ -22,6 +22,19 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
   e atualize `datasets/ig_posts` e `datasets/ig_conta` com `ArtifactData update`: `source.url` = novo `/_blob/...`,
   `updated: {at: <agora ISO>, by: "Claude, rotina diária (API do Instagram)"}`, com `if_version` da leitura.
 
+## 1b. TikTok (API oficial)
+- Se as variáveis TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET e TIKTOK_REFRESH_TOKEN existirem no ambiente:
+  baixe antes do painel o `tt_posts.json` atual (dataset `tt_posts`, mesmo jeito do passo 1) por cima de `data/tt_posts.json`,
+  e o `tt_conta.json` se existir o dataset `tt_conta`. Depois rode
+  `python3 data/tiktok_api.py atualizar <scratchpad>/tiktok_refresh_token_novo.txt`.
+- Classifique os "Sem pilar" como no passo 1. Suba `data/tt_posts.json` e `data/tt_conta.json` como assets e atualize
+  `datasets/tt_posts` e `datasets/tt_conta` (crie `tt_conta` se não existir: título "Seguidores do TikTok").
+- Se aparecer "AVISO: o TikTok trocou a chave de renovação", diga no resumo, em destaque, que ela precisa copiar o arquivo novo para
+  TIKTOK_REFRESH_TOKEN. Se a renovação falhar, avise que é preciso reconectar (docs/conectar_tiktok.md). Nunca imprima tokens.
+- Sem as variáveis, pule este passo e diga no resumo que o TikTok ainda não está conectado.
+- Aprendizado por rede: sempre que um post existir nas duas redes (mesmo tema no mesmo dia ou dia seguinte), compare a performance
+  de cada um contra o típico daquela rede e cite no resumo os contrastes fortes (ex.: "Daytona: bom no Instagram, fraco no TikTok").
+
 ## 2. Hashtags e top posts do nicho
 - `python3 data/trends/hashtags.py data/trends` (usa curl; se uma hashtag falhar, siga com as outras).
 - Suba `data/trends/hashtags.json` e `data/trends/top_posts_raw.json` como assets e atualize `datasets/trends_hashtags` e `datasets/trends_posts` do mesmo jeito.
