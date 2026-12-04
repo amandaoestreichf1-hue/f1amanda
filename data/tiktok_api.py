@@ -22,7 +22,7 @@ BRT = timezone(timedelta(hours=-3))
 
 
 def env(nome, obrigatorio=True):
-    v = os.environ.get(nome, "").strip()
+    v = os.environ.get(nome, "").strip().strip("<>\"' ").strip()
     if obrigatorio and not v:
         raise SystemExit(f"Falta a variável de ambiente {nome} no ambiente f1amanda.")
     return v
