@@ -199,6 +199,7 @@
   </nav>
 
   <main class="am-main">
+    <p class="am-warn" id="nao-salvou" role="status" data-draw="aviso_salvo"></p>
     <div class="am-sync" id="aviso-sync" hidden>
       <span data-draw="sync_txt" data-source="sincronia">—</span>
       <button class="am-sbtn" id="sync-como" aria-expanded="false">Como sincronizar</button>
@@ -354,7 +355,7 @@
       <div id="tt-salvos" style="margin-top:10px" hidden>
         <div class="am-card"><ul class="am-tlist" data-draw="salvos" data-source="salvos"></ul><p class="am-note">Só você vê os seus salvos. As ideias salvas vão para o seu Notion como "Idealizando" na próxima atualização.</p></div>
       </div>
-      <p class="am-warn" id="nao-salvou" hidden>Não deu para salvar. Tente de novo.</p>
+      
       <div class="am-card" style="margin-top:14px" id="hashtags">
         <div class="am-head"><h2># Hashtags monitoradas</h2><span class="am-note" data-draw="h_meta" data-source="trends_hashtags">—</span></div>
         <div class="am-chips" data-draw="hashtags" data-source="trends_hashtags"></div>
@@ -720,12 +721,40 @@ document.querySelectorAll('#tbusca').forEach(i=>i.addEventListener('input',()=>{
 document.querySelectorAll('#tcat').forEach(s=>s.addEventListener('change',()=>{window.amCat=s.value;redrawT();}));
 const bate=(...txt)=>{const q=window.amBusca||'';return !q||txt.join(' ').toLowerCase().includes(q);};
 const lista=(v)=>Array.isArray(v)?v:(()=>{try{const x=JSON.parse(v||'[]');return Array.isArray(x)?x:[];}catch(e){return [];}})();
-const salvoIds=()=>{const s=dash.data('salvos');return new Set(s.status==='ok'?s.data.map(r=>r.id):[]);};
-const salvar=async(id,row,btn)=>{let ok=true;btn.disabled=true;
+const salvosMap=()=>{const s=dash.data('salvos');return new Map(s.status==='ok'?s.data.map(r=>[r.id,r]):[]);};
+const salvoIds=()=>new Set(salvosMap().keys());
+const NOTION_DS='1eb4d60d-0e3f-80c3-aa3a-000be06c1ce2';
+const SERIES=['F1 Sem Filtro','Trends','TBT da F1','Conheça os GPs','Tênis','Guia de F1','F1 Academy','Rumo à F1','Hora da Fofoca','IndyCar','Publi','Quem Serviu Quem Dormiu'];
+const paraNotion=async(row)=>{
+  const mcp=await claude.use('mcp');if(!mcp)throw {code:'capability_disabled'};
+  const det=String(row.detalhe||'').toLowerCase();const agora=/postar já|agora|acontecendo|semana do evento/.test(det);
+  const f=d3.utcFormat('%Y-%m-%d');const data=f(agora?hoje:d3.utcDay.offset(hoje,1));
+  const tags=row.plataforma?[row.plataforma]:['TikTok','Instagram'];
+  const props={'Name':String(row.titulo||'Ideia').slice(0,180),'Status':'Idealizando','How urgent?':agora?'Urgente':'Datada','Tags':JSON.stringify(tags),'date:Date:start':data,'date:Date:is_datetime':0};
+  const serie=SERIES.find(s=>s===row.pilar);if(serie)props['Tipo de conteúdo']=serie;
+  const link=/^https:\/\//.test(row.link||'')?`\n\n## Fonte\n- [${row.link}](${row.link})`:'';
+  const content=`## Briefing\n- Ângulo: ${row.titulo}\n- Contexto: ${row.detalhe||'—'}\n- Pilar sugerido: ${row.pilar||'—'}\n- Salvo pelo Painel Amanda em ${d3.utcFormat('%d/%m/%Y')(hoje)}.${link}`;
+  const r=await mcp.callTool('Notion','notion-create-pages',{parent:{type:'data_source_id',data_source_id:NOTION_DS},pages:[{icon:'🏎️',properties:props,content}]});
+  const p=r&&r.payload;const pg=p&&p.pages&&p.pages[0];
+  const url=pg&&typeof pg.url==='string'&&/^https:\/\//.test(pg.url)?pg.url.replace(/\?.*$/,''):null;
+  return {url};};
+const salvar=async(id,row,btn)=>{let ok=true,msg='';btn.disabled=true;
   try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const uid=await user.id();const ref=db.doc(`data/users/${uid}/salvos/itens/${id}`);
-    if(salvoIds().has(id))await ref.delete();else await ref.set({...row,salvo_em:new Date().toISOString().slice(0,10)});}catch(e){ok=false;}
-  btn.disabled=false;document.querySelectorAll('#nao-salvou').forEach(p=>{p.hidden=ok;});};
-const botaoSalvar=(id,txt,row,cls)=>{const b=document.createElement('button');b.className='am-btn '+(cls||'line');const on=salvoIds().has(id);b.setAttribute('aria-pressed',String(on));b.textContent=on?'✓ Salvo':txt;b.addEventListener('click',()=>salvar(id,row,b));return b;};
+    if(salvoIds().has(id)){await ref.delete();}
+    else{await ref.set({...row,salvo_em:new Date().toISOString().slice(0,10)});
+      if(row.tipo==='Ideia'){btn.textContent='Enviando ao Notion…';
+        try{const {url}=await paraNotion(row);await ref.update({no_notion:true,...(url?{notion_url:url}:{})});}
+        catch(e){const c=e&&e.code;msg=c==='server_not_connected'||c==='needs_reauth'?'Salvo no painel. Conecte o Notion em claude.ai → Configurações → Conectores; até lá, ele vai para o Notion às 6h37.':
+          c==='not_in_manifest'||c==='not_granted'||c==='capability_disabled'?'Salvo no painel. Este painel não pôde falar com o seu Notion agora; a ideia vai para o Notion às 6h37.':
+          c==='tool_error'?'Salvo no painel, mas o Notion recusou a página. Ela vai para o Notion às 6h37.':
+          'Salvo no painel. Se não aparecer no Notion em alguns minutos, ela vai às 6h37 (não clique de novo para não duplicar).';}}}}
+  catch(e){ok=false;}
+  btn.disabled=false;window.amAviso=ok?msg:'Não deu para salvar. Tente de novo.';dash.draw('aviso_salvo');};
+dash.draw('aviso_salvo',el=>{const t=window.amAviso||'';el.textContent=t;el.style.display=t?'':'none';});
+const botaoSalvar=(id,txt,row,cls)=>{const ex=salvosMap().get(id);
+  if(ex&&ex.notion_url&&/^https:\/\//.test(ex.notion_url)){const a=document.createElement('a');a.className='am-btn line';a.href=ex.notion_url;a.target='_blank';a.rel='noopener';a.style.textDecoration='none';a.textContent='✓ No Notion ↗';return a;}
+  const b=document.createElement('button');b.className='am-btn '+(cls||'line');const on=!!ex;b.setAttribute('aria-pressed',String(on));
+  b.textContent=on?(ex.no_notion?'✓ No Notion':(ex.tipo==='Ideia'?'✓ Salvo · Notion às 6h37':'✓ Salvo')):txt;b.addEventListener('click',()=>salvar(id,row,b));return b;};
 const tag=(t,cor)=>{const s=document.createElement('span');s.className='am-tag';s.style.background=cor;s.textContent=t;return s;};
 const COR_HOT={'Em alta':'var(--pink)','Subindo':'var(--butter)','Morno':'var(--lilac)'};
 const COR_FASE={'Começando':'var(--olive)','Subindo':'var(--butter)','No pico':'var(--pink)','Rolando faz um tempo':'var(--lilac)','Passando do ponto':'var(--am-line)'};
