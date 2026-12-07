@@ -55,7 +55,7 @@ def erro(resp):
     e = resp.get("error")
     if isinstance(e, dict) and e.get("code") not in (None, "ok"):
         return f'{e.get("code")}: {e.get("message")}'
-    if "access_token" not in resp and resp.get("error"):
+    if "access_token" not in resp and isinstance(resp.get("error"), str) and resp.get("error"):
         return f'{resp.get("error")}: {resp.get("error_description")}'
     return None
 
