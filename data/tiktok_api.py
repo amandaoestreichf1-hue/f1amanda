@@ -129,6 +129,15 @@ def atualizar(arquivo_novo=None):
                        "dia_semana": DIAS[dt.weekday()], "formato": "TikTok", "gancho": gancho,
                        "views": v.get("view_count"), "curtidas": v.get("like_count"), "comentarios": v.get("comment_count"),
                        "compartilhamentos": v.get("share_count"), "salvamentos": a.get("salvamentos"), "pilar": pilar})
+    # radar: guarda a curva de views dos vídeos com até 14 dias
+    agora = datetime.now(timezone.utc)
+    snap_path = "data/tt_snapshots.json"
+    snaps = json.load(open(snap_path)) if os.path.exists(snap_path) else []
+    for v in videos:
+        horas = (agora.timestamp() - v["create_time"]) / 3600
+        if horas <= 14 * 24 and v.get("view_count") is not None:
+            snaps.append({"id": v["id"], "coletado_em": agora.strftime("%Y-%m-%dT%H:%M"), "horas": round(horas, 1), "views": v["view_count"]})
+    json.dump(snaps[-5000:], open(snap_path, "w"))
     ids = {l["id"] for l in linhas}
     linhas += [a for i, a in antigos.items() if i not in ids]  # mantém o que a API não devolveu
     linhas.sort(key=lambda l: l["data"], reverse=True)

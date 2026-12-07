@@ -100,6 +100,18 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
 - Para posts do Instagram com 3+ dias que casarem com certeza com uma pauta "Postado" do Notion (mesma data e assunto), preencha "Como performou?" se estiver vazio:
   curtidas+comentários ÷ mediana do mesmo formato em 2026 → Viral! ≥5×, Bem ≥1,3×, Médio 0,7–1,3×, Flop <0,7×. Na dúvida, deixe em branco.
 
+## 5b. Análises (segunda-feira e dia 1º)
+- Baixe antes o `analises.json` atual do painel (dataset `analises`) para `data/analises/analises.json` e ACRESCENTE; nunca apague as anteriores.
+- Toda SEGUNDA: um resumo semanal (`tipo: "semanal"`) da semana anterior (seg a dom). Curto: manchete, 4 números, até 3 leituras, o que funcionou e o que não, por rede, e 3 decisões.
+- Todo DIA 1º: uma análise mensal (`tipo: "mensal"`) do mês anterior, aprofundada: recalcule os típicos por rede, compare com os 3 meses anteriores
+  (views, frequência, pilares, formatos, horários, eventos, ganho de seguidores), explique as causas prováveis (dizendo o que é hipótese), diga onde investir e onde cortar,
+  e escreva `hipoteses` (o que testar e como saber se deu certo) e `perguntas` para ela. Na análise seguinte, diga se a hipótese anterior se confirmou.
+- Formato de cada item: `{id, tipo, periodo, gerado_em, titulo, manchete, numeros:[{rede, rotulo, valor, contexto}], leituras:[{rede, titulo, texto}],
+  funcionou:{tiktok:[], instagram:[]}, nao_funcionou:{tiktok:[], instagram:[]}, decisoes:[], hipoteses:[], perguntas:[]}`.
+- Sempre separado por rede (TikTok × Instagram). Números de verdade, com o período. Linguagem simples, como uma social media explicando para a cliente.
+- `data/tt_snapshots.json` guarda a curva de views dos TikToks recentes (o script de passo 1b alimenta). Com 3+ semanas de dados, compare os vídeos novos com a curva típica na mesma idade e cite no resumo os que estão muito abaixo ou acima. Suba esse arquivo como asset do dataset `tt_snapshots` (crie se não existir).
+- Suba `analises.json` e atualize `datasets/analises`.
+
 ## 6. Fechar
 - Confira `data/users/me/check` e `runs` do painel; se algo falhou por causa dos seus dados, corrija.
 - Tente `git add data && git commit -m "Rotina diária <data>" && git push origin claude/gallant-faraday-os737f`. Se o push for recusado, NÃO é falha da rotina: o painel é a fonte da verdade. Só mencione numa linha no resumo.

@@ -152,6 +152,14 @@
 .am-re{font-size:12px;color:var(--am-soft);display:block;margin-top:3px}
 .am-motivos{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.am-motivos span{border-radius:999px;padding:2px 8px;font-size:11px;color:var(--am-ink)}
 .am-subh{margin:6px 0 0;font-size:13px;font-weight:600}
+.am-an{display:grid;gap:14px}
+.am-an-top{background:#24301f;color:#fff;border-radius:20px;padding:18px 20px;display:grid;gap:6px}
+.am-an-top small{opacity:.75;font-size:12px}.am-an-top h2{margin:0;font-family:var(--font-anthropic-serif);font-weight:400;font-size:24px;line-height:1.2}.am-an-top p{margin:0;font-size:15px;line-height:1.5}
+.am-an-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.am-an-num{background:var(--am-card);border:1px solid var(--am-line);border-radius:16px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.am-an-num .am-ptag{justify-self:start}.am-an-num small{font-size:12px;color:var(--am-soft)}.am-an-num b{font-size:19px;line-height:1.25}
+.am-an-lei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.am-an h3{margin:0;font-size:15px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .am-agenda{display:grid;gap:0}
 .am-ev2{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 4px;border-bottom:1px solid var(--am-line)}
 .am-ev2:last-child{border-bottom:0}.am-ev2.am-later{opacity:.55}
@@ -191,6 +199,7 @@
     <button class="am-nav" data-page="visao" aria-current="page">Visão geral</button>
     <button class="am-nav" data-page="plataformas">Plataformas</button>
     <button class="am-nav" data-page="posts">Posts</button>
+    <button class="am-nav" data-page="analises">Análises</button>
     <div class="am-navh">Estratégia</div>
     <button class="am-nav" data-page="planejamento">Planejamento</button>
     <button class="am-nav am-sub2" data-page="planejamento" data-tab="pipeline">Pipeline <span class="am-n" data-draw="n_pipe" data-source="notion_status">—</span></button>
@@ -311,6 +320,14 @@
       <div class="am-card" style="margin-top:14px"><h2>Posts parecidos que funcionaram</h2><ul class="am-list" data-draw="a_similares" data-source="posts"></ul></div>
     </section>
 
+    <!-- ANÁLISES -->
+    <section id="analises" data-page-body hidden>
+      <div class="am-head"><div><h1 class="am-h1">Análises</h1><p class="am-lede">O que os números significam e o que fazer com eles. Resumo toda segunda; análise aprofundada todo dia 1º.</p></div>
+        <div class="am-filters"><div class="am-pills" role="group" aria-label="Tipo"><button class="am-pill" data-atipo="semanal">Semanal</button><button class="am-pill" data-atipo="mensal">Mensal</button></div>
+        <select class="dash-select" id="a-hist" aria-label="Escolher análise" data-draw="a_hist" data-source="analises"></select></div></div>
+      <div class="am-an" data-draw="analise" data-source="analises" style="margin-top:14px"></div>
+    </section>
+
     <!-- PLANEJAMENTO -->
     <section id="planejamento" data-page-body hidden>
       <div class="am-head"><div><h1 class="am-h1">Planejamento de conteúdo</h1><p class="am-lede">Direto do seu F1 content calendar no Notion.</p></div>
@@ -422,7 +439,7 @@ dash.calc('semanas',{title:'Posts nas últimas 4 semanas',description:'Posts em 
   return [3,2,1,0].map(k=>({semana:k===0?'Esta semana':`${k} sem. atrás`,posts:filtra(posts,{j:7,off:k,pl}).length}));}});
 
 /* ---------- navegação ---------- */
-const PAGES=['visao','plataformas','posts','auditoria','planejamento','trends'];
+const PAGES=['visao','plataformas','posts','auditoria','analises','planejamento','trends'];
 const irPara=(pg,tab)=>{
   if(!PAGES.includes(pg))pg='visao';
   document.querySelectorAll('[data-page-body]').forEach(s=>{s.hidden=s.id!==pg;});
@@ -917,6 +934,25 @@ dash.draw('agenda',el=>{const s=dash.data('eventos'),n=dash.data('notion_all');i
     const hb=blocoHistorico(e);if(hb)body.append(hb);
     row.append(dt,body);return row;}));
   if(!rs.length)el.textContent='Nenhum evento nos próximos meses.';});
+const atipo=()=>window.amATipo||'semanal';
+document.querySelectorAll('.am-pill[data-atipo]').forEach(b=>b.addEventListener('click',()=>{window.amATipo=b.dataset.atipo;window.amAId=null;document.querySelectorAll('.am-pill[data-atipo]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dash.draw('a_hist');dash.draw('analise');}));
+document.querySelectorAll('.am-pill[data-atipo]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.atipo==='semanal')));
+const listaAn=()=>{const s=dash.data('analises');return s.status==='ok'?s.data.filter(a=>a.tipo===atipo()).sort((a,b)=>a.gerado_em<b.gerado_em?1:-1):[];};
+dash.draw('a_hist',sel=>{const rs=listaAn();sel.replaceChildren(...rs.map(a=>new Option(`${a.tipo==='semanal'?'Semana':'Mês'}: ${a.periodo}`,a.id)));sel.value=window.amAId||(rs[0]&&rs[0].id)||'';sel.onchange=()=>{window.amAId=sel.value;dash.draw('analise');};});
+dash.draw('analise',el=>{const s=dash.data('analises');if(s.status!=='ok'){el.textContent=s.status==='error'?'Não carregou.':'—';return;}
+  const rs=listaAn();const a=rs.find(x=>x.id===window.amAId)||rs[0];
+  if(!a){el.textContent=atipo()==='semanal'?'O primeiro resumo semanal sai na segunda de manhã.':'A primeira análise mensal sai no dia 1º.';return;}
+  const E=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+  const top=E('div','am-an-top');top.append(E('small',null,`${a.tipo==='semanal'?'Resumo semanal':'Análise mensal'} · ${a.periodo} · gerada em ${fmtD(pd(a.gerado_em))}`),E('h2',null,a.titulo),E('p',null,a.manchete));
+  const nums=E('div','am-an-nums');(a.numeros||[]).forEach(n=>{const c=E('div','am-an-num');const t=E('span','am-ptag '+(n.rede==='TikTok'?'tt':'ig'),n.rede);c.append(t,E('small',null,n.rotulo),E('b',null,n.valor),E('span','am-re',n.contexto));nums.append(c);});
+  const lei=E('div','am-an-lei');(a.leituras||[]).forEach(l=>{const c=E('div','am-card');const h=E('h3',null,'');h.append(E('span','am-ptag '+(l.rede==='TikTok'?'tt':'ig'),l.rede),' '+l.titulo);c.append(h,E('p','am-why',l.texto));lei.append(c);});
+  const col=(tit,obj,cor)=>{const c=E('div','am-card');c.style.borderTop=`4px solid ${cor}`;c.append(E('h3',null,tit));[['TikTok','tiktok','tt'],['Instagram','instagram','ig']].forEach(([pl,k,cl])=>{const xs=(obj&&obj[k])||[];if(!xs.length)return;const d=E('div');d.append(E('span','am-ptag '+cl,pl));const ul=E('ul','am-list');xs.forEach(x=>ul.append(E('li',null,x)));d.append(ul);c.append(d);});return c;};
+  const fn=E('div','am-split');fn.append(col('✅ O que funcionou',a.funcionou,'var(--olive)'),col('⚠️ O que não funcionou',a.nao_funcionou,'var(--rose)'));
+  const dec=E('div','am-fix');dec.append(E('h2',null,'Decisões para o próximo período'));const ul=E('ul','am-checks');(a.decisoes||[]).forEach(x=>{const li=E('li',null,x);li.style.color='#171513';ul.append(li);});dec.append(ul);
+  const out=[top,nums,lei,fn,dec];
+  if((a.hipoteses||[]).length){const c=E('div','am-card');c.append(E('h3',null,'🔬 Hipótese para testar'));(a.hipoteses||[]).forEach(x=>c.append(E('p','am-why',x)));out.push(c);}
+  if((a.perguntas||[]).length){const c=E('div','am-card am-conf');c.append(E('h3',null,'💬 Para a gente conversar'));const u=E('ul','am-list');(a.perguntas||[]).forEach(x=>u.append(E('li',null,x)));c.append(u);out.push(c);}
+  el.replaceChildren(...out);});
 dash.draw('pipe_nota',el=>{const s=dash.data('notion_pipeline');el.textContent=s.status==='ok'?`Mostrando as próximas pautas por data${s.truncated?' (o Notion tem mais do que cabe aqui)':''}. A coluna Ideias mostra as 12 mais próximas.`:'—';});
 }
 </script>

@@ -1,0 +1,177 @@
+[
+ {
+  "id": "semana-2026-49",
+  "tipo": "semanal",
+  "periodo": "30/11 a 06/12/2026",
+  "gerado_em": "2026-12-07",
+  "titulo": "Semana do fim da temporada: Instagram em ritmo alto, TikTok ainda frio",
+  "manchete": "Você postou bastante (8 TikToks e 12 posts no Instagram), mas o TikTok seguiu bem abaixo do seu normal: mediana de ~3 mil views contra ~8 mil no ano. Os vídeos de notícia (Hora da Fofoca) foram os que mais sofreram lá.",
+  "numeros": [
+   {
+    "rede": "TikTok",
+    "rotulo": "Mediana de views",
+    "valor": "3,0 mil",
+    "contexto": "seu típico em 2026: 8,0 mil (−63%)"
+   },
+   {
+    "rede": "TikTok",
+    "rotulo": "Melhor vídeo",
+    "valor": "5,2 mil",
+    "contexto": "“para onde vai Alex Dunne, campeão da F2?”"
+   },
+   {
+    "rede": "Instagram",
+    "rotulo": "Mediana de curtidas + comentários",
+    "valor": "305",
+    "contexto": "seu típico: ~670 (−55%); views do Instagram não estão chegando"
+   },
+   {
+    "rede": "Instagram",
+    "rotulo": "Posts na semana",
+    "valor": "12",
+    "contexto": "ritmo bem acima da média (~5 por semana)"
+   }
+  ],
+  "leituras": [
+   {
+    "rede": "TikTok",
+    "titulo": "Notícia pura rendeu pouco",
+    "texto": "Daytona (765), Drugovich (2,9 mil) e Fonseca fora do Super Match (791 em ~3h) são notícias contadas em formato de anúncio. No TikTok, os seus vídeos de Hora da Fofoca dos últimos 60 dias têm mediana de 2,9 mil views; os de “Isso já aconteceu” e “É muito real” ficam entre 9 mil e 20 mil."
+   },
+   {
+    "rede": "TikTok",
+    "titulo": "O que segurou a semana",
+    "texto": "Os dois melhores foram os que davam uma camada a mais que a manchete: Alex Dunne (5,2 mil, pergunta aberta: “para onde vai?”) e o jantar dos pilotos (4,6 mil, bastidor/curiosidade). Ainda assim abaixo do seu típico."
+   },
+   {
+    "rede": "Instagram",
+    "titulo": "Muito post, pouco engajamento por post",
+    "texto": "12 posts numa semana é mais que o dobro do seu normal. As curtidas por post caíram pela metade. Pode ser cansaço do público com o volume ou só o efeito de fim de temporada; não dá para separar sem as views."
+   }
+  ],
+  "funcionou": {
+   "tiktok": [
+    "Pergunta aberta no gancho (“para onde vai…?”)",
+    "Bastidor/curiosidade (jantar dos pilotos)"
+   ],
+   "instagram": [
+    "Resultado do GP de Abu Dhabi no dia (483 curtidas)",
+    "Jantar dos pilotos (395)"
+   ]
+  },
+  "nao_funcionou": {
+   "tiktok": [
+    "Manchete direta sem opinião ou contexto (Daytona, Fonseca fora)",
+    "Postar às 15h: sua faixa mais fraca (mediana ~3,4 mil desde junho)"
+   ],
+   "instagram": [
+    "Dicas de presente de Natal (54 e 348): fora do que o seu público espera de você"
+   ]
+  },
+  "decisoes": [
+   "TikTok: transforme notícia em opinião ou pergunta no primeiro segundo (“isso é bom ou ruim pro Fonseca?”), em vez de anunciar o fato.",
+   "TikTok: publique entre 18h e 24h, sua janela mais forte (mediana ~9 mil desde junho).",
+   "Instagram: volte para 4–6 posts por semana e concentre nos que já performam (resultado no dia, bastidor)."
+  ],
+  "perguntas": [
+   "As dicas de Natal foram publi ou ideia sua? Se foram teste, o resultado diz que não é o seu lugar.",
+   "Você quer que o TikTok seja canal de notícia ou de explicação/humor? Hoje os números puxam para a segunda opção."
+  ]
+ },
+ {
+  "id": "mes-2026-11",
+  "tipo": "mensal",
+  "periodo": "novembro de 2026",
+  "gerado_em": "2026-12-07",
+  "titulo": "Novembro: o TikTok perdeu ritmo e alcance; o Instagram segurou",
+  "manchete": "O TikTok vinha estável em ~8–9 mil views por vídeo de junho a outubro e caiu para ~4,7 mil em novembro e ~3 mil no início de dezembro. Ao mesmo tempo, você postou menos lá (de 23 vídeos em setembro para 14 em novembro) e ficou 13 dias sem postar (19/11 a 01/12). O Instagram manteve o engajamento por post no nível de sempre.",
+  "numeros": [
+   {
+    "rede": "TikTok",
+    "rotulo": "Mediana de views por mês",
+    "valor": "set 9,6 mil → out 8,2 mil → nov 4,7 mil → dez 3,0 mil",
+    "contexto": "queda de ~65% em 3 meses"
+   },
+   {
+    "rede": "TikTok",
+    "rotulo": "Vídeos por mês",
+    "valor": "set 23 → out 13 → nov 14",
+    "contexto": "pausa de 13 dias entre 19/11 e 01/12"
+   },
+   {
+    "rede": "TikTok",
+    "rotulo": "Engajamento (curtidas+coment.+compart. ÷ views)",
+    "valor": "23,6% em nov",
+    "contexto": "igual ou melhor que antes: quem vê, gosta; o problema é chegar"
+   },
+   {
+    "rede": "Instagram",
+    "rotulo": "Mediana de curtidas + comentários",
+    "valor": "672 em nov",
+    "contexto": "out 785; estável"
+   },
+   {
+    "rede": "TikTok",
+    "rotulo": "Seguidores",
+    "valor": "86,2 mil",
+    "contexto": "histórico diário começou em 04/12"
+   }
+  ],
+  "leituras": [
+   {
+    "rede": "TikTok",
+    "titulo": "O problema é distribuição, não qualidade",
+    "texto": "O engajamento de quem assiste continua alto (~23%), mas o número de pessoas alcançadas caiu. No TikTok isso costuma acontecer quando a frequência cai e há pausas longas: a conta volta a ser testada com públicos menores. É uma hipótese forte pelos dados, não uma certeza: o TikTok não mostra por que entregou menos."
+   },
+   {
+    "rede": "TikTok",
+    "titulo": "O mix de conteúdo mudou",
+    "texto": "Nos últimos 60 dias, 9 dos seus vídeos foram Hora da Fofoca (mediana 2,9 mil) e só 2 foram “Isso já aconteceu” (mediana 20 mil). O pilar que menos entrega virou o mais frequente."
+   },
+   {
+    "rede": "TikTok",
+    "titulo": "Horário pesa",
+    "texto": "Desde junho, vídeos postados das 18h à meia-noite têm mediana de ~9,1 mil; das 15h às 18h, ~3,4 mil. Vários posts recentes saíram à tarde."
+   },
+   {
+    "rede": "Instagram",
+    "titulo": "Instagram está estável",
+    "texto": "Curtidas e comentários por post se mantiveram em novembro. O que falta lá são as views e os salvamentos recentes, que dependem da sincronização pelo computador."
+   }
+  ],
+  "funcionou": {
+   "tiktok": [
+    "“Isso já aconteceu” (história com gancho): mediana ~20 mil",
+    "“É muito real” (humor/identificação): ~9,3 mil",
+    "“Explica pra mim”: ~7,8 mil"
+   ],
+   "instagram": [
+    "Bastidores de Interlagos e cobertura do GP de SP",
+    "Resultado no dia da corrida"
+   ]
+  },
+  "nao_funcionou": {
+   "tiktok": [
+    "Hora da Fofoca em formato de manchete: ~2,9 mil",
+    "Publis: ~1,9 mil",
+    "Pausa de 13 dias sem postar"
+   ],
+   "instagram": [
+    "Conteúdo fora do nicho (dicas de presente)"
+   ]
+  },
+  "decisoes": [
+   "TikTok, dezembro: volte a ~5 vídeos por semana sem pausas longas, nem que alguns sejam mais simples.",
+   "TikTok: inverta o mix. Pelo menos metade em “Isso já aconteceu”, “É muito real” e “Explica pra mim”; Hora da Fofoca só com opinião ou ângulo próprio.",
+   "TikTok: concentre os posts entre 18h e 24h por 3 semanas e a gente mede se a mediana volta.",
+   "Instagram: mantenha o ritmo de 4–6 por semana e rode a sincronização pelo computador para trazer views e salvamentos."
+  ],
+  "perguntas": [
+   "A pausa de 19/11 a 01/12 foi viagem ou planejamento? Se houver pausas previstas (fim de ano), dá para deixar vídeos agendados.",
+   "Vale testar 2 semanas só com os pilares fortes no TikTok para confirmar a hipótese?"
+  ],
+  "hipoteses": [
+   "Se a frequência voltar e o horário for 18–24h, a mediana do TikTok deve voltar a 6–8 mil em 3 semanas. Se não voltar, o motivo é outro (formato, tema ou mudança do algoritmo) e a gente investiga na análise de janeiro."
+  ]
+ }
+]
