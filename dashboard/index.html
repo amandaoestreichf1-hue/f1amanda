@@ -891,7 +891,7 @@ document.querySelectorAll('#sync-como').forEach(b=>b.addEventListener('click',()
 document.querySelectorAll('#sync-fechar').forEach(b=>b.addEventListener('click',()=>{window.amSyncFechado=true;document.querySelectorAll('#aviso-sync').forEach(x=>{x.hidden=true;});}));
 document.querySelectorAll('#sync-copiar').forEach(b=>b.addEventListener('click',async()=>{const t=(document.querySelector('#sync-pedido')||{}).textContent||'';const ok=document.querySelector('#sync-ok');
   try{await navigator.clipboard.writeText(t);if(ok)ok.className='';ok&&ok.setAttribute('aria-label','copiado');b.setAttribute('aria-pressed','true');}catch(e){b.setAttribute('aria-pressed','false');}}));
-const historicoEvento=(e)=>{const a=e.edicao_anterior;if(!a||!a.inicio)return null;
+const historicoEvento=(e)=>{let a=e.edicao_anterior;if(typeof a==='string'){try{a=JSON.parse(a);}catch(_){a=null;}}if(!a||!a.inicio)return null;
   const ps=dash.data('posts'),hs=dash.data('ig_hist');const f=d3.utcFormat('%Y-%m-%d');
   const aq=+e.aquecimento_dias||14,ini=pd(a.inicio),fim=pd(a.fim||a.inicio);const jIni=f(d3.utcDay.offset(ini,-aq)),jFim=f(d3.utcDay.offset(fim,3));
   let rx=null;try{rx=new RegExp(e.palavras_hist||e.palavras||'^$','i');}catch(_){}
@@ -942,16 +942,18 @@ dash.draw('a_hist',sel=>{const rs=listaAn();sel.replaceChildren(...rs.map(a=>new
 dash.draw('analise',el=>{const s=dash.data('analises');if(s.status!=='ok'){el.textContent=s.status==='error'?'Não carregou.':'—';return;}
   const rs=listaAn();const a=rs.find(x=>x.id===window.amAId)||rs[0];
   if(!a){el.textContent=atipo()==='semanal'?'O primeiro resumo semanal sai na segunda de manhã.':'A primeira análise mensal sai no dia 1º.';return;}
+  const arr=(v)=>{if(Array.isArray(v))return v;if(typeof v==='string'){try{const x=JSON.parse(v);return Array.isArray(x)?x:[];}catch(_){return [];}}return [];};
+  const obj=(v)=>{if(v&&typeof v==='object'&&!Array.isArray(v))return v;if(typeof v==='string'){try{const x=JSON.parse(v);return x&&typeof x==='object'?x:{};}catch(_){return {};}}return {};};
   const E=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
   const top=E('div','am-an-top');top.append(E('small',null,`${a.tipo==='semanal'?'Resumo semanal':'Análise mensal'} · ${a.periodo} · gerada em ${fmtD(pd(a.gerado_em))}`),E('h2',null,a.titulo),E('p',null,a.manchete));
-  const nums=E('div','am-an-nums');(a.numeros||[]).forEach(n=>{const c=E('div','am-an-num');const t=E('span','am-ptag '+(n.rede==='TikTok'?'tt':'ig'),n.rede);c.append(t,E('small',null,n.rotulo),E('b',null,n.valor),E('span','am-re',n.contexto));nums.append(c);});
-  const lei=E('div','am-an-lei');(a.leituras||[]).forEach(l=>{const c=E('div','am-card');const h=E('h3',null,'');h.append(E('span','am-ptag '+(l.rede==='TikTok'?'tt':'ig'),l.rede),' '+l.titulo);c.append(h,E('p','am-why',l.texto));lei.append(c);});
-  const col=(tit,obj,cor)=>{const c=E('div','am-card');c.style.borderTop=`4px solid ${cor}`;c.append(E('h3',null,tit));[['TikTok','tiktok','tt'],['Instagram','instagram','ig']].forEach(([pl,k,cl])=>{const xs=(obj&&obj[k])||[];if(!xs.length)return;const d=E('div');d.append(E('span','am-ptag '+cl,pl));const ul=E('ul','am-list');xs.forEach(x=>ul.append(E('li',null,x)));d.append(ul);c.append(d);});return c;};
-  const fn=E('div','am-split');fn.append(col('✅ O que funcionou',a.funcionou,'var(--olive)'),col('⚠️ O que não funcionou',a.nao_funcionou,'var(--rose)'));
-  const dec=E('div','am-fix');dec.append(E('h2',null,'Decisões para o próximo período'));const ul=E('ul','am-checks');(a.decisoes||[]).forEach(x=>{const li=E('li',null,x);li.style.color='#171513';ul.append(li);});dec.append(ul);
+  const nums=E('div','am-an-nums');arr(a.numeros).forEach(n=>{const c=E('div','am-an-num');const t=E('span','am-ptag '+(n.rede==='TikTok'?'tt':'ig'),n.rede);c.append(t,E('small',null,n.rotulo),E('b',null,n.valor),E('span','am-re',n.contexto));nums.append(c);});
+  const lei=E('div','am-an-lei');arr(a.leituras).forEach(l=>{const c=E('div','am-card');const h=E('h3',null,'');h.append(E('span','am-ptag '+(l.rede==='TikTok'?'tt':'ig'),l.rede),' '+l.titulo);c.append(h,E('p','am-why',l.texto));lei.append(c);});
+  const col=(tit,obj,cor)=>{const c=E('div','am-card');c.style.borderTop=`4px solid ${cor}`;c.append(E('h3',null,tit));[['TikTok','tiktok','tt'],['Instagram','instagram','ig']].forEach(([pl,k,cl])=>{const xs=arr(obj&&obj[k]);if(!xs.length)return;const d=E('div');d.append(E('span','am-ptag '+cl,pl));const ul=E('ul','am-list');xs.forEach(x=>ul.append(E('li',null,x)));d.append(ul);c.append(d);});return c;};
+  const fn=E('div','am-split');fn.append(col('✅ O que funcionou',obj(a.funcionou),'var(--olive)'),col('⚠️ O que não funcionou',obj(a.nao_funcionou),'var(--rose)'));
+  const dec=E('div','am-fix');dec.append(E('h2',null,'Decisões para o próximo período'));const ul=E('ul','am-checks');arr(a.decisoes).forEach(x=>{const li=E('li',null,x);li.style.color='#171513';ul.append(li);});dec.append(ul);
   const out=[top,nums,lei,fn,dec];
-  if((a.hipoteses||[]).length){const c=E('div','am-card');c.append(E('h3',null,'🔬 Hipótese para testar'));(a.hipoteses||[]).forEach(x=>c.append(E('p','am-why',x)));out.push(c);}
-  if((a.perguntas||[]).length){const c=E('div','am-card am-conf');c.append(E('h3',null,'💬 Para a gente conversar'));const u=E('ul','am-list');(a.perguntas||[]).forEach(x=>u.append(E('li',null,x)));c.append(u);out.push(c);}
+  if(arr(a.hipoteses).length){const c=E('div','am-card');c.append(E('h3',null,'🔬 Hipótese para testar'));arr(a.hipoteses).forEach(x=>c.append(E('p','am-why',x)));out.push(c);}
+  if(arr(a.perguntas).length){const c=E('div','am-card am-conf');c.append(E('h3',null,'💬 Para a gente conversar'));const u=E('ul','am-list');arr(a.perguntas).forEach(x=>u.append(E('li',null,x)));c.append(u);out.push(c);}
   el.replaceChildren(...out);});
 dash.draw('pipe_nota',el=>{const s=dash.data('notion_pipeline');el.textContent=s.status==='ok'?`Mostrando as próximas pautas por data${s.truncated?' (o Notion tem mais do que cabe aqui)':''}. A coluna Ideias mostra as 12 mais próximas.`:'—';});
 }
