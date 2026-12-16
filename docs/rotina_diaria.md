@@ -22,6 +22,14 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
   e atualize `datasets/ig_posts` e `datasets/ig_conta` com `ArtifactData update`: `source.url` = novo `/_blob/...`,
   `updated: {at: <agora ISO>, by: "Claude, rotina diária (API do Instagram)"}`, com `if_version` da leitura.
 
+## 1a. Instagram (insights de cada post)
+- Baixe antes o `ig_insights.json` atual do painel (dataset `ig_insights`, mesmo jeito do passo 1) por cima de `data/ig_insights.json`.
+- `python3 data/ig_insights_api.py` (da raiz do repo): views, alcance, salvamentos, compartilhamentos e seguidores ganhos dos posts dos últimos 30 dias
+  e dos posts de 2026 que ainda não têm linha. Métrica que a API recusar fica null (ou mantém o valor que veio da sincronização pelo Chrome).
+- Se o script disser que "follows" foi recusada para todos os posts, avise no resumo, numa linha, que os seguidores ganhos por post
+  só vão aparecer pela sincronização no computador (docs/sincronizar_computador.md).
+- Suba `data/ig_insights.json` como asset e atualize `datasets/ig_insights` (`updated.by`: "Claude, rotina diária (insights do Instagram)").
+
 ## 1b. TikTok (API oficial)
 - Se as variáveis TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET e TIKTOK_REFRESH_TOKEN existirem no ambiente:
   baixe antes do painel o `tt_posts.json` atual (dataset `tt_posts`, mesmo jeito do passo 1) por cima de `data/tt_posts.json`,
@@ -109,6 +117,22 @@ Tudo em português. Não crie um painel novo. Não mexa em `files/index.html` a 
 - Formato de cada item: `{id, tipo, periodo, gerado_em, titulo, manchete, numeros:[{rede, rotulo, valor, contexto}], leituras:[{rede, titulo, texto}],
   funcionou:{tiktok:[], instagram:[]}, nao_funcionou:{tiktok:[], instagram:[]}, decisoes:[], hipoteses:[], perguntas:[]}`.
 - Sempre separado por rede (TikTok × Instagram). Números de verdade, com o período. Linguagem simples, como uma social media explicando para a cliente.
+- **Orgânico × publi (obrigatório):** todo típico, mediana e comparação de desempenho usa só posts orgânicos (pilar diferente de "Publi").
+  Publis entram numa linha própria, porque costumam ser impulsionadas pela marca: os milhões de views delas não dizem nada sobre o alcance orgânico
+  e quase nunca viram seguidor. Nunca cite views de publi como prova de que um formato ou pilar funciona.
+- **Instagram além de curtidas (obrigatório):** junte `ig_posts` com `ig_insights` pelo `link` e use, além de curtidas+comentários,
+  compartilhamentos, salvamentos, views e seguidores ganhos (quando houver). Compartilhamento é o sinal principal de alcance fora da base:
+  diga quais posts orgânicos foram mais compartilhados e o que eles têm em comum. Cite a data de coleta (`coletado_em`) quando o dado tiver mais de 7 dias.
+- **Retenção × aquisição:** separe o que agrada quem já segue (curtidas altas, pouco compartilhamento; costuma ser carrossel e bastidor para a base)
+  do que traz gente nova (compartilhamentos, views acima da base de seguidores, seguidores ganhos; costuma ser Reels). Nunca chame uma rede de
+  "estável" ou "saudável" só porque as curtidas por post se mantiveram, se os seguidores não cresceram.
+- **Crescimento de seguidores (obrigatório, toda semana e todo mês):**
+  - Em `numeros`, sempre um item "Seguidores" por rede com o ganho líquido do período (pelo histórico diário de `ig_conta` e `tt_conta`)
+    e o contexto (ganho do período anterior; ritmo por dia).
+  - Em `leituras`, sempre uma leitura "Crescimento" por rede: os dias em que os seguidores mais subiram ou caíram e quais posts saíram
+    nesses dias (pelos `seguidores_ganhos` por post quando houver; senão, pela variação diária), e o que ajudou ou atrapalhou. Diga quando for hipótese.
+  - Se o ganho líquido do Instagram ficar abaixo de 0,1% da base no período, abra a análise por isso (manchete), com 1 a 3 decisões só para crescimento.
+  - Se `seguidores_ganhos` estiver vazio para a maioria dos posts do período, diga isso em `perguntas` e peça a sincronização pelo computador.
 - `data/tt_snapshots.json` guarda a curva de views dos TikToks recentes (o script de passo 1b alimenta). Com 3+ semanas de dados, compare os vídeos novos com a curva típica na mesma idade e cite no resumo os que estão muito abaixo ou acima. Suba esse arquivo como asset do dataset `tt_snapshots` (crie se não existir).
 - Suba `analises.json` e atualize `datasets/analises`.
 
