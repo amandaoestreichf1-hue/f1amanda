@@ -190,6 +190,28 @@
 @media (max-width:860px){.am-tcols{grid-template-columns:minmax(0,1fr)}.am-search{width:100%}}
 @media (max-width:1000px){.am-audit{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.am-audit>.am-fix{grid-column:1/-1}.am-kan{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.am{grid-template-columns:minmax(0,1fr)}.am-side{flex-direction:row;flex-wrap:wrap;padding:10px}.am-brand,.am-navh{display:none}.am-sub2{padding-left:12px}.am-main{padding:18px 16px}.am-kpis,.am-counters{grid-template-columns:repeat(2,minmax(0,1fr))}.am-grid2,.am-grid3,.am-audit{grid-template-columns:minmax(0,1fr)}.am-kan{grid-template-columns:repeat(2,minmax(0,1fr))}.am-day{min-height:64px}.am-ev{-webkit-line-clamp:1}}
+.am-tick{overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--pink) 55%,var(--am-card));color:#171513;font-size:13px;padding:7px 0;margin-top:12px}
+.am-tick>div{display:flex;gap:28px;width:max-content;padding-left:16px;animation:am-rola 60s linear infinite}
+.am-tick:hover>div{animation-play-state:paused}
+.am-tick span{white-space:nowrap}.am-tick b{font-weight:600}
+@keyframes am-rola{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.am-tick{border-radius:16px;padding:8px 14px}.am-tick>div{animation:none;width:auto;flex-wrap:wrap;gap:6px 20px;padding:0}.am-tick span[aria-hidden]{display:none}}
+.am-segbar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:rgba(0,0,0,.08);margin:4px 0 2px}.am-segbar i{display:block;height:100%}
+.am-fatos{display:grid;gap:10px}
+.am-fato{background:var(--am-card);border-radius:16px;padding:14px;display:grid;gap:6px}
+.am-fato .am-fn{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.am-fato .am-fn b{font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}.am-fato .am-fn small{font-size:13px;color:var(--am-soft)}
+.am-fato h3{margin:0;font-size:16px;line-height:1.3}
+.am-fato p{margin:0;font-size:13px;line-height:1.45;color:var(--am-soft)}.am-fato p.am-fpost{color:var(--am-ink)}
+.am-fato .am-acts{justify-content:flex-start}
+.am-par{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 16px;padding:12px 4px;border-bottom:1px solid var(--am-line);align-items:center}
+.am-par:last-child{border-bottom:0}
+.am-par .am-pt1{font-size:14px;font-weight:600;line-height:1.35}.am-par .am-pt1 small{display:block;font-weight:400;font-size:12px;color:var(--am-soft);margin-top:2px}
+.am-par .am-pv{display:grid;gap:4px;font-size:12px}
+.am-par .am-pv div{display:grid;grid-template-columns:72px minmax(0,1fr) 92px;gap:8px;align-items:center}
+.am-par .am-pv i{display:block;height:10px;border-radius:999px;min-width:3px}
+.am-par .am-pv b{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.am-par .am-pw{grid-column:1/-1;font-size:13px}
+@media (max-width:860px){.am-par{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <div class="am" id="app">
@@ -231,6 +253,7 @@
         <div data-draw="banner" data-source="kpis por_plataforma">—</div>
         <button class="am-btn" id="ver-recs" aria-expanded="false">Ver recomendações</button>
       </div>
+      <div class="am-tick" data-draw="ticker" data-source="posts ig_conta tt_conta" aria-label="Destaques do período"></div>
       <div class="am-recs" id="recs" hidden style="margin-top:12px">
         <h2>Recomendações da sua social media</h2>
         <p class="am-cap" style="margin:0">Cada rede tem público e objetivo próprios, então a análise é sempre separada. Base: últimos 90 dias.</p>
@@ -248,8 +271,16 @@
       <div class="am-kpis" style="margin-top:14px">
         <div class="am-k" style="background:var(--pink)"><h3>Views</h3><div class="am-big" data-draw="k_views" data-source="kpis" data-field="views" data-row="0">—</div><small data-draw="k_views_d">—</small></div>
         <div class="am-k" style="background:var(--olive)"><h3>Engajamento médio</h3><div class="am-big" data-draw="k_eng" data-source="kpis" data-field="engajamento" data-row="0">—</div><small data-draw="k_eng_d">—</small></div>
-        <div class="am-k" style="background:var(--butter)"><h3>Seguidores no Instagram</h3><div class="am-big" data-draw="k_seg" data-source="ig_conta" data-field="seguidores" data-row="0">—</div><small>saldo líquido a partir da próxima atualização</small></div>
+        <div class="am-k" style="background:var(--butter)"><h3>Seguidores nas duas redes</h3><div class="am-big" data-draw="k_seg" data-source="ig_conta tt_conta">—</div><div data-draw="k_seg_d" data-source="ig_conta tt_conta"></div></div>
         <div class="am-k" style="background:var(--lilac)"><h3>Posts</h3><div class="am-big" data-draw="k_posts" data-source="kpis" data-field="posts" data-row="0">—</div><small data-draw="k_posts_d">—</small></div>
+      </div>
+      <div class="am-recs" style="margin-top:14px">
+        <h2>O que fazer com esses números</h2>
+        <p class="am-cap" style="margin:0">Os posts que fugiram do seu normal no período, traduzidos em ação. Cada rede comparada com ela mesma.</p>
+        <div class="am-split">
+          <div class="am-plat tt"><div class="am-plath"><span class="am-ptag tt">TikTok</span></div><div class="am-fatos" data-draw="fatos_tt" data-source="posts"></div></div>
+          <div class="am-plat ig"><div class="am-plath"><span class="am-ptag ig">Instagram</span></div><div class="am-fatos" data-draw="fatos_ig" data-source="posts"></div></div>
+        </div>
       </div>
       <div class="am-grid2" style="margin-top:14px">
         <div class="am-card"><h2>Views por dia postado</h2><p class="am-cap">Soma das views dos posts publicados em cada dia (ou semana).</p><div class="am-fig" data-draw="linha" data-source="posts"></div><div class="am-legend"><span><i style="background:var(--deep)"></i>TikTok</span><span><i style="background:var(--forest)"></i>Instagram</span></div></div>
@@ -281,6 +312,23 @@
       <div class="am-grid2" style="margin-top:14px">
         <div class="am-card"><h2>Melhor horário</h2><p class="am-cap">Mediana de views por faixa (Brasília), 2026 inteiro.</p><div class="am-bars" data-draw="horas" data-source="por_hora"></div></div>
         <div class="am-card"><h2>Melhor dia</h2><p class="am-cap">Mediana de views por post, 2026 inteiro.</p><div class="am-fig sm" data-draw="melhor_dia" data-source="por_dia"></div></div>
+      </div>
+          <div class="am-recs" style="margin-top:14px">
+        <h2>O que os números dizem</h2>
+        <p class="am-cap" style="margin:0">Últimos 90 dias, posts impulsionados fora.</p>
+        <div class="am-split">
+          <div class="am-plat tt"><div class="am-plath"><span class="am-ptag tt">TikTok</span></div><ul class="am-list" data-draw="diz_tt" data-source="posts tt_conta pares"></ul></div>
+          <div class="am-plat ig"><div class="am-plath"><span class="am-ptag ig">Instagram</span></div><ul class="am-list" data-draw="diz_ig" data-source="posts ig_conta pares"></ul></div>
+        </div>
+      </div>
+      <div class="am-card" style="margin-top:14px"><h2>Onde cada post rendeu mais</h2><p class="am-cap" data-draw="pares_cap" data-source="pares">—</p><div data-draw="pares_lista" data-source="pares"></div></div>
+      <div class="am-recs" style="margin-top:14px">
+        <h2>Leva pra outra rede</h2>
+        <p class="am-cap" style="margin:0">Posts dos últimos 45 dias que foram bem numa rede e ainda não saíram na outra. Publis ficam fora, e fofoca e paddock só entram até 14 dias, enquanto o assunto vale.</p>
+        <div class="am-split">
+          <div class="am-plat tt"><div class="am-plath"><span class="am-ptag tt">Posta no TikTok também</span></div><ul class="am-list" data-draw="levar_tt" data-source="posts pares"></ul></div>
+          <div class="am-plat ig"><div class="am-plath"><span class="am-ptag ig">Posta no Instagram também</span></div><ul class="am-list" data-draw="levar_ig" data-source="posts pares"></ul></div>
+        </div>
       </div>
     </section>
 
@@ -415,7 +463,7 @@ dash.calc('posts',{title:'Todos os posts',description:'Instagram (com os insight
   const n=(v)=>v==null||v===''?null:Number(v);
   const rate=(r)=>r.views?(((r.curtidas||0)+(r.comentarios||0)+(r.compartilhamentos||0)+(r.salvamentos||0))/r.views):null;
   const a=ig.map(p=>{const i=ins.get(code(p.link))||{};return {id:'ig_'+p.id,plataforma:'Instagram',formato:p.formato,data:p.data,hora:n(p.hora),dia_semana:p.dia_semana,pilar:p.pilar,gancho:p.gancho,link:p.link,views:n(i.views),curtidas:n(p.curtidas),comentarios:n(p.comentarios),compartilhamentos:n(i.compartilhamentos),salvamentos:n(i.salvamentos)};});
-  const b=tt.map(p=>({id:'tt_'+p.id,plataforma:'TikTok',formato:'TikTok',data:p.data,hora:n(p.hora),dia_semana:p.dia_semana,pilar:p.pilar,gancho:p.gancho,link:p.link,views:n(p.views),curtidas:n(p.curtidas),comentarios:n(p.comentarios),compartilhamentos:n(p.compartilhamentos),salvamentos:n(p.salvamentos)}));
+  const b=tt.map(p=>({id:'tt_'+(p.id||(String(p.link||'').match(/video\/(\d+)/)||[])[1]||p.data+'_'+String(p.gancho||'').slice(0,20)),plataforma:'TikTok',formato:'TikTok',data:p.data,hora:n(p.hora),dia_semana:p.dia_semana,pilar:p.pilar,gancho:p.gancho,link:p.link,views:n(p.views),curtidas:n(p.curtidas),comentarios:n(p.comentarios),compartilhamentos:n(p.compartilhamentos),salvamentos:n(p.salvamentos)}));
   const all=a.concat(b);all.forEach(r=>{r.engajamento=rate(r);r.impulsionado=!!(r.views>=500000&&r.engajamento!=null&&r.engajamento<0.01);});
   return all.sort((x,y)=>x.data<y.data?1:-1);
 }});
@@ -480,7 +528,12 @@ dash.draw('k_views_d',el=>{const k=kp();k?chg(el,k.views,k.views_ant):el.textCon
 dash.draw('k_eng_d',el=>{const k=kp();k?chg(el,k.engajamento,k.engajamento_ant):el.textContent='—';});
 dash.draw('k_salvos_d',el=>{const k=kp();k?chg(el,k.salvamentos,k.salvamentos_ant):el.textContent='—';});
 dash.draw('k_posts_d',el=>{const k=kp();if(!k){el.textContent='—';return;}const d=k.posts-k.posts_ant;el.textContent=`${d>0?'+':d<0?'−':''}${Math.abs(d)} vs ${nomeJan()}`;});
-dash.draw('k_seg',el=>{const c=dash.data('ig_conta');el.textContent=c.status==='ok'&&c.data[0]?fmtL(+c.data[0].seguidores):'—';});
+const ultConta=(id)=>{const c=dash.data(id);if(c.status!=='ok'||!c.data.length)return null;const r=c.data.slice().sort((a,b)=>String(a.data)<String(b.data)?-1:1).pop();return r&&r.seguidores!=null&&r.seguidores!==''?+r.seguidores:null;};
+dash.draw('k_seg',el=>{const ig=ultConta('ig_conta'),tt=ultConta('tt_conta');el.textContent=ig==null&&tt==null?'—':fmtL((ig||0)+(tt||0));});
+dash.draw('k_seg_d',el=>{const ig=ultConta('ig_conta'),tt=ultConta('tt_conta');if(ig==null&&tt==null){el.replaceChildren();return;}
+  const tot=(ig||0)+(tt||0),bar=document.createElement('div');bar.className='am-segbar';
+  [[ig,'var(--deep)','Instagram'],[tt,'#171513','TikTok']].forEach(([v,c,n])=>{if(!v)return;const i=document.createElement('i');i.style.width=(v/tot*100)+'%';i.style.background=c;i.title=n;bar.append(i);});
+  const sm=document.createElement('small');sm.textContent=`Instagram ${fmtK(ig)} · TikTok ${tt==null?'—':fmtK(tt)}`;el.replaceChildren(bar,sm);});
 dash.draw('banner',el=>{const k=kp(),s=dash.data('por_plataforma');if(!k){el.textContent='—';return;}
   const st=document.createElement('strong');st.textContent=`Você teve ${fmtK(k.views)} views.`;
   const p=document.createElement('p');const d=k.posts-k.posts_ant;
@@ -956,5 +1009,125 @@ dash.draw('analise',el=>{const s=dash.data('analises');if(s.status!=='ok'){el.te
   if(arr(a.perguntas).length){const c=E('div','am-card am-conf');c.append(E('h3',null,'💬 Para a gente conversar'));const u=E('ul','am-list');arr(a.perguntas).forEach(x=>u.append(E('li',null,x)));c.append(u);out.push(c);}
   el.replaceChildren(...out);});
 dash.draw('pipe_nota',el=>{const s=dash.data('notion_pipeline');el.textContent=s.status==='ok'?`Mostrando as próximas pautas por data${s.truncated?' (o Notion tem mais do que cabe aqui)':''}. A coluna Ideias mostra as 12 mais próximas.`:'—';});
+
+/* ---------- Instagram × TikTok: fatos, pares, levar pra outra rede, ticker ---------- */
+const xFmt=(r)=>r==null?'—':(r>=10?Math.round(r):r.toFixed(1).replace('.',','))+'×';
+const curto=(t,n=70)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'…':t;};
+const limpos=(all)=>all.filter(r=>!r.impulsionado);
+const tipicoDe=(all,pl,formato,campo)=>{const v=(r)=>campo?(r.views&&r[campo]!=null?r[campo]/r.views:null):r.views;
+  const base=(j)=>filtra(limpos(all),{j,pl}).filter(r=>r.views&&(!formato||r.formato===formato)).map(v);
+  let a=base(90).filter(x=>x!=null);if(a.length<5)a=base(0).filter(x=>x!=null);return a.length?d3.median(a):null;};
+const STOPW=new Set('que pra para com por uma uns umas dos das nos nas não nao mais mas the you isso essa esse esta este sua seu meu minha tá ter tem já foi vai ser são sao bem bom aqui ali gente vem bora vamos tudo todo toda sobre como quando onde quem qual'.split(' '));
+const toks=(t)=>new Set((String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]{3,}/g)||[]).filter(w=>!STOPW.has(w)));
+dash.calc('pares',{title:'Mesmo conteúdo nas duas redes',description:'Posts de 2026 que saíram no Instagram e no TikTok, ligados pela legenda parecida e pela data próxima (até 2 dias, ou até 5 quando a legenda é quase igual). Cada lado é comparado com o típico daquela rede e formato nos últimos 90 dias. Impulsionados ficam fora.',inputs:['posts'],fn:(posts)=>{
+  const all=limpos(posts),ig=all.filter(r=>r.plataforma==='Instagram'),tt=all.filter(r=>r.plataforma==='TikTok');
+  const ti=new Map(all.map(r=>[r.id,toks(r.gancho)]));const cand=[];
+  ig.forEach(a=>{const A=ti.get(a.id);if(A.size<2)return;const da=pd(a.data);
+    tt.forEach(b=>{const dd=Math.abs((pd(b.data)-da)/864e5);if(dd>5)return;const B=ti.get(b.id);if(B.size<2)return;
+      let n=0;A.forEach(w=>{if(B.has(w))n++;});if(n<2)return;const j=n/Math.min(A.size,B.size);
+      if((j>=0.6&&dd<=2)||(j>=0.8&&dd<=5))cand.push({a,b,sc:j-dd*0.02});});});
+  cand.sort((x,y)=>y.sc-x.sc);const usado=new Set(),out=[];
+  cand.forEach(({a,b})=>{if(usado.has(a.id)||usado.has(b.id))return;usado.add(a.id);usado.add(b.id);
+    const it=tipicoDe(posts,'Instagram',a.formato),tk=tipicoDe(posts,'TikTok');
+    const ix=a.views&&it?a.views/it:null,tx=b.views&&tk?b.views/tk:null;
+    out.push({ig_id:a.id,tt_id:b.id,data:a.data<b.data?a.data:b.data,gancho:b.gancho||a.gancho,pilar:a.pilar||b.pilar,formato_ig:a.formato,ig_link:a.link,tt_link:b.link,
+      ig_views:a.views,tt_views:b.views,ig_x:ix,tt_x:tx,melhor:ix!=null&&tx!=null?(tx>=ix?'TikTok':'Instagram'):null});});
+  return out.sort((x,y)=>x.data<y.data?1:-1);}});
+
+const FATOS=[
+  {k:'views',min:1.5,num:(p)=>fmtK(p.views),un:'views',
+   h:(p,r,pl)=>`${xFmt(r)} um post comum seu no ${pl}`,
+   tx:()=>'O assunto pegou. Faça a continuação enquanto ainda está quente.',ac:'Criar a parte 2',tit:(p)=>`Parte 2: ${curto(p.gancho,120)}`},
+  {k:'comentarios',min:1.6,piso:8,num:(p)=>fmtL(p.comentarios),un:'comentários',
+   h:(p)=>`1 comentário a cada ${fmtL(Math.round(p.views/p.comentarios))} views`,
+   tx:(p,t)=>`A galera quis conversar: seu normal é 1 a cada ${fmtL(Math.round(1/t))}. Responda os melhores comentários com um vídeo.`,ac:'Responder em vídeo',tit:(p)=>`Responder comentários de: ${curto(p.gancho,110)}`},
+  {k:'salvamentos',min:1.6,piso:10,num:(p)=>fmtL(p.salvamentos),un:'salvamentos',
+   h:(p)=>`1 em cada ${fmtL(Math.round(p.views/p.salvamentos))} pessoas guardou pra depois`,
+   tx:(p,t)=>`Virou material de consulta (seu normal é 1 em ${fmtL(Math.round(1/t))}). Vale uma versão guia ou resumo do mesmo assunto.`,ac:'Fazer versão guia',tit:(p)=>`Versão guia: ${curto(p.gancho,120)}`},
+  {k:'compartilhamentos',min:1.6,piso:8,num:(p)=>fmtL(p.compartilhamentos),un:'envios',
+   h:(p)=>`1 em cada ${fmtL(Math.round(p.views/p.compartilhamentos))} mandou pra alguém`,
+   tx:(p,t)=>`É conteúdo de marcar amigo (seu normal é 1 em ${fmtL(Math.round(1/t))}). Repita o formato com outro assunto.`,ac:'Repetir o formato',tit:(p)=>`Mesmo formato de: ${curto(p.gancho,110)}`}];
+const fatosRede=(el,pl)=>{const s=dash.data('posts');if(s.status!=='ok'){el.replaceChildren();return;}
+  const j=Math.max(30,janela()),rs=filtra(limpos(s.data),{j,pl}).filter(r=>r.views);const cand=[];
+  rs.forEach(p=>FATOS.forEach(f=>{let r,t=null;
+    if(f.k==='views'){t=tipicoDe(s.data,pl,p.formato);r=t?p.views/t:null;}
+    else{if(p[f.k]==null||p[f.k]<(f.piso||0))return;t=tipicoDe(s.data,pl,p.formato,f.k);r=t?(p[f.k]/p.views)/t:null;}
+    if(r!=null&&r>=f.min)cand.push({p,f,r,t});}));
+  cand.sort((a,b)=>b.r-a.r);const esc=[],vistos=new Set(),tipos=new Set();
+  cand.forEach(c=>{if(esc.length<2&&!vistos.has(c.p.id)&&!tipos.has(c.f.k)){esc.push(c);vistos.add(c.p.id);tipos.add(c.f.k);}});
+  cand.forEach(c=>{if(esc.length<2&&!vistos.has(c.p.id)){esc.push(c);vistos.add(c.p.id);}});
+  if(!esc.length){const d=document.createElement('p');d.className='am-note';d.textContent=`Nenhum post fugiu do seu normal no ${pl} nos últimos ${j} dias.`;el.replaceChildren(d);return;}
+  el.replaceChildren(...esc.map(({p,f,r,t})=>{const c=document.createElement('div');c.className='am-fato';
+    const n=document.createElement('div');n.className='am-fn';const b=document.createElement('b');b.textContent=f.num(p);const sm=document.createElement('small');sm.textContent=f.un;n.append(b,sm);
+    const h=document.createElement('h3');h.textContent=f.h(p,r,pl);
+    const pp=document.createElement('p');pp.className='am-fpost';pp.textContent=`“${curto(p.gancho,90)}” · ${p.formato} de ${fmtD(pd(p.data))}`;
+    const tx=document.createElement('p');tx.textContent=f.tx(p,t);
+    const ac=document.createElement('div');ac.className='am-acts';
+    const ver=document.createElement('button');ver.className='am-btn line';ver.textContent='Ver post';ver.addEventListener('click',()=>abrirPost(p.id));
+    ac.append(botaoSalvar(`acao_${p.id}_${f.k}`,'+ '+f.ac,{tipo:'Ideia',titulo:f.tit(p),detalhe:`${pl} · ${f.h(p,r,pl)} · post de ${fmtD(pd(p.data))}`,plataforma:pl,pilar:p.pilar||'',link:p.link||''},'dark'),ver);
+    c.append(n,h,pp,tx,ac);return c;}));};
+dash.draw('fatos_tt',el=>fatosRede(el,'TikTok'));
+dash.draw('fatos_ig',el=>fatosRede(el,'Instagram'));
+
+dash.draw('ticker',el=>{const s=dash.data('posts');if(s.status!=='ok'){el.replaceChildren();return;}
+  const j=janela(),nomeJ=j===365?'em 2026':`em ${j} dias`,itens=[];
+  ['TikTok','Instagram'].forEach(pl=>{const rs=filtra(limpos(s.data),{j,pl}).filter(r=>r.views);if(!rs.length)return;
+    itens.push([`${fmtK(d3.sum(rs,r=>r.views))} views`,` no ${pl} ${nomeJ}`]);
+    const top=rs.slice().sort((a,b)=>b.views-a.views)[0];itens.push([`melhor no ${pl}:`,` “${curto(top.gancho,55)}” (${fmtK(top.views)})`]);
+    const sv=d3.sum(rs,r=>r.salvamentos||0);if(sv)itens.push([`${fmtL(sv)} salvamentos`,` no ${pl}`]);});
+  const ig=ultConta('ig_conta'),tt=ultConta('tt_conta');if(ig!=null||tt!=null)itens.push([`${fmtL((ig||0)+(tt||0))} pessoas`,' te seguindo nas duas redes']);
+  if(!itens.length){el.replaceChildren();el.style.display='none';return;}el.style.display='';
+  const faixa=document.createElement('div');
+  const mk=(oculto)=>itens.map(([b,t])=>{const sp=document.createElement('span');if(oculto)sp.setAttribute('aria-hidden','true');const bb=document.createElement('b');bb.textContent='✦ '+b;sp.append(bb,t);return sp;});
+  faixa.append(...mk(false),...mk(true));el.replaceChildren(faixa);});
+
+dash.draw('pares_cap',el=>{const s=dash.data('pares');if(s.status!=='ok'){el.textContent='—';return;}
+  const c=s.data.filter(r=>r.melhor),tt=c.filter(r=>r.melhor==='TikTok').length;
+  el.textContent=c.length?`O mesmo conteúdo nas duas redes, cada lado comparado com o típico daquela rede (não com a outra). Em 2026: ${c.length} ${c.length===1?'par':'pares'}; ${tt} ${tt===1?'rendeu':'renderam'} mais no TikTok e ${c.length-tt} no Instagram.`:'Ainda não achei posts que saíram nas duas redes.';});
+dash.draw('pares_lista',el=>{const s=dash.data('pares');if(s.status!=='ok'){el.replaceChildren();return;}
+  const rs=s.data.filter(r=>r.melhor).slice(0,8);const mx=d3.max(rs,r=>Math.max(r.ig_x,r.tt_x))||1;
+  el.replaceChildren(...rs.map(r=>{const d=document.createElement('div');d.className='am-par';
+    const t=document.createElement('div');t.className='am-pt1';t.textContent=curto(r.gancho,90);const sm=document.createElement('small');sm.textContent=`${fmtD(pd(r.data))} · ${r.pilar||'sem pilar'} · ${r.formato_ig} no Instagram`;t.append(sm);
+    const v=document.createElement('div');v.className='am-pv';
+    [['TikTok',r.tt_x,r.tt_views,'#171513',r.tt_link],['Instagram',r.ig_x,r.ig_views,'var(--deep)',r.ig_link]].forEach(([n,x,vw,cor,lk])=>{const row=document.createElement('div');
+      const a=document.createElement('a');a.textContent=n;a.style.color='var(--am-ink)';if(/^https:\/\//.test(lk||'')){a.href=lk;a.target='_blank';a.rel='noopener';}
+      const tr=document.createElement('span');const i=document.createElement('i');i.style.width=Math.max(2,x/mx*100)+'%';i.style.background=cor;i.style.opacity=r.melhor===n?'1':'.35';tr.append(i);
+      const b=document.createElement('b');b.textContent=`${xFmt(x)} · ${fmtK(vw)}`;row.append(a,tr,b);v.append(row);});
+    const w=document.createElement('div');w.className='am-pw';const ganhou=r.melhor,x1=ganhou==='TikTok'?r.tt_x:r.ig_x,x2=ganhou==='TikTok'?r.ig_x:r.tt_x;
+    w.textContent=`Rendeu mais no ${ganhou}: ${xFmt(x1)} o seu típico lá, contra ${xFmt(x2)} na outra rede.`;
+    d.append(t,v,w);return d;}));
+  if(!rs.length)el.replaceChildren();});
+
+const dizRede=(el,pl)=>{const s=dash.data('posts');if(s.status!=='ok'){el.replaceChildren();return;}
+  const rs=filtra(limpos(s.data),{j:90,pl}).filter(r=>r.views),m=med(rs.map(r=>r.views)),seg=ultConta(pl==='TikTok'?'tt_conta':'ig_conta'),out=[];
+  const li=(b,t)=>{const l=document.createElement('li');const bb=document.createElement('b');bb.textContent=b;l.append(bb,' '+t);out.push(l);};
+  if(m&&seg){const r=m/seg;li(r>=1?`Cada post chega a ${xFmt(r)} o seu número de seguidores.`:`Cada post chega a ${Math.round(r*100)}% dos seus seguidores.`,
+    `Mediana de ${fmtK(m)} views para ${fmtK(seg)} seguidores. `+(r>=1?'A maior parte de quem te vê ainda não te segue: o gancho dos primeiros segundos pesa mais que tudo.':'Quem te vê aqui é sobretudo quem já te segue: conteúdo de conexão e série fideliza.'));}
+  if(pl==='Instagram'){const f=(x)=>med(rs.filter(r=>r.formato===x).map(r=>r.views)),re=f('Reels'),ca=f('Carrossel');
+    if(re&&ca){const r=re/ca;li(r>=1?`Seus Reels alcançam ${xFmt(r)} mais que os carrosséis.`:`Seus carrosséis alcançam ${xFmt(1/r)} mais que os Reels.`,`Mediana de ${fmtK(re)} contra ${fmtK(ca)} views.`);}}
+  const p=dash.data('pares');if(p.status==='ok'){const c=p.data.filter(r=>r.melhor);const g=c.filter(r=>r.melhor===pl);
+    if(c.length>=4){const pil=d3.rollups(g,v=>v.length,r=>r.pilar).filter(([k])=>k).sort((a,b)=>b[1]-a[1])[0];
+      li(`Do mesmo conteúdo, ${g.length} de ${c.length} renderam mais aqui.`,pil?`O pilar que mais ganha no ${pl} quando você posta nos dois: ${pil[0]}.`:'');}}
+  if(!out.length)li('Ainda sem dados suficientes.','');el.replaceChildren(...out);};
+dash.draw('diz_tt',el=>dizRede(el,'TikTok'));
+dash.draw('diz_ig',el=>dizRede(el,'Instagram'));
+
+const TEMPORARIO=['Hora da Fofoca','Do paddock'];
+const levarRede=(el,dest)=>{const s=dash.data('posts'),pz=dash.data('pares');if(s.status!=='ok'||pz.status!=='ok'){el.replaceChildren();return;}
+  const src=dest==='TikTok'?'Instagram':'TikTok',ja=new Set(pz.data.flatMap(r=>[r.ig_id,r.tt_id])),fp=forcaPilar(s.data,dest);
+  const rs=filtra(limpos(s.data),{j:45,pl:src}).filter(r=>r.views&&!ja.has(r.id)&&r.pilar!=='Publi'&&!/#?publi/i.test(r.gancho||'')&&
+      !(TEMPORARIO.includes(r.pilar)&&(hoje-pd(r.data))/864e5>14))
+    .map(r=>{const t=tipicoDe(s.data,src,r.formato);const x=t?r.views/t:null;const f=fp.get(r.pilar);return {r,x,f,sc:(x||0)*(f?Math.max(.6,Math.min(1.6,f)):1)};})
+    .filter(o=>o.x!=null&&o.x>=1.3).sort((a,b)=>b.sc-a.sc).slice(0,3);
+  el.replaceChildren(...rs.map(({r,x,f})=>{const l=document.createElement('li');const b=document.createElement('b');b.textContent=`${xFmt(x)} o seu típico no ${src}`;
+    const t=document.createElement('span');t.className='am-re';t.style.color='var(--am-ink)';t.textContent=`“${curto(r.gancho,100)}”`;
+    const m=document.createElement('span');m.className='am-re';m.textContent=`${r.formato} de ${fmtD(pd(r.data))} · ${r.pilar||'sem pilar'}${f?` · esse pilar rende ${pctTxt(f)} no seu ${dest}`:''}`;
+    const ac=document.createElement('div');ac.className='am-acts';ac.style.justifyContent='flex-start';
+    const a=document.createElement('a');a.textContent='Ver original ↗';if(/^https:\/\//.test(r.link||'')){a.href=r.link;a.target='_blank';a.rel='noopener';}a.style.marginRight='0';
+    ac.append(botaoSalvar(`levar_${r.id}`,`+ Adaptar pro ${dest}`,{tipo:'Ideia',titulo:`Adaptar pro ${dest}: ${curto(r.gancho,110)}`,detalhe:`${dest} · rendeu ${xFmt(x)} o típico no ${src} (${fmtD(pd(r.data))}). Legenda original: ${curto(r.gancho,300)}`,plataforma:dest,pilar:r.pilar||'',link:r.link||''},'dark'),a);
+    l.append(b,t,m,ac);return l;}));
+  if(!rs.length){const l=document.createElement('li');l.textContent=`Nada pendente: o que foi bem no ${src} nos últimos 45 dias já saiu no ${dest}.`;el.replaceChildren(l);}};
+dash.draw('levar_tt',el=>levarRede(el,'TikTok'));
+dash.draw('levar_ig',el=>levarRede(el,'Instagram'));
 }
 </script>
