@@ -222,7 +222,7 @@
 .am-recs h2 em,.am-card>h2 em,.am-sec>h2 em,.am-banner em{font-family:var(--font-anthropic-serif);font-weight:400;font-style:italic;font-size:1.08em}
 .am-eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--am-soft);font-weight:600;margin:22px 0 8px}
 .am-kpis .am-k{position:relative;overflow:hidden}
-.am-kpis .am-k::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.35)}
+
 .am-banner{padding:18px 22px;gap:14px 24px}
 .am-banner small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:4px;font-weight:600}
 .am-banner strong{font-size:20px;line-height:1.3;font-weight:600}
@@ -245,6 +245,64 @@
 .am-ev2 .am-more2{margin-top:10px}.am-ev2 .am-more2 .am-hist{margin-top:0;background:var(--am-card)}
 .am-topic{gap:10px}.am-topic .am-tcols div{background:var(--am-card)}
 @media (max-width:860px){.am-side{position:static;height:auto;max-height:none}}
+
+/* ---- visual v2 ---- */
+.am-k{min-height:150px}
+.am-deco{position:absolute;right:-14px;top:-14px;width:96px;height:96px;fill:rgba(23,21,19,.07);transform:rotate(12deg);pointer-events:none}
+.am-k>*:not(.am-deco){position:relative}
+.am-spark{height:34px;margin-top:auto}.am-spark svg{width:100%;height:100%;display:block;overflow:visible}
+.am-k{grid-template-rows:auto auto auto 1fr}
+.am-heats{display:grid;gap:12px 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.am-grid2.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+@media (max-width:860px){.am-heats,.am-grid2.rev{grid-template-columns:minmax(0,1fr)}}
+.am-heat{display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));gap:3px;font-size:11px;color:var(--am-soft)}
+.am-heat .am-hh{text-align:center;padding-bottom:2px}
+.am-heat .am-hd{align-self:center}
+.am-heat .am-hc{height:22px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#171513}
+.am-heat .am-hc.vazio{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--am-line) 4px 5px)}
+.am-cons{display:grid;gap:14px}
+.am-crow{display:grid;gap:6px}.am-crow .am-plath{font-size:12px;color:var(--am-soft)}
+.am-cweeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.am-cw{background:var(--am-bg);border-radius:12px;padding:8px;display:grid;gap:6px}
+.am-cw small{font-size:10px;color:var(--am-soft)}
+.am-dots{display:flex;flex-wrap:wrap;gap:4px}.am-dots i{width:11px;height:11px;border-radius:50%;display:block}
+.am-dots i.meta{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--am-line)}
+.am-cw b{font-size:13px;font-variant-numeric:tabular-nums}
+.am-vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.am-vis .am-card{gap:8px}
+.am-vis .am-wide{grid-column:1/-1}
+.am-chg2{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.am-chg2.up{background:color-mix(in srgb,var(--olive) 70%,var(--am-card));color:#24301f}.am-chg2.down{background:color-mix(in srgb,var(--rose) 60%,var(--am-card));color:#6b1414}
+.am-sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.am-sm>div{display:grid;gap:6px}
+.am-smh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.am-fig.xs{min-height:150px}
+.am-cad{display:grid;gap:6px}
+.am-cadr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center;font-size:12px}
+.am-cadd{display:grid;gap:3px}
+.am-cadd i{display:block;height:26px;border-radius:6px;background:var(--am-bg)}
+.am-cadd i.fora{opacity:.4}
+.am-cadx{display:grid;gap:3px;font-size:10px;color:var(--am-soft);text-align:center}
+.am-div{display:grid;gap:7px}
+.am-dvr{display:grid;grid-template-columns:150px minmax(0,1fr) 50px;gap:8px;align-items:center;font-size:12px}
+.am-dvt{position:relative;height:16px}
+.am-dvt::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--am-ink);opacity:.5}
+.am-dvt i{position:absolute;top:0;bottom:0;border-radius:999px}
+.am-dvr b{text-align:right;font-variant-numeric:tabular-nums}
+.am-an-num b{font-size:24px;letter-spacing:-.01em}
+.am-steps{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.am-steps span{background:var(--am-bg);border-radius:999px;padding:3px 9px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.am-steps span:last-child{background:var(--am-ink);color:var(--am-card)}
+.am-steps em{font-style:normal;color:var(--am-soft);font-size:12px}
+.am-yn{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.am-yn li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;font-size:14px;line-height:1.4}
+.am-yn li::before{content:"✓";width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--olive);color:#24301f}
+.am-yn.nao li::before{content:"✕";background:var(--rose);color:#6b1414}
+.am-decs{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:d}
+.am-decs li{counter-increment:d;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;background:#fff;color:#171513;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45}
+.am-decs li::before{content:counter(d);width:28px;height:28px;border-radius:50%;background:var(--butter);display:grid;place-items:center;font-weight:700}
+@media (max-width:860px){.am-vis,.am-sm{grid-template-columns:minmax(0,1fr)}}
+.am-sm>div>.am-ptag,.am-smh>.am-ptag{justify-self:start}.am-cadr>.am-ptag{justify-self:start;align-self:start}.am-sm>div{align-content:start}
 </style>
 
 <div class="am" id="app">
@@ -283,10 +341,10 @@
         </div>
       </div>
       <div class="am-kpis" style="margin-top:18px">
-        <div class="am-k" style="background:var(--pink)"><h3>Views</h3><div class="am-big" data-draw="k_views" data-source="kpis" data-field="views" data-row="0">—</div><small data-draw="k_views_d">—</small></div>
-        <div class="am-k" style="background:var(--olive)"><h3>Engajamento médio</h3><div class="am-big" data-draw="k_eng" data-source="kpis" data-field="engajamento" data-row="0">—</div><small data-draw="k_eng_d">—</small></div>
-        <div class="am-k" style="background:var(--butter)"><h3>Seguidores nas duas redes</h3><div class="am-big" data-draw="k_seg" data-source="ig_conta tt_conta">—</div><div data-draw="k_seg_d" data-source="ig_conta tt_conta"></div></div>
-        <div class="am-k" style="background:var(--lilac)"><h3>Posts</h3><div class="am-big" data-draw="k_posts" data-source="kpis" data-field="posts" data-row="0">—</div><small data-draw="k_posts_d">—</small></div>
+        <div class="am-k" style="background:var(--pink)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90 C20 66 3 49 3 30 C3 14 15 5 29 5 C39 5 46 11 50 19 C54 11 61 5 71 5 C85 5 97 14 97 30 C97 49 80 66 50 90Z"/></svg><h3>Views</h3><div class="am-big" data-draw="k_views" data-source="kpis" data-field="views" data-row="0">—</div><small data-draw="k_views_d">—</small><div class="am-spark" data-draw="sp_views" data-source="posts" aria-hidden="true"></div></div>
+        <div class="am-k" style="background:var(--olive)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.0 L61.8 33.8 L95.7 35.2 L69.0 56.2 L78.2 88.8 L50.0 70.0 L21.8 88.8 L31.0 56.2 L4.3 35.2 L38.2 33.8Z"/></svg><h3>Engajamento médio</h3><div class="am-big" data-draw="k_eng" data-source="kpis" data-field="engajamento" data-row="0">—</div><small data-draw="k_eng_d">—</small><div class="am-spark" data-draw="sp_eng" data-source="posts" aria-hidden="true"></div></div>
+        <div class="am-k" style="background:var(--butter)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.0 L58.8 17.2 L74.0 8.4 L74.0 26.0 L91.6 26.0 L82.8 41.2 L98.0 50.0 L82.8 58.8 L91.6 74.0 L74.0 74.0 L74.0 91.6 L58.8 82.8 L50.0 98.0 L41.2 82.8 L26.0 91.6 L26.0 74.0 L8.4 74.0 L17.2 58.8 L2.0 50.0 L17.2 41.2 L8.4 26.0 L26.0 26.0 L26.0 8.4 L41.2 17.2Z"/></svg><h3>Seguidores nas duas redes</h3><div class="am-big" data-draw="k_seg" data-source="ig_conta tt_conta">—</div><div data-draw="k_seg_d" data-source="ig_conta tt_conta"></div><div class="am-spark" data-draw="sp_seg" data-source="ig_conta tt_conta" aria-hidden="true"></div></div>
+        <div class="am-k" style="background:var(--lilac)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.0 L60.7 24.1 L83.9 16.1 L75.9 39.3 L98.0 50.0 L75.9 60.7 L83.9 83.9 L60.7 75.9 L50.0 98.0 L39.3 75.9 L16.1 83.9 L24.1 60.7 L2.0 50.0 L24.1 39.3 L16.1 16.1 L39.3 24.1Z"/></svg><h3>Posts</h3><div class="am-big" data-draw="k_posts" data-source="kpis" data-field="posts" data-row="0">—</div><small data-draw="k_posts_d">—</small><div class="am-spark" data-draw="sp_posts" data-source="posts" aria-hidden="true"></div></div>
       </div>
       <div class="am-tick" data-draw="ticker" data-source="posts ig_conta tt_conta" aria-label="Destaques do período"></div>
       <div class="am-banner" style="margin-top:14px">
@@ -319,11 +377,13 @@
       <p class="am-eyebrow">Desempenho</p>
       <div class="am-grid2">
         <div class="am-card"><h2>Views por dia postado</h2><p class="am-cap">Soma das views dos posts publicados em cada dia (ou semana).</p><div class="am-fig" data-draw="linha" data-source="posts"></div><div class="am-legend"><span><i style="background:var(--am-ink)"></i>TikTok</span><span><i style="background:var(--deep)"></i>Instagram</span></div></div>
-        <div class="am-card"><h2>Melhor dia para postar</h2><p class="am-cap">Mediana de views por post em 2026, cada rede na sua régua.</p><div class="am-dias" data-draw="dias_rede" data-source="dia_rede"></div></div>
+        <div class="am-card"><h2>Consistência</h2><p class="am-cap">Últimas 4 semanas. Cada bolinha é um post; o contorno marca a meta de 4 por semana.</p><div class="am-cons" data-draw="consist2" data-source="posts"></div></div>
       </div>
-      <div class="am-grid3" style="margin-top:14px">
+      <div style="margin-top:14px">
+        <div class="am-card"><h2>Melhor <em>momento</em> pra postar</h2><p class="am-cap">Mediana de views por dia e horário em 2026, cada rede na sua régua. ★ é o seu melhor horário; quadrado listrado = menos de 3 posts, ainda sem confiança.</p><div class="am-heats" data-draw="grade_rede" data-source="posts"></div></div>
+      </div>
+      <div class="am-grid2 rev" style="margin-top:14px">
         <div class="am-card"><h2>Audiência por plataforma</h2><p class="am-cap">Views no período.</p><div class="am-aud" data-draw="audiencia" data-source="por_plataforma"></div></div>
-        <div class="am-card"><h2>Consistência</h2><p class="am-cap">Últimas 4 semanas, meta de 4 posts por semana em cada rede.</p><div class="am-ring" data-draw="consist" data-source="semanas"></div></div>
         <div class="am-card"><h2>Destaques</h2><p class="am-cap">Mais views no período.</p><ul class="am-dest" data-draw="destaques" data-source="posts"></ul></div>
       </div>
     </section>
@@ -335,10 +395,10 @@
         <div class="am-pills" role="group" aria-label="Plataforma"><button class="am-pill" data-plat="Instagram">Instagram</button><button class="am-pill" data-plat="TikTok">TikTok</button></div>
       </div>
       <div class="am-kpis" style="margin-top:14px">
-        <div class="am-k" style="background:var(--pink)"><h3>Views</h3><div class="am-big" data-draw="k_views" data-source="kpis" data-field="views" data-row="0">—</div><small data-draw="k_views_d">—</small></div>
-        <div class="am-k" style="background:var(--olive)"><h3>Engajamento médio</h3><div class="am-big" data-draw="k_eng" data-source="kpis" data-field="engajamento" data-row="0">—</div><small data-draw="k_eng_d">—</small></div>
-        <div class="am-k" style="background:var(--peri)"><h3>Salvamentos</h3><div class="am-big" data-draw="k_salvos" data-source="kpis" data-field="salvamentos" data-row="0">—</div><small data-draw="k_salvos_d">—</small></div>
-        <div class="am-k" style="background:var(--lilac)"><h3>Posts</h3><div class="am-big" data-draw="k_posts" data-source="kpis" data-field="posts" data-row="0">—</div><small data-draw="k_posts_d">—</small></div>
+        <div class="am-k" style="background:var(--pink)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90 C20 66 3 49 3 30 C3 14 15 5 29 5 C39 5 46 11 50 19 C54 11 61 5 71 5 C85 5 97 14 97 30 C97 49 80 66 50 90Z"/></svg><h3>Views</h3><div class="am-big" data-draw="k_views" data-source="kpis" data-field="views" data-row="0">—</div><small data-draw="k_views_d">—</small><div class="am-spark" data-draw="sp_views" data-source="posts" aria-hidden="true"></div></div>
+        <div class="am-k" style="background:var(--olive)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.0 L61.8 33.8 L95.7 35.2 L69.0 56.2 L78.2 88.8 L50.0 70.0 L21.8 88.8 L31.0 56.2 L4.3 35.2 L38.2 33.8Z"/></svg><h3>Engajamento médio</h3><div class="am-big" data-draw="k_eng" data-source="kpis" data-field="engajamento" data-row="0">—</div><small data-draw="k_eng_d">—</small><div class="am-spark" data-draw="sp_eng" data-source="posts" aria-hidden="true"></div></div>
+        <div class="am-k" style="background:var(--peri)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.0 L58.8 17.2 L74.0 8.4 L74.0 26.0 L91.6 26.0 L82.8 41.2 L98.0 50.0 L82.8 58.8 L91.6 74.0 L74.0 74.0 L74.0 91.6 L58.8 82.8 L50.0 98.0 L41.2 82.8 L26.0 91.6 L26.0 74.0 L8.4 74.0 L17.2 58.8 L2.0 50.0 L17.2 41.2 L8.4 26.0 L26.0 26.0 L26.0 8.4 L41.2 17.2Z"/></svg><h3>Salvamentos</h3><div class="am-big" data-draw="k_salvos" data-source="kpis" data-field="salvamentos" data-row="0">—</div><small data-draw="k_salvos_d">—</small><div class="am-spark" data-draw="sp_salvos" data-source="posts" aria-hidden="true"></div></div>
+        <div class="am-k" style="background:var(--lilac)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.0 L60.7 24.1 L83.9 16.1 L75.9 39.3 L98.0 50.0 L75.9 60.7 L83.9 83.9 L60.7 75.9 L50.0 98.0 L39.3 75.9 L16.1 83.9 L24.1 60.7 L2.0 50.0 L24.1 39.3 L16.1 16.1 L39.3 24.1Z"/></svg><h3>Posts</h3><div class="am-big" data-draw="k_posts" data-source="kpis" data-field="posts" data-row="0">—</div><small data-draw="k_posts_d">—</small><div class="am-spark" data-draw="sp_posts" data-source="posts" aria-hidden="true"></div></div>
       </div>
       <div class="am-grid2" style="margin-top:14px">
         <div class="am-card"><h2>Pilares que <em>funcionam</em></h2><p class="am-cap">Mediana de views por post no período, e quantos posts.</p><div class="am-bars" data-draw="pilares" data-source="por_pilar"></div></div>
@@ -408,7 +468,7 @@
       <div class="am-head"><div><h1 class="am-h1">Análises</h1><p class="am-lede">O que os números significam e o que fazer com eles. Resumo toda segunda; análise aprofundada todo dia 1º.</p></div>
         <div class="am-filters"><div class="am-pills" role="group" aria-label="Tipo"><button class="am-pill" data-atipo="semanal">Semanal</button><button class="am-pill" data-atipo="mensal">Mensal</button></div>
         <select class="dash-select" id="a-hist" aria-label="Escolher análise" data-draw="a_hist" data-source="analises"></select></div></div>
-      <div class="am-an" data-draw="analise" data-source="analises" style="margin-top:14px"></div>
+      <div class="am-an" data-draw="analise" data-source="analises posts" style="margin-top:14px"></div>
     </section>
 
     <!-- PLANEJAMENTO -->
@@ -1039,12 +1099,12 @@ dash.draw('analise',el=>{const s=dash.data('analises');if(s.status!=='ok'){el.te
   const obj=(v)=>{if(v&&typeof v==='object'&&!Array.isArray(v))return v;if(typeof v==='string'){try{const x=JSON.parse(v);return x&&typeof x==='object'?x:{};}catch(_){return {};}}return {};};
   const E=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
   const top=E('div','am-an-top');top.append(E('small',null,`${a.tipo==='semanal'?'Resumo semanal':'Análise mensal'} · ${a.periodo} · gerada em ${fmtD(pd(a.gerado_em))}`),E('h2',null,a.titulo),E('p',null,a.manchete));
-  const nums=E('div','am-an-nums');arr(a.numeros).forEach(n=>{const c=E('div','am-an-num');const t=E('span','am-ptag '+(n.rede==='TikTok'?'tt':'ig'),n.rede);c.append(t,E('small',null,n.rotulo),E('b',null,n.valor),E('span','am-re',n.contexto));nums.append(c);});
+  const nums=E('div','am-an-nums');arr(a.numeros).forEach(n=>{const c=E('div','am-an-num');const t=E('span','am-ptag '+(n.rede==='TikTok'?'tt':'ig'),n.rede);c.append(t,E('small',null,n.rotulo));const vv=String(n.valor||'');if(vv.includes('→')){const st=E('div','am-steps');vv.split('→').map(x=>x.trim()).forEach((x,i,arr2)=>{st.append(E('span',null,x));if(i<arr2.length-1)st.append(E('em',null,'→'));});c.append(st);}else c.append(E('b',null,vv));c.append(E('span','am-re',n.contexto));nums.append(c);});
   const lei=E('div','am-an-lei');arr(a.leituras).forEach(l=>{const c=E('div','am-card');const h=E('h3',null,'');h.append(E('span','am-ptag '+(l.rede==='TikTok'?'tt':'ig'),l.rede),' '+l.titulo);c.append(h,E('p','am-why',l.texto));lei.append(c);});
-  const col=(tit,obj,cor)=>{const c=E('div','am-card');c.style.borderTop=`4px solid ${cor}`;c.append(E('h3',null,tit));[['TikTok','tiktok','tt'],['Instagram','instagram','ig']].forEach(([pl,k,cl])=>{const xs=arr(obj&&obj[k]);if(!xs.length)return;const d=E('div');d.append(E('span','am-ptag '+cl,pl));const ul=E('ul','am-list');xs.forEach(x=>ul.append(E('li',null,x)));d.append(ul);c.append(d);});return c;};
+  const col=(tit,obj,cor)=>{const c=E('div','am-card');c.style.borderTop=`4px solid ${cor}`;c.append(E('h3',null,tit));[['TikTok','tiktok','tt'],['Instagram','instagram','ig']].forEach(([pl,k,cl])=>{const xs=arr(obj&&obj[k]);if(!xs.length)return;const d=E('div');d.append(E('span','am-ptag '+cl,pl));const ul=E('ul','am-yn'+(cor==='var(--rose)'?' nao':''));xs.forEach(x=>ul.append(E('li',null,x)));d.append(ul);c.append(d);});return c;};
   const fn=E('div','am-split');fn.append(col('✅ O que funcionou',obj(a.funcionou),'var(--olive)'),col('⚠️ O que não funcionou',obj(a.nao_funcionou),'var(--rose)'));
-  const dec=E('div','am-fix');dec.append(E('h2',null,'Decisões para o próximo período'));const ul=E('ul','am-checks');arr(a.decisoes).forEach(x=>{const li=E('li',null,x);li.style.color='#171513';ul.append(li);});dec.append(ul);
-  const out=[top,nums,lei,fn,dec];
+  const dec=E('div','am-fix');dec.append(E('h2',null,'Decisões para o próximo período'));const ul=E('ol','am-decs');arr(a.decisoes).forEach(x=>{ul.append(E('li',null,x));});dec.append(ul);
+  const pp=dash.data('posts');const vis=pp.status==='ok'?visAnalise(a,pp.data):null;const out=[top,nums,...(vis?[vis]:[]),lei,fn,dec];
   if(arr(a.hipoteses).length){const c=E('div','am-card');c.append(E('h3',null,'🔬 Hipótese para testar'));arr(a.hipoteses).forEach(x=>c.append(E('p','am-why',x)));out.push(c);}
   if(arr(a.perguntas).length){const c=E('div','am-card am-conf');c.append(E('h3',null,'💬 Para a gente conversar'));const u=E('ul','am-list');arr(a.perguntas).forEach(x=>u.append(E('li',null,x)));c.append(u);out.push(c);}
   el.replaceChildren(...out);});
@@ -1169,5 +1229,101 @@ const levarRede=(el,dest)=>{const s=dash.data('posts'),pz=dash.data('pares');if(
   if(!rs.length){const l=document.createElement('li');l.textContent=`Nada pendente: o que foi bem no ${src} nos últimos 45 dias já saiu no ${dest}.`;el.replaceChildren(l);}};
 dash.draw('levar_tt',el=>levarRede(el,'TikTok'));
 dash.draw('levar_ig',el=>levarRede(el,'Instagram'));
+
+/* ---------- visual v2: sparklines, heatmap, consistência, análises em gráfico ---------- */
+const NS='http://www.w3.org/2000/svg';
+const corRede=(pl,forte)=>pl==='TikTok'?(forte?'var(--am-ink)':'var(--peri)'):(forte?'var(--deep)':'var(--pink)');
+const spark=(el,vals,tipo)=>{const v=vals.map(x=>x==null||isNaN(x)?null:+x);const ok=v.filter(x=>x!=null);if(ok.length<2){el.replaceChildren();return;}
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 100 30');svg.setAttribute('preserveAspectRatio','none');
+  const mn=tipo==='bar'?0:Math.min(...ok),mx=Math.max(...ok),y=(x)=>mx===mn?15:28-(x-mn)/(mx-mn)*26,n=v.length;
+  if(tipo==='bar'){const w=100/n;v.forEach((x,i)=>{if(x==null)return;const r=document.createElementNS(NS,'rect');const h=Math.max(1.5,28-y(x));r.setAttribute('x',i*w+w*.18);r.setAttribute('width',w*.64);r.setAttribute('y',30-h);r.setAttribute('height',h);r.setAttribute('rx',1.5);r.style.fill=i===n-1?'#171513':'rgba(23,21,19,.28)';svg.append(r);});}
+  else{const pts=v.map((x,i)=>x==null?null:[i/(n-1)*100,y(x)]).filter(Boolean);
+    const ar=document.createElementNS(NS,'path');ar.setAttribute('d','M'+pts.map(p=>p.join(' ')).join(' L')+` L${pts[pts.length-1][0]} 30 L${pts[0][0]} 30Z`);ar.style.fill='rgba(23,21,19,.08)';
+    const ln=document.createElementNS(NS,'path');ln.setAttribute('d','M'+pts.map(p=>p.join(' ')).join(' L'));ln.style.fill='none';ln.style.stroke='#171513';ln.style.strokeWidth='1.6';ln.setAttribute('vector-effect','non-scaling-stroke');ln.style.strokeLinejoin='round';
+    svg.append(ar,ln);}
+  el.replaceChildren(svg);};
+const semanasV=(posts,f)=>d3.range(7,-1,-1).map(i=>f(filtra(posts,{j:7,off:i,pl:plat()})));
+const spD=(id,f,tipo)=>dash.draw(id,el=>{const s=dash.data('posts');if(s.status!=='ok'){el.replaceChildren();return;}spark(el,semanasV(s.data,f),tipo);});
+spD('sp_views',rs=>d3.sum(rs,r=>r.views||0));
+spD('sp_eng',rs=>{const v=rs.filter(r=>r.views);const vw=d3.sum(v,r=>r.views);return vw?d3.sum(v,r=>(r.curtidas||0)+(r.comentarios||0)+(r.compartilhamentos||0)+(r.salvamentos||0))/vw:null;});
+spD('sp_salvos',rs=>d3.sum(rs,r=>r.salvamentos||0));
+spD('sp_posts',rs=>rs.length,'bar');
+dash.draw('sp_seg',el=>{const h=(id)=>{const c=dash.data(id);return c.status==='ok'?c.data.filter(r=>r.data&&r.seguidores!=null&&r.seguidores!=='').map(r=>[String(r.data).slice(0,10),+r.seguidores]):[];};
+  const a=new Map(h('ig_conta')),b=new Map(h('tt_conta'));const ds=[...new Set([...a.keys(),...b.keys()])].sort();let la=null,lb=null;
+  const v=ds.map(d=>{if(a.has(d))la=a.get(d);if(b.has(d))lb=b.get(d);return la==null&&lb==null?null:(la||0)+(lb||0);}).slice(-30);spark(el,v);});
+
+const FAIXAS=[['Manhã',6,12],['Tarde',12,18],['Noite',18,24],['Madrug.',0,6]];
+const DIAS=['seg','ter','qua','qui','sex','sáb','dom'];
+dash.draw('grade_rede',el=>{const s=dash.data('posts');if(s.status!=='ok'){el.replaceChildren();return;}
+  const ano=filtra(s.data,{j:0});
+  el.replaceChildren(...['TikTok','Instagram'].map(pl=>{const rs=ano.filter(r=>r.plataforma===pl&&r.views&&r.hora!=null);
+    const cel=DIAS.map(d=>FAIXAS.map(([,a,b])=>{const x=rs.filter(r=>r.dia_semana===d&&r.hora>=a&&r.hora<b);return {n:x.length,m:x.length>=3?d3.median(x,r=>r.views):null};}));
+    const vals=cel.flat().filter(c=>c.m!=null).map(c=>c.m),mx=d3.max(vals)||1,mn=d3.min(vals)||0,best=cel.flat().find(c=>c.m===mx);
+    const w=document.createElement('div');w.className='am-crow';const hd=document.createElement('div');hd.className='am-plath';const tg=document.createElement('span');tg.className='am-ptag '+(pl==='TikTok'?'tt':'ig');tg.textContent=pl;hd.append(tg);
+    const g=document.createElement('div');g.className='am-heat';g.append(document.createElement('span'),...FAIXAS.map(([n])=>{const h=document.createElement('span');h.className='am-hh';h.textContent=n;return h;}));
+    DIAS.forEach((d,i)=>{const l=document.createElement('span');l.className='am-hd';l.textContent=d;g.append(l);
+      cel[i].forEach((c,j)=>{const q=document.createElement('span');q.className='am-hc'+(c.m==null?' vazio':'');
+        if(c.m!=null){const t=mx===mn?1:(c.m-mn)/(mx-mn);q.style.background=pl==='TikTok'?`color-mix(in srgb,#171513 ${Math.round(t*85)}%,var(--peri))`:`color-mix(in srgb,var(--deep) ${Math.round(t*90)}%,var(--pink))`;if(t>.55)q.style.color='#fff';if(c===best)q.textContent='★';}
+        q.title=`${pl} · ${d} · ${FAIXAS[j][0]}: ${c.m!=null?'mediana '+fmtK(c.m)+' views':'poucos posts'} (${c.n} ${c.n===1?'post':'posts'})`;g.append(q);});});
+    const nt=document.createElement('small');nt.className='am-note';const bi=cel.findIndex(r=>r.includes(best)),bj=bi>=0?cel[bi].indexOf(best):-1;nt.textContent=best?`Melhor: ${DIAS[bi]} · ${FAIXAS[bj][0].toLowerCase()} (mediana ${fmtK(best.m)}).`:'Ainda poucos posts.';
+    w.append(hd,g,nt);return w;}));});
+
+dash.draw('consist2',el=>{const s=dash.data('posts');if(s.status!=='ok'){el.replaceChildren();return;}
+  el.replaceChildren(...['TikTok','Instagram'].map(pl=>{const w=document.createElement('div');w.className='am-crow';
+    const sem=d3.range(3,-1,-1).map(i=>({i,rs:filtra(s.data,{j:7,off:i,pl})}));const tot=d3.sum(sem,x=>x.rs.length);
+    const hd=document.createElement('div');hd.className='am-plath';const tg=document.createElement('span');tg.className='am-ptag '+(pl==='TikTok'?'tt':'ig');tg.textContent=pl;const tt=document.createElement('span');tt.textContent=`${tot} de ${META_SEMANA*4}`;hd.append(tg,tt);
+    const ws=document.createElement('div');ws.className='am-cweeks';
+    sem.forEach(({i,rs})=>{const c=document.createElement('div');c.className='am-cw';const sm=document.createElement('small');sm.textContent=i===0?'esta semana':i===1?'semana passada':`há ${i} semanas`;
+      const dots=document.createElement('div');dots.className='am-dots';const n=rs.length;
+      for(let k=0;k<Math.max(n,META_SEMANA)&&k<10;k++){const d=document.createElement('i');if(k<n)d.style.background=corRede(pl,true);else d.className='meta';dots.append(d);}
+      const b=document.createElement('b');b.textContent=n>=META_SEMANA?`${n} ✓`:String(n);c.append(sm,dots,b);ws.append(c);});
+    w.append(hd,ws);return w;}));});
+
+/* análises: camada visual calculada dos posts */
+const periodoAn=(a)=>{if(a.tipo==='mensal'){const m=String(a.id).match(/(\d{4})-(\d{2})/);if(!m)return null;const ini=new Date(Date.UTC(+m[1],+m[2]-1,1));return {ini,fim:d3.utcMonth.offset(ini,1)};}
+  const m=String(a.periodo||'').match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\s*a\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(!m)return null;
+  const y2=+m[6],y1=m[3]?+m[3]:(+m[2]>+m[5]?y2-1:y2);return {ini:new Date(Date.UTC(y1,+m[2]-1,+m[1])),fim:d3.utcDay.offset(new Date(Date.UTC(y2,+m[5]-1,+m[4])),1)};};
+const noIntervalo=(rs,ini,fim)=>rs.filter(r=>{const d=pd(r.data);return d>=ini&&d<fim;});
+const E2=(t,cls,txt)=>{const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+const tagRede=(pl)=>E2('span','am-ptag '+(pl==='TikTok'?'tt':'ig'),pl);
+const barrasCol=(itens,pl,tip)=>{const mx=Math.max(d3.max(itens,x=>x.v||0)||1,tip||0);const w=E2('div','am-dr');const bs=E2('div','am-dbars');bs.style.gridTemplateColumns=`repeat(${itens.length},minmax(0,1fr))`;bs.style.position='relative';bs.style.height='130px';
+  itens.forEach((x,i)=>{const c=E2('div','am-db');const b=E2('b',null,x.v!=null?fmtK(x.v):'—');const bar=E2('i');bar.style.height=`${x.v?Math.max(4,x.v/mx*100):2}px`;bar.style.background=x.atual?corRede(pl,true):corRede(pl,false);if(!x.v)bar.style.opacity='.3';c.append(b,bar,E2('span',null,x.rot));bs.append(c);});
+  if(tip){const ln=E2('div');ln.style.cssText=`position:absolute;left:0;right:0;bottom:${18+tip/mx*100}px;border-top:2px dashed var(--am-soft);opacity:.6;pointer-events:none`;ln.title=`seu típico: ${fmtK(tip)}`;bs.append(ln);}
+  w.append(bs);return w;};
+const visAnalise=(a,posts)=>{const per=periodoAn(a);if(!per)return null;const {ini,fim}=per;const all=limpos(posts).filter(r=>r.views);const out=E2('div','am-vis');
+  // 1. tendência
+  const buckets=a.tipo==='mensal'?d3.range(5,-1,-1).map(i=>{const i0=d3.utcMonth.offset(ini,-i);return {i0,i1:d3.utcMonth.offset(i0,1),rot:MESES[i0.getUTCMonth()].slice(0,3),atual:i===0};})
+    :d3.range(7,-1,-1).map(i=>{const i1=d3.utcDay.offset(fim,-7*i),i0=d3.utcDay.offset(i1,-7);return {i0,i1,rot:fmtD(i0),atual:i===0};});
+  const c1=E2('div','am-card am-wide');c1.append(E2('h3',null,a.tipo==='mensal'?'Views por post, mês a mês':'Views por post, semana a semana'),E2('p','am-cap',`Mediana de views dos posts publicados em cada ${a.tipo==='mensal'?'mês':'semana'}. Em destaque, o período desta análise; a linha tracejada é o seu típico em 2026.`));
+  const sm1=E2('div','am-sm');
+  ['TikTok','Instagram'].forEach(pl=>{const rs=all.filter(r=>r.plataforma===pl);const tip=med(rs.filter(r=>pd(r.data)<fim).map(r=>r.views));
+    const it=buckets.map(b=>({rot:b.rot,atual:b.atual,v:med(noIntervalo(rs,b.i0,b.i1).map(r=>r.views))}));const at=it[it.length-1].v;
+    const d=E2('div');const h=E2('div','am-smh');h.append(tagRede(pl));if(at&&tip){const p=Math.round((at/tip-1)*100);h.append(E2('span','am-chg2 '+(p>=0?'up':'down'),`${p>=0?'+':'−'}${Math.abs(p)}% vs típico`));}
+    d.append(h,barrasCol(it,pl,tip));sm1.append(d);});
+  c1.append(sm1);out.append(c1);
+  // 2. ritmo
+  const r0=a.tipo==='mensal'?ini:d3.utcDay.offset(fim,-28),dias=d3.utcDay.range(r0,fim);
+  const c2=E2('div','am-card am-wide');c2.append(E2('h3',null,'Ritmo de postagem'),E2('p','am-cap',a.tipo==='mensal'?'Cada quadrado é um dia do mês; cor forte = 2 ou mais posts.':'Últimas 4 semanas; a semana desta análise em destaque. Cor forte = 2 ou mais posts.'));
+  const cad=E2('div','am-cad');
+  ['TikTok','Instagram'].forEach(pl=>{const rs=posts.filter(r=>r.plataforma===pl&&!r.impulsionado);const cnt=d3.rollup(rs,v=>v.length,r=>r.data);
+    const row=E2('div','am-cadr');row.append(tagRede(pl));const g=E2('div','am-cadd');g.style.gridTemplateColumns=`repeat(${dias.length},minmax(0,1fr))`;
+    let gap=0,cur=0;dias.forEach(d=>{const k=d3.utcFormat('%Y-%m-%d')(d),n=cnt.get(k)||0;const q=E2('i');if(d>hoje)q.style.opacity='.25';
+      if(n)q.style.background=corRede(pl,n>=2);if(d<ini)q.classList.add('fora');q.title=`${fmtD(d)}: ${n} ${n===1?'post':'posts'}`;g.append(q);
+      if(d<=hoje){if(n){cur=0;}else{cur++;gap=Math.max(gap,cur);}}});
+    const nt=E2('span','am-re',`${d3.sum(dias,d=>cnt.get(d3.utcFormat('%Y-%m-%d')(d))||0)} posts · maior pausa: ${gap} ${gap===1?'dia':'dias'}`);
+    const wrap=E2('div');wrap.append(g,nt);row.append(wrap);cad.append(row);});
+  const ax=E2('div','am-cadr');ax.append(E2('span'));const axg=E2('div','am-cadx');axg.style.gridTemplateColumns=`repeat(${dias.length},minmax(0,1fr))`;dias.forEach((d,i)=>axg.append(E2('span',null,i%7===0?fmtD(d):'')));ax.append(axg);cad.append(ax);
+  c2.append(cad);out.append(c2);
+  // 3. pilares
+  const c3=E2('div','am-card am-wide');c3.append(E2('h3',null,'Pilares no período'),E2('p','am-cap','Mediana de views de cada pilar no período comparada com o seu típico naquela rede (a linha do meio = 1×). Para a direita rendeu acima, para a esquerda abaixo.'));
+  const sm3=E2('div','am-sm');
+  ['TikTok','Instagram'].forEach(pl=>{const rs=all.filter(r=>r.plataforma===pl);const tip=med(rs.filter(r=>{const d=pd(r.data);return d<fim&&d>=d3.utcDay.offset(fim,-90);}).map(r=>r.views));
+    const noP=noIntervalo(rs,ini,fim);const gp=d3.rollups(noP,v=>({m:d3.median(v,r=>r.views),n:v.length}),r=>r.pilar||'Sem pilar').map(([k,x])=>({k,...x,r:tip?x.m/tip:null})).filter(x=>x.r!=null).sort((a,b)=>b.r-a.r);
+    const d=E2('div');d.append(tagRede(pl));const dv=E2('div','am-div');
+    gp.forEach(x=>{const row=E2('div','am-dvr');const l=E2('span',null,`${x.k} (${x.n})`);const t=E2('div','am-dvt');const bar=E2('i');const lg=Math.max(-2,Math.min(2,Math.log2(x.r)));const wd=Math.abs(lg)/2*50;
+      bar.style.width=Math.max(1.5,wd)+'%';bar.style.left=lg>=0?'50%':(50-wd)+'%';bar.style.background=COR_PIL[x.k]||'var(--lilac)';bar.style.boxShadow=lg>=0?'none':'inset 0 0 0 1.5px var(--rose)';t.append(bar);
+      row.append(l,t,E2('b',null,xFmt(x.r)));dv.append(row);});
+    if(!gp.length)dv.append(E2('p','am-note','Sem posts com views nesse período.'));d.append(dv);sm3.append(d);});
+  c3.append(sm3);out.append(c3);return out;};
 }
 </script>
