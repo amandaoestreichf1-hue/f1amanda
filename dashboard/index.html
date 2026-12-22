@@ -337,7 +337,7 @@
 .am-wc.feito{background:color-mix(in srgb,var(--olive) 30%,var(--am-card))}
 .am-wtags{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
 .am-wt{border-radius:999px;padding:1px 6px;font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#171513;white-space:nowrap}
-.am-wt.new{background:var(--butter)}.am-wt.publi{background:var(--rose);color:#5a0f0f}.am-wt.ok{background:var(--olive)}.am-wt.late{background:#171513;color:#fff}.am-wt.dup{background:var(--lilac)}
+.am-wt.new{background:var(--butter)}.am-wt.reap{background:var(--olive)}.am-wt.publi{background:var(--rose);color:#5a0f0f}.am-wt.ok{background:var(--olive)}.am-wt.late{background:#171513;color:#fff}.am-wt.dup{background:var(--lilac)}
 .am-wh{margin-left:auto;font-size:10.5px;color:var(--am-soft);font-weight:600}
 .am-wtt{font-weight:600;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .am-wsub{font-size:10.5px;color:var(--am-soft)}
@@ -347,6 +347,8 @@
 .am-wsug{font-style:italic}
 .am-wfree{font-size:11px;color:var(--am-soft);border:1.5px dashed var(--am-line);border-radius:10px;padding:8px 6px;text-align:center}
 @media (max-width:860px){.am-wchips{grid-template-columns:minmax(0,1fr)}}
+.am-wwhy{font-size:10.5px;line-height:1.3;color:var(--am-soft)}
+.am-wkp{margin-top:14px}
 </style>
 
 <div class="am" id="app">
@@ -359,6 +361,7 @@
     <button class="am-nav" data-page="analises">Análises</button>
     <div class="am-navh">Estratégia</div>
     <button class="am-nav" data-page="planejamento">Planejamento</button>
+    <button class="am-nav am-sub2" data-page="planejamento" data-tab="projecao">Projeção da semana</button>
     <button class="am-nav am-sub2" data-page="planejamento" data-tab="pipeline">Pipeline <span class="am-n" data-draw="n_pipe" data-source="notion_status">—</span></button>
     <button class="am-nav am-sub2" data-page="planejamento" data-tab="calendario">Calendário <span class="am-n">Notion</span></button>
     <button class="am-nav" data-page="trends">Trending Topics</button>
@@ -384,13 +387,7 @@
           <button class="am-pill" data-janela="7">7 dias</button><button class="am-pill" data-janela="30">30 dias</button><button class="am-pill" data-janela="90">90 dias</button><button class="am-pill" data-janela="365">2026</button>
         </div>
       </div>
-      <div class="am-wk">
-        <div class="am-wkh"><div><p class="am-eyebrow" style="margin:0 0 4px">Planejamento</p><h2>Sua <em>semana</em></h2><p class="am-cap" style="margin:4px 0 0">Sugestão, não regra: junta o que está no Notion (publis sempre entram), o que já saiu, eventos e tópicos em alta. Conteúdo repetido sai primeiro no TikTok e depois no Instagram, no mesmo dia.</p></div>
-          <div class="am-wleg"><span class="am-wt new">NEW</span> não está no Notion <span class="am-wt publi">PUBLI</span> obrigatória <span class="am-wt dup">① ②</span> ordem de postagem</div></div>
-        <div class="am-wchips" data-draw="semana_head" data-source="posts notion_all eventos trends_topicos"></div>
-        <div data-draw="semana" data-source="posts notion_all eventos trends_topicos salvos"></div>
-      </div>
-      <div class="am-kpis" style="margin-top:14px">
+      <div class="am-kpis" style="margin-top:18px">
         <div class="am-k" style="background:var(--pink)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90 C20 66 3 49 3 30 C3 14 15 5 29 5 C39 5 46 11 50 19 C54 11 61 5 71 5 C85 5 97 14 97 30 C97 49 80 66 50 90Z"/></svg><h3>Views</h3><div class="am-big" data-draw="k_views" data-source="kpis" data-field="views" data-row="0">—</div><small data-draw="k_views_d">—</small><div class="am-spark" data-draw="sp_views" data-source="posts" aria-hidden="true"></div></div>
         <div class="am-k" style="background:var(--olive)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.0 L61.8 33.8 L95.7 35.2 L69.0 56.2 L78.2 88.8 L50.0 70.0 L21.8 88.8 L31.0 56.2 L4.3 35.2 L38.2 33.8Z"/></svg><h3>Engajamento médio</h3><div class="am-big" data-draw="k_eng" data-source="kpis" data-field="engajamento" data-row="0">—</div><small data-draw="k_eng_d">—</small><div class="am-spark" data-draw="sp_eng" data-source="posts" aria-hidden="true"></div></div>
         <div class="am-k" style="background:var(--butter)"><svg class="am-deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 2.0 L58.8 17.2 L74.0 8.4 L74.0 26.0 L91.6 26.0 L82.8 41.2 L98.0 50.0 L82.8 58.8 L91.6 74.0 L74.0 74.0 L74.0 91.6 L58.8 82.8 L50.0 98.0 L41.2 82.8 L26.0 91.6 L26.0 74.0 L8.4 74.0 L17.2 58.8 L2.0 50.0 L17.2 41.2 L8.4 26.0 L26.0 26.0 L26.0 8.4 L41.2 17.2Z"/></svg><h3>Seguidores nas duas redes</h3><div class="am-big" data-draw="k_seg" data-source="ig_conta tt_conta">—</div><div data-draw="k_seg_d" data-source="ig_conta tt_conta"></div><div class="am-spark" data-draw="sp_seg" data-source="ig_conta tt_conta" aria-hidden="true"></div></div>
@@ -524,8 +521,16 @@
     <!-- PLANEJAMENTO -->
     <section id="planejamento" data-page-body hidden>
       <div class="am-head"><div><h1 class="am-h1">Planejamento de conteúdo</h1><p class="am-lede">Direto do seu F1 content calendar no Notion.</p></div>
-        <div class="am-pills" role="group" aria-label="Visão"><button class="am-pill" data-tab="calendario">Calendário</button><button class="am-pill" data-tab="pipeline">Pipeline</button></div></div>
-      <div class="am-counters" style="margin-top:14px" data-source="notion_status">
+        <div class="am-pills" role="group" aria-label="Visão"><button class="am-pill" data-tab="projecao">Projeção da semana</button><button class="am-pill" data-tab="calendario">Calendário</button><button class="am-pill" data-tab="pipeline">Pipeline</button></div></div>
+      <div id="tab-projecao" class="am-wkp" hidden>
+      <div class="am-wk" style="margin-top:0">
+        <div class="am-wkh"><div><p class="am-eyebrow" style="margin:0 0 4px">Escolhido pela sua social media</p><h2>Projeção da <em>semana</em></h2><p class="am-cap" style="margin:4px 0 0">O que eu soltaria em cada dia, no ritmo ideal pra cada rede: tópicos em alta, eventos, o que está rendendo no seu perfil e as melhores pautas que você já tem. Do Notion, só as publis entram sempre. Dias que já passaram mostram só o que você postou. Conteúdo repetido: TikTok primeiro, Instagram depois, no mesmo dia.</p></div>
+          <div class="am-wleg"><span class="am-wt new">NEW</span> ideia nova <span class="am-wt reap">♻️ REUSO</span> deu certo na outra rede <span class="am-wt publi">PUBLI</span> obrigatória <span class="am-wt dup">① ②</span> ordem de postagem</div></div>
+        <div class="am-wchips" data-draw="semana_head" data-source="posts notion_all eventos trends_topicos"></div>
+        <div data-draw="semana" data-source="posts notion_all eventos trends_topicos salvos pares"></div>
+      </div>
+      </div>
+      <div class="am-counters am-noproj" style="margin-top:14px" data-source="notion_status">
         <div><b data-draw="c_fila">—</b>na fila (não postados)</div>
         <div><b data-draw="c_roteiro">—</b>roteirizados ou gravados</div>
         <div><b data-draw="c_atras">—</b>com data já passada</div>
@@ -540,8 +545,8 @@
         <div class="am-kan" data-draw="pipeline" data-source="notion_pipeline"></div>
         <p class="am-note" style="margin-top:8px" data-draw="pipe_nota" data-source="notion_pipeline">—</p>
       </div>
-      <div class="am-card am-conf" id="conferir" style="margin-top:18px"><h2>⚠️ Para conferir no Notion</h2><p class="am-cap">Posts que já saíram no seu feed, mas a pauta no Notion ainda não está como Postado. A rotina diária cruza isso toda manhã.</p><ul class="am-list" data-draw="conferir" data-source="conciliacao"></ul></div>
-      <div class="am-card" id="agenda" style="margin-top:14px"><h2>Agenda de <em>eventos</em></h2><p class="am-cap">Corridas, torneios e eventos dos próximos meses, presenciais ou não. Cada um passa por fases: aquecendo (até 1 mês antes nos grandes), semana do evento, acontecendo e repercussão (3 dias depois). As recomendações e as pautas levam isso em conta.</p><div class="am-agenda" data-draw="agenda" data-source="eventos notion_all posts ig_hist"></div></div>
+      <div class="am-card am-conf am-noproj" id="conferir" style="margin-top:18px"><h2>⚠️ Para conferir no Notion</h2><p class="am-cap">Posts que já saíram no seu feed, mas a pauta no Notion ainda não está como Postado. A rotina diária cruza isso toda manhã.</p><ul class="am-list" data-draw="conferir" data-source="conciliacao"></ul></div>
+      <div class="am-card am-noproj" id="agenda" style="margin-top:14px"><h2>Agenda de <em>eventos</em></h2><p class="am-cap">Corridas, torneios e eventos dos próximos meses, presenciais ou não. Cada um passa por fases: aquecendo (até 1 mês antes nos grandes), semana do evento, acontecendo e repercussão (3 dias depois). As recomendações e as pautas levam isso em conta.</p><div class="am-agenda" data-draw="agenda" data-source="eventos notion_all posts ig_hist"></div></div>
     </section>
 
     <!-- TRENDS -->
@@ -640,7 +645,7 @@ const irPara=(pg,tab)=>{
   const navPg=pg==='auditoria'?'posts':pg;
   document.querySelectorAll('.am-nav').forEach(b=>{const on=b.dataset.page===navPg&&(!b.dataset.tab||b.dataset.tab===window.amTab);b.setAttribute('aria-current',on?'page':'false');});
   if(pg==='planejamento'){const t=window.amTab;
-    document.querySelectorAll('#tab-calendario').forEach(e=>{e.hidden=t!=='calendario';});document.querySelectorAll('#tab-pipeline').forEach(e=>{e.hidden=t!=='pipeline';});
+    document.querySelectorAll('#tab-calendario').forEach(e=>{e.hidden=t!=='calendario';});document.querySelectorAll('#tab-pipeline').forEach(e=>{e.hidden=t!=='pipeline';});document.querySelectorAll('#tab-projecao').forEach(e=>{e.hidden=t!=='projecao';});document.querySelectorAll('#planejamento .am-noproj').forEach(e=>{e.hidden=t==='projecao';});
     document.querySelectorAll('#planejamento .am-pill[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===t)));}
   if(pg==='plataformas'&&plat()==='todas')dash.setParams({plataforma:'Instagram'});
   dash.setLink(pg);
@@ -1396,60 +1401,70 @@ const STORIES_BASE={
 const montarSemana=()=>{const s=dash.data('posts'),n=dash.data('notion_all');if(s.status!=='ok')return null;
   const posts=s.data,pautas=n.status==='ok'?n.data:[],f=d3.utcFormat('%Y-%m-%d');
   const dom0=d3.utcDay.offset(hoje,-hoje.getUTCDay()),dias=d3.range(7).map(i=>{const d=d3.utcDay.offset(dom0,i);return {d,iso:f(d),dow:DOW[i],i,passado:d<hoje,hj:+d===+hoje,stories:[],TikTok:[],Instagram:[]};});
-  const fimS=f(d3.utcDay.offset(dom0,7));const porIso=new Map(dias.map(x=>[x.iso,x]));
-  // força de cada dia por rede (mediana 2026)
+  const porIso=new Map(dias.map(x=>[x.iso,x]));
   const forca=(pl)=>{const rs=filtra(posts,{j:0,pl}).filter(r=>r.views);const g=new Map(d3.rollups(rs,v=>d3.median(v,r=>r.views),r=>r.dia_semana));return DOW.map(d=>g.get(d)||0);};
   const fT=forca('TikTok'),fI=forca('Instagram');
   const folgaTT=DOW[fT.indexOf(d3.min(fT.filter(x=>x>0)))];
   const diasIG=new Set(DOW.map((d,i)=>[d,fI[i]]).sort((a,b)=>b[1]-a[1]).slice(0,META_IG).map(x=>x[0]));
   const diasTT=new Set(DOW.filter(d=>d!==folgaTT));
-  const hTT=melhorHora(posts,'TikTok'),hIG=melhorHora(posts,'Instagram');
-  const add=(dia,pl,it)=>{dia[pl].push(it);};
-  // 1. o que já saiu
-  limpos(posts).filter(r=>porIso.has(r.data)).forEach(r=>{const dia=porIso.get(r.data);add(dia,r.plataforma,{k:'feito',titulo:r.gancho,pilar:r.pilar,link:r.link,id:r.id,views:r.views,hora:r.hora!=null?r.hora+'h':''});});
-  // 2. pautas do Notion com data nesta semana
-  const usadas=new Set();
-  pautas.filter(r=>r.data&&r.data>=f(dom0)&&r.data<fimS&&r.status!=='Postado').forEach(r=>{const dia=porIso.get(r.data);usadas.add(r.url);const pls=redesPauta(r),dup=pls.length===2;
-    pls.forEach(pl=>add(dia,pl,{k:'notion',titulo:r.titulo,status:r.status,url:r.url,publi:ehPubli(r),dup,ordem:dup?(pl==='TikTok'?1:2):0,atrasada:dia.passado,hora:pl==='TikTok'?hTT:(dup?String(parseInt(hTT)+1)+'h':hIG)}));});
-  // 3. eventos da semana viram cobertura NEW no dia
-  const ev=dash.data('eventos');if(ev.status==='ok')ev.data.forEach(e=>{const ini=pd(e.inicio),fim=pd(e.fim||e.inicio);if(!ini||!fim)return;
-    dias.filter(x=>!x.passado&&x.d>=ini&&x.d<=fim).slice(0,1).forEach(dia=>{dia.stories.unshift(`🔴 Ao vivo: ${e.nome}`);
-      if(pautas.some(r=>usadas.has(r.url)&&new RegExp(e.palavras||'^$','i').test(r.titulo||'')))return;
-      ['TikTok','Instagram'].forEach(pl=>{const txt=e['cobertura_'+(pl==='TikTok'?'tiktok':'instagram')]||e.nome;add(dia,pl,{k:'new',titulo:txt,sub:e.nome,pilar:e.pilar,dup:true,ordem:pl==='TikTok'?1:2,hora:pl==='TikTok'?hTT:String(parseInt(hTT)+1)+'h',row:{tipo:'Ideia',titulo:txt,detalhe:`${pl} · semana do evento · ${e.nome}`,plataforma:pl,pilar:e.pilar||'',link:e.fonte||''},sid:`ideia_wk_${e.id}_${pl==='TikTok'?'tt':'ig'}`});});});});
-  // 4. fila para completar os dias vazios
-  const fila=[];
-  pautas.filter(r=>r.status!=='Postado'&&!usadas.has(r.url)&&(!r.data||r.data<f(dom0))).forEach(r=>fila.push({src:'notion',r,sc:(ehPubli(r)?100:0)+(STATUS_RANK[r.status]||0)*10+(r.data?3:0)}));
-  topicosVivos().filter(t=>t.tipo!=='evento'&&(+t.relevancia||0)>=55&&t.fase!=='Passando do ponto'&&!lista(t.notion).length).forEach(t=>fila.push({src:'trend',t,sc:5+(+t.relevancia||0)/20}));
-  fila.sort((a,b)=>b.sc-a.sc);
-  const quer=(dia,pl)=>!dia.passado&&(pl==='TikTok'?diasTT.has(dia.dow):diasIG.has(dia.dow))&&!dia[pl].length;
-  dias.forEach(dia=>{if(!quer(dia,'TikTok')&&!quer(dia,'Instagram'))return;
-    const qT=quer(dia,'TikTok'),qI=quer(dia,'Instagram');
-    const idx=fila.findIndex(c=>{if(c.src==='notion'){const p=redesPauta(c.r);return (qT&&p.includes('TikTok'))||(qI&&p.includes('Instagram'));}return true;});if(idx<0)return;const c=fila.splice(idx,1)[0];
-    if(c.src==='notion'){const p=redesPauta(c.r).filter(pl=>pl==='TikTok'?qT:qI);const dup=p.length===2;
-      p.forEach(pl=>add(dia,pl,{k:'notion',titulo:c.r.titulo,status:c.r.status,url:c.r.url,publi:ehPubli(c.r),sugerida:true,dup,ordem:dup?(pl==='TikTok'?1:2):0,hora:pl==='TikTok'?hTT:(dup?String(parseInt(hTT)+1)+'h':hIG)}));}
-    else{const t=c.t;const p=['TikTok','Instagram'].filter(pl=>pl==='TikTok'?qT:qI);const dup=p.length===2;
-      p.forEach(pl=>{const txt=t[pl==='TikTok'?'reativo_tiktok':'reativo_instagram']||t.titulo;add(dia,pl,{k:'new',titulo:txt,sub:t.titulo,pilar:t.pilar,dup,ordem:dup?(pl==='TikTok'?1:2):0,hora:pl==='TikTok'?hTT:(dup?String(parseInt(hTT)+1)+'h':hIG),
-        row:{tipo:'Ideia',titulo:txt,detalhe:`${pl} · ${t.titulo}`,plataforma:pl,pilar:t.pilar||'',link:t.fonte||''},sid:`ideia_${t.id}_${pl==='TikTok'?'tt':'ig'}_now`});});}});
+  const hTT=melhorHora(posts,'TikTok'),hIG=melhorHora(posts,'Instagram'),hDup=String(parseInt(hTT)+1)+'h';
+  const fp={TikTok:forcaPilar(posts,'TikTok'),Instagram:forcaPilar(posts,'Instagram')};const tps=topicosVivos();
+  // 1. o que já saiu (único conteúdo dos dias passados)
+  limpos(posts).filter(r=>porIso.has(r.data)).forEach(r=>{porIso.get(r.data)[r.plataforma].push({k:'feito',titulo:r.gancho,pilar:r.pilar,link:r.link,id:r.id,views:r.views,hora:r.hora!=null?r.hora+'h':''});});
+  const abertos=dias.filter(d=>!d.passado);
+  const precisa=(dia,pl)=>!dia.passado&&!dia[pl].length&&(pl==='TikTok'?diasTT.has(dia.dow):diasIG.has(dia.dow));
+  const por=(dia,pl,it)=>{it.hora=it.hora||(pl==='TikTok'?hTT:(it.dup?hDup:hIG));dia[pl].push(it);};
+  // 2. publis do Notion desta semana: obrigatórias
+  pautas.filter(r=>ehPubli(r)&&r.status!=='Postado'&&r.data&&r.data>=f(d3.utcDay.offset(dom0,-7))&&r.data<f(d3.utcDay.offset(dom0,7))).forEach(r=>{
+    const dia=porIso.get(r.data)&&!porIso.get(r.data).passado?porIso.get(r.data):abertos[0];if(!dia)return;const pls=redesPauta(r),dup=pls.length===2;
+    pls.forEach(pl=>por(dia,pl,{k:'notion',titulo:r.titulo,status:r.status,url:r.url,publi:true,dup,ordem:dup?(pl==='TikTok'?1:2):0,atrasada:r.data<f(hoje),motivos:['💰 publi com data']}));});
+  // 3. candidatos
+  const cand=[];
+  const ev=dash.data('eventos');if(ev.status==='ok')ev.data.forEach(e=>{const ini=pd(e.inicio),fim=pd(e.fim||e.inicio);if(!ini||!fim)return;const dia=abertos.find(x=>x.d>=ini&&x.d<=fim);if(!dia)return;
+    dia.stories.unshift(`🔴 Ao vivo: ${curto(e.nome,26)}`);let rx=null;try{rx=new RegExp(e.palavras||'^$','i');}catch(_){}
+    const pz=pautas.find(r=>r.status!=='Postado'&&rx&&rx.test(r.titulo||''));
+    cand.push({tipo:pz?'notion':'new',r:pz,dia:dia.iso,sc:200,pilar:e.pilar,titulos:{TikTok:pz?pz.titulo:(e.cobertura_tiktok||e.nome),Instagram:pz?pz.titulo:(e.cobertura_instagram||e.nome)},sub:e.nome,pls:['TikTok','Instagram'],motivos:[`🏁 ${e.nome} acontece nesse dia`],sid:'wk_ev_'+e.id,link:e.fonte});});
+  tps.filter(t=>t.tipo!=='evento'&&t.fase!=='Passando do ponto').forEach(t=>{const rel=+t.relevancia||0;if(rel<50)return;
+    const pz=pautas.find(r=>r.status!=='Postado'&&!ehPubli(r)&&casaTopico(r.titulo,[t]));const ate=t.prazo?t.prazo:f(d3.utcDay.offset(hoje,2));
+    cand.push({tipo:pz?'notion':'new',r:pz,ate:ate<f(d3.utcDay.offset(hoje,2))?ate:f(d3.utcDay.offset(hoje,2)),sc:rel*.9+(pz&&STATUS_RANK[pz.status]>1?12:0),pilar:t.pilar,
+      titulos:{TikTok:pz?pz.titulo:(t.reativo_tiktok||t.titulo),Instagram:pz?pz.titulo:(t.reativo_instagram||t.titulo)},sub:t.titulo,pls:['TikTok','Instagram'],motivos:[`🔥 em alta${t.prazo?' · '+prazoTxt(t):''}`],sid:`ideia_${t.id}`,link:t.fonte});});
+  const usadosNotion=new Set(cand.filter(c=>c.r).map(c=>c.r.url));
+  pautas.filter(r=>r.status!=='Postado'&&!ehPubli(r)&&!usadosNotion.has(r.url)).forEach(r=>{const pil=pilarDe(r.tipo,r.titulo);const pls=redesPauta(r);
+    pls.forEach(pl=>{const p=pontuar({...r,pilar:pil},pl,fp[pl],tps);if(p.sc<15)return;cand.push({tipo:'notion',r,sc:p.sc,pilar:pil,titulos:{[pl]:r.titulo},pls:[pl],motivos:p.motivos.slice(0,2).map(m=>m[0]+' '+m[1]),uid:r.url});});});
+  ['TikTok','Instagram'].forEach(dest=>{const src=dest==='TikTok'?'Instagram':'TikTok';const pz=dash.data('pares');const ja=new Set(pz.status==='ok'?pz.data.flatMap(r=>[r.ig_id,r.tt_id]):[]);
+    filtra(limpos(posts),{j:45,pl:src}).filter(r=>r.views&&!ja.has(r.id)&&r.pilar!=='Publi'&&!(TEMPORARIO.includes(r.pilar)&&(hoje-pd(r.data))/864e5>14)).forEach(r=>{const t=tipicoDe(posts,src,r.formato);const x=t?r.views/t:0;if(x<1.5)return;
+      cand.push({tipo:'reap',sc:30+x*8,pilar:r.pilar,titulos:{[dest]:`Adaptar: ${r.gancho}`},sub:`rendeu ${xFmt(x)} no ${src}`,pls:[dest],motivos:[`♻️ ${xFmt(x)} o típico no ${src}`],sid:'levar_'+r.id,link:r.link,src});});});
+  // 4. escolher, dia a dia
+  const ultimo={TikTok:null,Instagram:null};
+  abertos.forEach(dia=>{
+    ['TikTok','Instagram'].forEach(pl=>{if(!precisa(dia,pl))return;
+      const ok=cand.filter(c=>!c.usado&&c.pls.includes(pl)&&(!c.dia||c.dia===dia.iso)&&(!c.ate||dia.iso<=c.ate)).map(c=>({c,v:c.sc+(c.dia===dia.iso?100:0)-(c.pilar&&c.pilar===ultimo[pl]?15:0)+((fp[pl].get(c.pilar)||1)-1)*20}));
+      if(!ok.length)return;const {c}=ok.sort((a,b)=>b.v-a.v)[0];c.usado=true;if(c.uid)cand.forEach(x=>{if(x.uid===c.uid)x.usado=true;});ultimo[pl]=c.pilar;
+      const outra=pl==='TikTok'?'Instagram':'TikTok';const dup=pl==='TikTok'&&c.pls.includes(outra)&&precisa(dia,outra);
+      const mk=(p)=>{const it={k:c.tipo==='notion'?'notion':c.tipo,titulo:c.titulos[p]||c.titulos[pl],sub:c.sub,pilar:c.pilar,motivos:c.motivos,dup,ordem:dup?(p==='TikTok'?1:2):0,link:c.link};
+        if(c.r){it.url=c.r.url;it.status=c.r.status;}
+        if(c.tipo!=='notion'){it.sid=`${c.sid}_${p==='TikTok'?'tt':'ig'}_wk`;it.row={tipo:'Ideia',titulo:it.titulo,detalhe:`${p} · ${c.sub||''}`,plataforma:p,pilar:c.pilar||'',link:c.link||''};}
+        return it;};
+      por(dia,pl,mk(pl));if(dup){por(dia,outra,mk(outra));ultimo[outra]=c.pilar;}});});
   // 5. stories
-  dias.forEach(dia=>{const base=STORIES_BASE[dia.dow].slice();const temFeed=dia.Instagram.length||dia.TikTok.length;
-    if(temFeed)base.splice(1,0,'📣 Divulga o post do dia');dia.stories=[...dia.stories,...base].slice(0,4);});
-  dias.forEach(dia=>['TikTok','Instagram'].forEach(pl=>dia[pl].sort((a,b)=>(b.publi?1:0)-(a.publi?1:0)||(a.k==='feito'?-1:0))));
+  abertos.forEach(dia=>{const base=STORIES_BASE[dia.dow].slice();if(dia.Instagram.length||dia.TikTok.length)base.splice(1,0,'📣 Divulga o post do dia');dia.stories=[...dia.stories,...base].slice(0,4);});
+  dias.forEach(dia=>['TikTok','Instagram'].forEach(pl=>dia[pl].sort((a,b)=>(a.k==='feito'?-1:0)-(b.k==='feito'?-1:0)||(b.publi?1:0)-(a.publi?1:0))));
   return {dias,folgaTT,diasIG,hTT,hIG,feitos:{TikTok:d3.sum(dias,d=>d.TikTok.filter(x=>x.k==='feito').length),Instagram:d3.sum(dias,d=>d.Instagram.filter(x=>x.k==='feito').length)}};};
 
 const cardSemana=(it,pl)=>{const c=E2('div','am-wc '+(pl==='TikTok'?'tt':'ig')+(it.k==='feito'?' feito':'')+(it.publi?' publi':''));
   const tg=E2('div','am-wtags');
   if(it.k==='feito')tg.append(E2('span','am-wt ok','✓ postado'));
   if(it.publi)tg.append(E2('span','am-wt publi','PUBLI'));
-  if(it.k==='new')tg.append(E2('span','am-wt new','NEW'));
+  if(it.k==='new')tg.append(E2('span','am-wt new','NEW'));if(it.k==='reap')tg.append(E2('span','am-wt reap','♻️ REUSO'));
   if(it.atrasada)tg.append(E2('span','am-wt late','atrasada'));
   if(it.dup&&it.k!=='feito')tg.append(E2('span','am-wt dup',it.ordem===1?'① antes':'② depois'));
   const hr=E2('span','am-wh',it.hora||'');tg.append(hr);
   const t=E2('div','am-wtt',curto(it.titulo,90));c.append(tg,t);
-  if(it.sub)c.append(E2('div','am-wsub',curto(it.sub,50)));
+  if(it.sub&&it.k==='new')c.append(E2('div','am-wsub',curto(it.sub,50)));if(it.motivos&&it.motivos.length&&it.k!=='feito')c.append(E2('div','am-wwhy',it.motivos.join(' · ')));
   const ft=E2('div','am-wft');
   if(it.k==='feito'){ft.append(E2('span',null,it.views?fmtK(it.views)+' views':''));c.style.cursor='pointer';c.addEventListener('click',()=>abrirPost(it.id));}
-  else if(it.k==='notion'){const a=E2('a',null,(it.status||'Notion')+' ↗');if(/^https:\/\//.test(it.url||'')){a.href=it.url;a.target='_blank';a.rel='noopener';}ft.append(a);if(it.sugerida)ft.append(E2('span','am-wsug','sugerida'));}
-  else if(it.k==='new'){const b=botaoSalvar(it.sid,'+ Notion',it.row,'dark');ft.append(b);}
+  else if(it.k==='notion'){const a=E2('a',null,'do Notion · '+(it.status||'')+' ↗');if(/^https:\/\//.test(it.url||'')){a.href=it.url;a.target='_blank';a.rel='noopener';}ft.append(a);}
+  else if(it.k==='new'||it.k==='reap'){ft.append(botaoSalvar(it.sid,'+ Notion',it.row,'dark'));if(it.k==='reap'&&/^https:\/\//.test(it.link||'')){const a=E2('a',null,'original ↗');a.href=it.link;a.target='_blank';a.rel='noopener';ft.append(a);}}
   c.append(ft);return c;};
 dash.draw('semana_head',el=>{const w=montarSemana();if(!w){el.replaceChildren();return;}
   const chip=(pl,txt,feitos,meta)=>{const c=E2('div','am-wchip '+(pl==='TikTok'?'tt':pl==='Instagram'?'ig':'st'));c.append(E2('b',null,pl),E2('span',null,txt));
